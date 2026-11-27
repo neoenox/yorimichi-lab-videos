@@ -1768,5 +1768,21 @@
   "superseded": [],
   "deleted": [],
   "publishAt": "2026-11-28T03:00:00Z"
+ },
+ "short_solo_sakoku": {
+  "video_id": "_MyERLN94-c",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-01T11:00:00Z"
+ },
+ "short_solo_hinoeuma": {
+  "video_id": "xjgG6JdyME8",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-02T11:00:00Z"
  }
 }

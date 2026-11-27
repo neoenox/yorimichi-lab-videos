@@ -2,6 +2,7 @@
 
 更新日: 2026-11-27。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
+人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 
 **Google AI（gemini.google.com）への動画レビュー依頼は bsk では添付できない**。bsk の `upload` は `set_file_input_failed / Not allowed`、`drop` も `file_drop_failed`、メニュー経由も `human_intervention` で止まる。**CDP + Playwright**（`scripts/gemini_review_cdp.py`）を使う。v4 レビューと v5 改善（中央帯の削除、吹き出しの簡素化、冒頭字幕の核心提示）の実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v5」節。

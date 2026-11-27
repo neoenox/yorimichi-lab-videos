@@ -8,6 +8,8 @@ os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
 sys.stdout.reconfigure(encoding='utf8')
 slug, when = sys.argv[1], sys.argv[2]
 key = f'short_{slug}'
+spec = json.loads((R / 'data' / f'{key}.json').read_text(encoding='utf8'))
+synthetic = any(s.get('vid') for s in spec.get('scenes', []))
 sys.argv = ['x']
 sp = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py'); yt = importlib.util.module_from_spec(sp); sp.loader.exec_module(yt)
 r = subprocess.run([sys.executable, str(R / 'scripts' / 'yt_api.py'), 'upload', key], cwd=R, capture_output=True, text=True, encoding='utf8', errors='replace')
@@ -21,7 +23,7 @@ for _ in range(90):
     v = s.videos().list(part='status', id=vid).execute()['items'][0]
     if v['status']['uploadStatus'] == 'processed': break
     time.sleep(20)
-yt.cmd_schedule(vid, when)
+yt.cmd_schedule(vid, when, synthetic=synthetic if synthetic else None)
 v = s.videos().list(part='status,snippet', id=vid).execute()['items'][0]
 p = R / 'data' / 'youtube_ids.json'; d = json.loads(p.read_text(encoding='utf8'))
 e = d.get(key, {}); e['video_id'] = vid; e['privacy'] = v['status']['privacyStatus']; e['publishAt'] = v['status'].get('publishAt'); d[key] = e
