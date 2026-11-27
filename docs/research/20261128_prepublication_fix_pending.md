@@ -44,18 +44,37 @@ yt.cmd_schedule('NEW_ID', '2026-12-02 20:00', synthetic=True)
 `yt_api.py upload --new-version` は台帳の `video_id` を新IDへ更新し、旧IDを `superseded` に追加する。予約後に `publishAt` を台帳へ書き戻す（例）:
 
 ```bash
-PYTHONUTF8=1 .venv/Scripts/python.exe -c "
-import json
-p = 'data/youtube_ids.json'
-d = json.load(open(p, encoding='utf8'))
+PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe -c "
+import importlib.util
+sp = importlib.util.spec_from_file_location('yt', 'scripts/yt_api.py')
+yt = importlib.util.module_from_spec(sp); sp.loader.exec_module(yt)
+d = yt.load_ids()
 d['short_solo_hinoeuma']['publishAt'] = '2026-12-02T11:00:00Z'
-open(p, 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+yt.save_ids_atomic(d)
 "
 ```
 
 残りの2本も同じ要領で、`2026-12-05 20:00`（`edo_soba`）と `2026-12-08 20:00`（`mountain_extremes`）で予約する。
 
-`yt_api.py delete-superseded` は台帳内の**他案件の保留ID**（`21_venus_day` など6件）もまとめて削除するため、今回は使わない。今回の3旧IDだけを API で削除し、`superseded` から `deleted` へ移す。削除前に各動画が `private` であることを `videos().list(part='status')` で確認する。
+`yt_api.py delete-superseded` は台帳内の**他案件の保留ID**（`21_venus_day`／`28_yamazaki`×2／`29_shizugatake`×2／`32_komaki`／`33_mikatagahara`×2／`34_anegawa`、計6キー9件）もまとめて削除するため、今回は使わない。今回の3旧IDだけを API で削除し、`superseded` から `deleted` へ移す。削除前に各動画が `private` であることを `videos().list(part='status')` で確認する。
+
+## 修正後動画レビューの採否（2026-11-28）
+
+再描画した3本に `script_review_video.py` を再実行し、`out/review_google_video_solo_{hinoeuma,edo_soba,mountain_extremes}.md` を更新した。AI総評は3本とも「修正必要」だが、原文・kana・実フレームで照合した結果、追加の再描画は行わない。
+
+| 指摘 | 判断 | 根拠 |
+|---|---|---|
+| hinoeuma: 全角「25％」と半角「%」の混在 | 不採用 | 全角は `notes`（説明欄の補足）にのみ存在し、字幕SRTとナレーションは半角「25%」。画面上の混在は生成物で未確認 |
+| hinoeuma: 「0.3パーセント減」が他と表記不統一 | 不採用 | 音声をそのまま読み上げるための台本文であり、SRTも一致。表記揺れはあるが事実に影響しない |
+| hinoeuma: 末尾の結論カードが読み上げられない | 不採用 | 結論カードは冒頭と末尾に表示する設計（cta=false）。ナレーション末尾の「出典は説明欄に」と役割が異なる |
+| hinoeuma: 「結婚の迷信へ変わった／とされます」 | 保留 | 旧指摘の「変わ／った」は解消済み。助詞前の改行は残るが、意味は通じるため再描画の根拠にしない |
+| edo_soba: 「太陽太陰暦」の誤字 | 不採用 | 生成器・spec・SRT・説明欄いずれにも「太陽太陰暦」は存在せず、正しい「太陰太陽暦」のみ。AIの誤読 |
+| edo_soba: 「風土記」の読み | 不採用 | kanaは `フ'ウ/ドキ'`（ふうどき）で正しい |
+| mountain_extremes: 「水準測量」の区切れ | 不採用 | kanaは `ス'イ/ジュンソ'クリョオ`（すいじゅんそくりょう）で正しい |
+| mountain_extremes: 「1003山」の読み | 保留 | kanaは `セ'ン/サン'ヤマ`。国土地理院の資料名に読み仮名の明記がなく、修正根拠がないため現状維持 |
+| 3本: 下部字幕とYouTube UIの重なり | 実機確認に委ねる | 静止画では YouTube側のオーバーレイを再現できない。差し替え判断には使わない |
+
+差し替え時に追加修正を入れる場合は、この表の「保留」を再評価する。現時点では3本の再描画は完了済みとみなす。
 
 ## 未確認
 
