@@ -34,6 +34,8 @@
 
 **この決定は制作フローの3つの入口に反映済み**（2026-11-27）。台本を作る担当は [`shorts-standard/PROMPT.md`](../shorts-standard/PROMPT.md) 項目2・3、すべての動画制作担当は [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「Shorts の成否指標」、実測ノウハウは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節を読む。**冒頭の結論カード（ドデカフリップ）は画像として禁止（`hook_card=false` 維持）だが、ナレーション／字幕の言葉で問い＋結論を先出しするのは今回の実測に基づく新ルール**。両者は別の指示で両立する（根拠: `scripts/make_short2.py` L119-122）。`tests/test_shorts_standard.py` は22件すべて通った。
 
+**「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
+
 2026-11-23 に AGENTS.md の「イラスト・背景画像は必ずChatGPTに依頼する」を削除し、「背景映像は FreeVideo の AI 映像を使う」に置き換えた（オーナー確認）。古い記述を見て ChatGPT 画像生成を前提にしないこと。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
