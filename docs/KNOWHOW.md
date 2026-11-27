@@ -2,6 +2,8 @@
 
 更新日: 2026-11-27。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
+2026-11-28の4本（冬至の日の出／江戸の年越しそば／日本一高い山と低い山／風邪と入浴）: 一次資料の確認記録は [`research/20261128_solo_winter_sunrise_sources.md`](research/20261128_solo_winter_sunrise_sources.md)、[`...edo_soba_sources.md`](research/20261128_solo_edo_soba_sources.md)、[`...mountain_extremes_sources.md`](research/20261128_solo_mountain_extremes_sources.md)、[`...cold_bath_sources.md`](research/20261128_solo_cold_bath_sources.md)。いずれも冒頭クリップにAI生成の女性を配置。
+4本の採否・尺・動画ID・予約枠・未確認の範囲は [`research/20261128_four_shorts_production.md`](research/20261128_four_shorts_production.md)。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 

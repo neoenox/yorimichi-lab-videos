@@ -1784,5 +1784,37 @@
   "superseded": [],
   "deleted": [],
   "publishAt": "2026-12-02T11:00:00Z"
+ },
+ "short_solo_cold_bath": {
+  "video_id": "MwRrMU8NGw0",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-03T11:00:00Z"
+ },
+ "short_solo_winter_sunrise": {
+  "video_id": "DcnTyCM8KMk",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-04T11:00:00Z"
+ },
+ "short_solo_edo_soba": {
+  "video_id": "RBvI_H3J5vo",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-05T11:00:00Z"
+ },
+ "short_solo_mountain_extremes": {
+  "video_id": "H34gTvrXkEI",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-08T11:00:00Z"
  }
 }
