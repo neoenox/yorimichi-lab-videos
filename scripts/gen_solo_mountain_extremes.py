@@ -132,7 +132,7 @@ def replace_first_prompt():
 
 if __name__ == '__main__':
     build(SLUG, '日本一高い山と低い山は、どう定義する？', '日本一の山、どう決める？',
-          '富士山3776m・弁天山6.1m（自然の山）', pron, scenes, bg, notes, bg_note, credit)
+          '富士山3776m・弁天山6.1m', pron, scenes, bg, notes, bg_note, credit)
     fv_prompts(SLUG, [
         'A mountain ridge at dawn, to be replaced with the woman-on-ridge prompt.',
         'A snow-capped volcanic mountain summit above a sea of clouds at sunrise, layered ridges in the distance, the camera slowly gliding upward.',
