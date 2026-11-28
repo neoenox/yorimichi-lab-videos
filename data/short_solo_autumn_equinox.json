@@ -74,7 +74,8 @@
    "col": "white",
    "claim_ids": [
     "c1",
-    "c2"
+    "c2a",
+    "c2b"
    ]
   },
   {
@@ -134,7 +135,7 @@
    "dim": 0.7,
    "col": "white",
    "claim_ids": [
-    "c2",
+    "c2c",
     "c4"
    ]
   },
@@ -164,11 +165,25 @@
    "evidence_note": "2026-11-29に暦要項の原文を開いて確認"
   },
   {
-   "id": "c2",
-   "statement": "2025年・2026年・2027年の秋分は9月23日",
+   "id": "c2a",
+   "statement": "2025年の秋分は9月23日",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2025/rekiyou252.html",
+   "evidence_note": "2026-11-29に暦要項の原文を開いて確認"
+  },
+  {
+   "id": "c2b",
+   "statement": "2026年の秋分は9月23日",
    "source_type": "primary",
    "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
-   "evidence_note": "2026-11-29に3年分の暦要項を開いて確認"
+   "evidence_note": "2026-11-29に暦要項の原文を開いて確認"
+  },
+  {
+   "id": "c2c",
+   "statement": "2027年の秋分は9月23日",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html",
+   "evidence_note": "2026-11-29に暦要項の原文を開いて確認"
   },
   {
    "id": "c3",

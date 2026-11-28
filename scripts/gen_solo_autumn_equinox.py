@@ -64,8 +64,12 @@ notes = (
 claims = [
     dict(id='c1', statement='2024年の秋分は9月22日21時44分（中央標準時）',
          source_type='primary', source_url=Y2024, evidence_note='2026-11-29に暦要項の原文を開いて確認'),
-    dict(id='c2', statement='2025年・2026年・2027年の秋分は9月23日',
-         source_type='primary', source_url=Y2026, evidence_note='2026-11-29に3年分の暦要項を開いて確認'),
+    dict(id='c2a', statement='2025年の秋分は9月23日', source_type='primary', source_url=Y2025,
+         evidence_note='2026-11-29に暦要項の原文を開いて確認'),
+    dict(id='c2b', statement='2026年の秋分は9月23日', source_type='primary', source_url=Y2026,
+         evidence_note='2026-11-29に暦要項の原文を開いて確認'),
+    dict(id='c2c', statement='2027年の秋分は9月23日', source_type='primary', source_url=Y2027,
+         evidence_note='2026-11-29に暦要項の原文を開いて確認'),
     dict(id='c3', statement='祝日法に日付はなく、太陽黄経180度の瞬間を含む日が秋分の日で前年2月の暦要項で発表される',
          source_type='primary', source_url=HOLIDAY, evidence_note='2026-11-29に解説本文を確認'),
     dict(id='c4', statement='2012年の秋分は9月22日だった',
@@ -104,7 +108,7 @@ def finalize_spec():
     spec['claims'] = claims
     spec['needs_research'] = needs_research
     spec['credit'] = CREDIT
-    for i, ids in enumerate([['c1'], ['c1', 'c2'], ['c3'], ['c2', 'c4']]):
+    for i, ids in enumerate([['c1'], ['c1', 'c2a', 'c2b'], ['c3'], ['c2c', 'c4']]):
         spec['scenes'][i]['claim_ids'] = ids
     spec['scenes'][-1]['vid'] = f'assets/{SLUG}/fv/clip5.mp4'
     path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
