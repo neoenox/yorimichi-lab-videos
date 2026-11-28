@@ -98,14 +98,16 @@ python scripts/script_review_video.py out/short_solo_x.mp4 --dry-run
 
 返答は `out/review_google_video_<slug>.md` に保存される。アップロードがあるため数分かかる。
 
-YouTube Studio の Ask Studio に質問する場合は次を使う。
+YouTube Studio の Ask Studio に質問する場合は次を使う。自動化プロファイルの Chrome を CDP で起動し、**寄り道ラボ**でログイン済みであること（チャンネルID不一致時は停止する）。
 
 ```powershell
-python scripts/ask_studio.py "チャンネルの調子を教えて" --slug growth
-python scripts/ask_studio.py --question-file docs/question.md --slug growth
+# 前提: chrome.exe --remote-debugging-port=9333 --user-data-dir=C:\Users\neoen\.chrome-automation
+# Playwright はシステム Python312 に入っている。.venv と Windows Store の python では動かない。
+& "C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe" scripts/ask_studio.py "チャンネルの調子を教えて" --slug growth
+& "C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe" scripts/ask_studio.py --question-file docs/question.md --slug growth
 ```
 
-返答は `out/ask_studio_<slug>.md` に保存される。チャンネル用 Chrome プロファイルに接続する。
+返答は `out/ask_studio_<slug>.md` に保存される。既存ファイルは `--force` なしでは上書きしない。接続先は `STUDIO_CDP_PORT` で変更できる。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio の画面か一次資料で照合してから戦略に使う（[インタビュー記録](docs/research/20261128_ask_studio_interview.md)）。
 
 ## 工程を個別実行
 
