@@ -9,7 +9,9 @@
  "hook_text": null,
  "hook_label": null,
  "credit": "・出典：国立国会図書館レファレンス協同データベース「江戸時代、節分に年越蕎麦を食べることがあったか？」（東京都江戸東京博物館図書室の回答、2026年11月28日確認）\n・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。人物はAI生成のイメージで実在の人物ではありません。実際の江戸の街並み・史実の再現ではありません\n・図・表：自作",
- "suffix": "整理",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
  "nolong": true,
  "nolink": true,
  "long_id": "qzxzekd5j-I",
@@ -143,12 +145,10 @@
   {
    "text": "",
    "end": true,
-   "vid": "assets/edo_soba/fv/clip1.mp4",
+   "vid": "assets/edo_soba/fv/clip5.mp4",
    "dim": 0.7
   }
  ],
- "hook_card": false,
- "cta": false,
  "tags": [
   "年越しそば",
   "江戸時代",

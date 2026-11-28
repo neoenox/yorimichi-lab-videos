@@ -30,6 +30,32 @@ PERSON_PROMPT = (
 def main():
     runpy.run_path(str(Path(__file__).resolve().parent / 'gen_solo_sakoku.py'), run_name='__main__')
 
+    # 5クリップ構成に固定する。元の gen_solo_* は変更せず、ここで実際のプロンプトを書き込む。
+    FIVE = {
+        'sakoku': [
+            'A lone traveler in a simple dark cloak walking slowly along a misty coastal path at dawn, calm and unhurried, the sea and pale morning sky stretching wide behind them, gentle waves and soft drifting fog, camera slowly gliding forward.',
+            'A large old wooden sailing ship with full sails gliding across a calm sea at dawn, golden sunrise light on the water and gentle waves, the camera slowly gliding alongside.',
+            'A completely blank old paper scroll slowly unrolling on a dark wooden table, soft candlelight flickering across the empty paper, dust motes floating, the camera slowly pushing in.',
+            'A foggy harbor at early morning with the silhouette of an old sailing ship on the calm water, soft ripples and drifting mist, the camera slowly gliding forward.',
+            'A low-angle view of a wet Edo-period stone road between plain wooden house fronts at dawn, framing cropped below the rooftops so no open sky is visible, soft fog drifting over the stones, the camera gliding slowly along the road. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no power lines, no modern objects.',
+        ],
+        'hinoeuma': [
+            'A dark night with a large flickering bonfire, glowing orange flames and drifting sparks rising into the black sky, the camera slowly gliding forward.',
+            'An empty plain wooden baby cradle gently rocking in soft warm lamplight, dust motes floating, the camera slowly pushing in.',
+            'Close-up of a completely blank smooth white paper surface glowing warm orange, the lantern frame outside the frame, soft light flicker and a few drifting sparks, camera slowly gliding past.',
+            'A thin bare branch in early spring with tiny buds and fresh sprouts swelling, soft golden morning light, a gentle breeze moving the branch, the camera slowly gliding.',
+            'A quiet night scene with a plain paper lantern glowing softly beside a completely blank white paper surface and a dark clear night sky, faint drifting sparks, the camera slowly tilting upward.',
+        ],
+    }
+    for _slug, _texts in FIVE.items():
+        _p = R / 'assets' / _slug / 'fv' / 'prompts.json'
+        _data = json.loads(_p.read_text(encoding='utf8'))
+        for _i, _t in enumerate(_texts):
+            while len(_data) <= _i:
+                _data.append({'name': f'clip{len(_data) + 1}', 'sec': 7, 'text': ''})
+            _data[_i]['text'] = _t
+        _p.write_text(json.dumps(_data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+
     p = R / 'assets' / 'sakoku' / 'fv' / 'prompts.json'
     data = json.loads(p.read_text(encoding='utf8'))
     if len(data) < 1:
@@ -85,6 +111,7 @@ def main():
     spec['needs_research'] = [
         '1853年・1858年の幕府文書と写本40種の根拠は一次史料未照合。答えに影響しない: 二次資料の原文に記載があり、表現は「とされます」で留保している。'
     ]
+    spec['scenes'][-1]['vid'] = 'assets/sakoku/fv/clip5.mp4'
     sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
     # hinoeuma（人物なし版）にも hook_card=false / cta=false を明示する
@@ -166,6 +193,7 @@ def main():
     hs['needs_research'] = [
         '厚労省の年間確定値と八百屋お七の生年の史料は未照合。答えに影響しない: 速報値と伝承として留保し、確定値を断定していない。'
     ]
+    hs['scenes'][-1]['vid'] = 'assets/hinoeuma/fv/clip5.mp4'
     hp.write_text(json.dumps(hs, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
     # 台本レビュー用テキストを実態に合わせる

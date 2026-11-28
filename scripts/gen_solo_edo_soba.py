@@ -124,10 +124,12 @@ prompts = [
     PERSON_PROMPT,
     'A small paper lantern glowing in a quiet dark lane, warm light falling on wet stone ground, '
     'the camera slowly pushing forward.',
-    'A pale crescent moon in a deep blue night sky above distant dark hills, thin clouds drifting slowly, '
-    'the camera tilting gently upward.',
+    'A narrow Edo-period lane at night seen from a low corner angle, one plain paper lantern glowing '
+    'beside a dark wooden fence, wet stone ground reflecting warm light, the camera drifting slowly sideways.',
     'A simple dark ceramic bowl of buckwheat noodles on a plain wooden table, thin steam rising, '
-    'warm lamp light, the camera slowly pulling back.',
+    'warm side light, the camera slowly pulling back.',
+    'A pale crescent moon high in a deep blue night sky above distant dark hills, thin clouds drifting slowly, '
+    'the camera tilting gently upward.',
 ]
 
 
@@ -147,6 +149,7 @@ def main():
     spec['needs_research'] = needs_research
     for i, ids in enumerate([['c0', 'c1'], ['c0', 'c1', 'c2'], ['c2', 'c3'], ['c1', 'c2', 'c3']]):
         spec['scenes'][i]['claim_ids'] = ids
+    spec['scenes'][-1]['vid'] = f'assets/{SLUG}/fv/clip5.mp4'
     sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
     fv_prompts(SLUG, prompts)

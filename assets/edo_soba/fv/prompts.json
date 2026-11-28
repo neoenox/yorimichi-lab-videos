@@ -12,11 +12,16 @@
  {
   "name": "clip3",
   "sec": 7,
-  "text": "A pale crescent moon in a deep blue night sky above distant dark hills, thin clouds drifting slowly, the camera tilting gently upward. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "A narrow Edo-period lane at night seen from a low corner angle, one plain paper lantern glowing beside a dark wooden fence, wet stone ground reflecting warm light, the camera drifting slowly sideways. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
  },
  {
   "name": "clip4",
   "sec": 7,
-  "text": "A simple dark ceramic bowl of buckwheat noodles on a plain wooden table, thin steam rising, warm lamp light, the camera slowly pulling back. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "A simple dark ceramic bowl of buckwheat noodles on a plain wooden table, thin steam rising, warm side light, the camera slowly pulling back. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+ },
+ {
+  "name": "clip5",
+  "sec": 7,
+  "text": "A pale crescent moon high in a deep blue night sky above distant dark hills, thin clouds drifting slowly, the camera tilting gently upward. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
  }
 ]

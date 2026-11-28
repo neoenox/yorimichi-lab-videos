@@ -9,7 +9,9 @@
  "hook_text": null,
  "hook_label": null,
  "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の東京の風景ではありません\n・人物はAI生成のイメージで実在の人物ではない\n・図・表：自作",
- "suffix": "整理",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
  "nolong": true,
  "nolink": true,
  "long_id": "qzxzekd5j-I",
@@ -144,12 +146,10 @@
   {
    "text": "出典は、説明欄にまとめています。",
    "end": true,
-   "vid": "assets/winter_sunrise/fv/clip1.mp4",
+   "vid": "assets/winter_sunrise/fv/clip5.mp4",
    "dim": 0.7
   }
  ],
- "hook_card": false,
- "cta": false,
  "tags": [
   "冬至",
   "日の出",

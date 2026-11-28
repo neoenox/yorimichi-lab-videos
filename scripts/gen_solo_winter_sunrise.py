@@ -128,6 +128,7 @@ def finalize_spec(slug):
         spec['scenes'][i]['claim_ids'] = ids
     spec['credit'] = CREDIT
     spec['scenes'][-1]['text'] = '出典は、説明欄にまとめています。'
+    spec['scenes'][-1]['vid'] = f'assets/{slug}/fv/clip5.mp4'
     path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 
@@ -140,9 +141,11 @@ PERSON_PROMPT = (
 )
 
 FV = [
-    'A low winter sun rising over a quiet coastline, pale gold light spreading across calm water, slow gentle camera pan, cinematic realistic look.',
-    'A winter morning sky gradually brightening from deep blue to warm amber, thin clouds, slow steady camera tilt, cinematic realistic look.',
-    'A calm winter horizon at first light, soft gradients in the sky, gentle slow camera movement, cinematic realistic look.',
+    PERSON_PROMPT,
+    'A winter morning sky gradually brightening from deep blue to warm amber, thin clouds, slow steady camera tilt.',
+    'The rooftops of quiet low wooden houses at winter dawn, pale tiled roofs and empty narrow lanes under a deep blue winter sky, the camera slowly panning across the rooftops, no power lines.',
+    'A silent winter horizon just before sunrise, a flat sea line beneath a deep blue sky fading to pale amber, thin clouds, the camera slowly tilting upward.',
+    'A quiet stone-paved lane at clear winter midday between plain blank earthen walls, the sun high overhead, short shadows on the pale stones, the camera close to the ground gliding slowly forward, clear empty sky above.',
 ]
 
 if __name__ == '__main__':

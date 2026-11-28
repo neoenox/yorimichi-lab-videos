@@ -118,6 +118,7 @@ def finalize_spec():
     spec['needs_research'] = NEEDS_RESEARCH
     for i, ids in CLAIM_MAP.items():
         spec['scenes'][i]['claim_ids'] = ids
+    spec['scenes'][-1]['vid'] = 'assets/mountain_extremes/fv/clip5.mp4'
     text = json.dumps(spec, ensure_ascii=False, indent=1) + '\n'
     src.write_text(text, encoding='utf8')
     # build() が "short_solo_" + slug で書くのが正しい出力先。二重 solo_ のファイルは作らない。
@@ -136,8 +137,9 @@ if __name__ == '__main__':
     fv_prompts(SLUG, [
         'A mountain ridge at dawn, to be replaced with the woman-on-ridge prompt.',
         'A snow-capped volcanic mountain summit above a sea of clouds at sunrise, layered ridges in the distance, the camera slowly gliding upward.',
-        'A quiet mountain summit with exposed gray rock and low grass tufts, open blue sky and distant ridges, thin clouds drifting in sunlight, the camera slowly panning across the skyline.',
+        'Close view of exposed gray rock and low grass tufts near a mountain summit, distant ridges under a clear blue sky, thin clouds drifting across sunlight, the camera slowly panning across the rocky ground.',
         'A very low green hill rising gently from a flat coastal plain at dawn, wide open sky and distant mountains, soft mist over the fields, the camera slowly gliding forward.',
+        'A small stack of smooth plain stones on a grassy mountain summit, distant ridges and open sky, soft afternoon light, the camera slowly drifting around the stones.',
     ])
     replace_first_prompt()
     finalize_spec()

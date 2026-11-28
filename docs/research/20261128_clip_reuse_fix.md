@@ -1,0 +1,44 @@
+# 同一クリップの再利用を解消する（2026-11-28〜30）
+
+## 問題
+
+オーナー指摘: 「同じクリップを2回以上同じ動画につかうのは違和感がすごい」。
+
+実態を確認した結果:
+
+| slug | 状況 |
+|---|---|
+| `cold_bath` / `winter_sunrise` / `edo_soba` / `mountain_extremes` | `clip2` / `clip3` / `clip4` のmd5が完全一致（制作時にclip2をコピーして要件を埋めていた） |
+| `sakoku` / `hinoeuma` | `clip1`〜`clip4` は異なるが、終端シーンが `clip1` を再利用 |
+| 全6本 | `solo_spec.build()` の既定では終端シーンの `vid` が `clip1` になる |
+
+## 修正
+
+- 4本の `clip3` / `clip4` / `clip5` と、比較実験2本の `clip5`、合計14本をFreeVideoで新規生成する。既存のコピーは `assets/<slug>/fv/old/` へ退避。
+- 各生成器の終端シーン `vid` を `assets/<slug>/fv/clip5.mp4` に設定した（再生成しても元に戻らないようにコードへ反映）:
+  - `scripts/gen_solo_experiment_person.py`（sakoku・hinoeuma）
+  - `scripts/gen_solo_cold_bath.py`
+  - `scripts/gen_solo_winter_sunrise.py`
+  - `scripts/gen_solo_edo_soba.py`
+  - `scripts/gen_solo_mountain_extremes.py`
+- 人物は冒頭クリップ（各本の `clip1`）のみ。新規クリップには人物・文字・現代物を入れない。
+- 生成後、6本を再描画し、全シーンの `vid` が互いに異なることをmd5とフレームで確認してから投稿パックを作り直す。
+
+## 差し替え予算の分割
+
+1本あたり約2,102ユニット。6本で約12,612ユニットになり1日上限10,000を超えるため、2日に分ける。
+
+| 日（JST 17:00以降） | 対象 | 公開日 |
+|---|---|---|
+| 2026-11-29 | `sakoku` / `hinoeuma` / `cold_bath` | 12/1 / 12/2 / 12/3 |
+| 2026-11-30 | `winter_sunrise` / `edo_soba` / `mountain_extremes` | 12/4 / 12/5 / 12/8 |
+
+- [x] 14本の新規クリップ生成とmd5確認（全14本、6本すべて5クリップ一意）
+- [x] 生成器の再実行・specゲート・6本再描画（check_short_evidence exit 0／WARN 9件、ffprobe 52.5〜57.6秒）
+- [ ] 11/29 17:00以降に3本差し替え（sakoku / hinoeuma / cold_bath）
+- [ ] 11/30 17:00以降に3本差し替え（winter_sunrise / edo_soba / mountain_extremes）
+- [ ] 台帳・記録の更新とコミット
+
+## 未確認
+
+再描画までは完了。差し替えは11/29・11/30のクォータ回復を待つため、それまで予約中のYouTube動画は旧版（同一クリップ再利用あり）のまま。

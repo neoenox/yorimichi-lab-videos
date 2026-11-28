@@ -9,7 +9,9 @@
  "hook_text": null,
  "hook_label": null,
  "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・史実の再現ではありません\n・図・表：自作\n・人物はAI生成のイメージで実在の人物ではない",
- "suffix": "整理",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
  "nolong": true,
  "nolink": true,
  "long_id": "qzxzekd5j-I",
@@ -129,12 +131,10 @@
   {
    "text": "",
    "end": true,
-   "vid": "assets/cold_bath/fv/clip1.mp4",
+   "vid": "assets/cold_bath/fv/clip5.mp4",
    "dim": 0.7
   }
  ],
- "hook_card": false,
- "cta": false,
  "tags": [
   "風邪",
   "お風呂",

@@ -9,7 +9,9 @@
  "hook_text": null,
  "hook_label": null,
  "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・人物ではありません。人物はAI生成のイメージで、実在の人物ではありません\n・図・表：自作",
- "suffix": "整理",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
  "nolong": true,
  "nolink": true,
  "long_id": "qzxzekd5j-I",
@@ -129,12 +131,10 @@
   {
    "text": "",
    "end": true,
-   "vid": "assets/mountain_extremes/fv/clip1.mp4",
+   "vid": "assets/mountain_extremes/fv/clip5.mp4",
    "dim": 0.7
   }
  ],
- "hook_card": false,
- "cta": false,
  "tags": [
   "富士山",
   "弁天山",

@@ -133,13 +133,15 @@ def main():
         spec['scenes'][i]['claim_ids'] = ids
     spec['credit'] = (spec.get('credit', '') +
                       '\n・人物はAI生成のイメージで実在の人物ではない')
+    spec['scenes'][-1]['vid'] = 'assets/cold_bath/fv/clip5.mp4'
     spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
     fv_prompts('cold_bath', [
         WOMAN_PROMPT,
         'Steam rising from a calm bathtub in a softly lit bathroom, a folded towel on a wooden stool, warm light on plain white tiles, the camera slowly gliding forward.',
-        'A clear glass thermometer and a folded towel on a bathroom shelf in gentle morning light, shallow depth of field, the camera slowly pushing in.',
-        'A quiet bathroom with a dry towel hanging in warm light, condensation fading on a window, gentle steam drifting, the camera slowly gliding forward.',
+        'A smooth transparent glass tube with a completely plain surface resting beside a glass of water on a small wooden bathroom shelf, gentle morning light and faint steam, shallow depth of field, the camera slowly pushing in.',
+        'A warmly lit bathroom interior with a quiet bathtub and a dry folded towel on a low wooden stool, amber light spreading across plain tiles, faint steam near the ceiling, the camera gliding slowly from left to right.',
+        'From a higher angle, a neatly folded dry towel on a plain wooden shelf beside the rim of a calm bathtub, thin steam drifting across the water, soft even light, the camera tilting slowly downward.',
     ])
     p = R / 'assets' / 'cold_bath' / 'fv' / 'prompts.json'
     prompts = json.loads(p.read_text(encoding='utf8'))

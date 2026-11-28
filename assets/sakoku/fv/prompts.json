@@ -7,16 +7,21 @@
  {
   "name": "clip2",
   "sec": 7,
-  "text": "A large old wooden sailing ship with full sails gliding across a calm sea at dawn, golden sunrise light on the water and gentle waves, the camera slowly gliding alongside. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "A large old wooden sailing ship with full sails gliding across a calm sea at dawn, golden sunrise light on the water and gentle waves, the camera slowly gliding alongside."
  },
  {
   "name": "clip3",
   "sec": 7,
-  "text": "A completely blank old paper scroll slowly unrolling on a dark wooden table, soft candlelight flickering across the empty paper, dust motes floating, the camera slowly pushing in. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "A completely blank old paper scroll slowly unrolling on a dark wooden table, soft candlelight flickering across the empty paper, dust motes floating, the camera slowly pushing in."
  },
  {
   "name": "clip4",
   "sec": 7,
-  "text": "A foggy harbor at early morning with the silhouette of an old sailing ship on the calm water, soft ripples and drifting mist, the camera slowly gliding forward. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "A foggy harbor at early morning with the silhouette of an old sailing ship on the calm water, soft ripples and drifting mist, the camera slowly gliding forward."
+ },
+ {
+  "name": "clip5",
+  "sec": 7,
+  "text": "A low-angle view of a wet Edo-period stone road between plain wooden house fronts at dawn, framing cropped below the rooftops so no open sky is visible, soft fog drifting over the stones, the camera gliding slowly along the road. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no power lines, no modern objects."
  }
 ]

@@ -12,11 +12,16 @@
  {
   "name": "clip3",
   "sec": 7,
-  "text": "A quiet mountain summit with exposed gray rock and low grass tufts, open blue sky and distant ridges, thin clouds drifting in sunlight, the camera slowly panning across the skyline. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+  "text": "Close view of exposed gray rock and low grass tufts near a mountain summit, distant ridges under a clear blue sky, thin clouds drifting across sunlight, the camera slowly panning across the rocky ground. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
  },
  {
   "name": "clip4",
   "sec": 7,
   "text": "A very low green hill rising gently from a flat coastal plain at dawn, wide open sky and distant mountains, soft mist over the fields, the camera slowly gliding forward. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
+ },
+ {
+  "name": "clip5",
+  "sec": 7,
+  "text": "A small stack of smooth plain stones on a grassy mountain summit, distant ridges and open sky, soft afternoon light, the camera slowly drifting around the stones. Cinematic realistic look, no people, no hands, no text, no letters, no characters, no labels, no markings, no logos, no buildings, no modern objects."
  }
 ]
