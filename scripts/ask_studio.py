@@ -71,13 +71,13 @@ def ask(page, question):
     box.first.wait_for(state='visible', timeout=30000)
     box.first.fill(question)
     box.first.press('Enter')
-    for _ in range(3):
+    for _ in range(2):
         try:
             page.wait_for_function(
                 """q => { const t = document.body.innerText || '';
                            const i = t.lastIndexOf(q);
                            return i >= 0 && t.slice(i + q.length).length > 600; }""",
-                arg=question, timeout=180000)
+                arg=question, timeout=90000)
             break
         except Exception as e:
             if 'Execution context was destroyed' not in str(e) and 'Navigation' not in str(e):
