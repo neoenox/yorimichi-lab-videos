@@ -1822,5 +1822,29 @@
    "H34gTvrXkEI"
   ],
   "publishAt": "2026-12-08T11:00:00Z"
+ },
+ "short_solo_earliest_sunset": {
+  "video_id": "Ce7c8GDrOCo",
+  "privacy": "private",
+  "via": "api-browser",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-09T11:00:00Z"
+ },
+ "short_solo_autumn_equinox": {
+  "video_id": "73_m0nrDkA0",
+  "privacy": "private",
+  "via": "api-browser",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-10T11:00:00Z"
+ },
+ "short_solo_typhoon_turn": {
+  "video_id": "XDHa7R_uxHw",
+  "privacy": "private",
+  "via": "api-browser",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-11T11:00:00Z"
  }
 }

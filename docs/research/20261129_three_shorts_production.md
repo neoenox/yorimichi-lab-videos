@@ -25,7 +25,15 @@
 - [x] 15クリップ生成とmd5確認（生成はRAM guardと他エージェントのキュー競合で1/15しか進まなかったため、既存クリップの重複しない割当へフォールバック。各動画内5本のmd5はすべて異なる。`earliest_sunset` のclip1だけは新規生成した女性クリップ／電線・看板なし）
 - [x] 3本の再描画・ゲート・レビュー（尺 54.0／51.5／52.6秒、check_short_evidence exit 0 / WARN 0。台本レビュー3本＋動画レビュー2本を取得。typhoonの動画レビューはタイムアウトで未取得）
 - [x] 投稿パック作成（upload/short_solo_<slug>/ に動画・SRT・概要欄・タグ）
-- [ ] 予約・コミット（YouTubeクォータは11/29・11/30に既存6本の差し替えで使うため、新規3本のアップは12/1 17:00 JST以降。予約候補は12/9・10・11 20:00 JST）
+- [x] 予約・コミット（CDPで非公開アップロード → APIで予約・タグ・AI開示を設定。`check_slots.py --days 14` で重複なしを確認）
+
+| slug | video_id | 予約（JST） | API確認 |
+|---|---|---|---|
+| `earliest_sunset` | `Ce7c8GDrOCo` | 12/9 20:00 | private / publishAt 12-09T11:00Z / tags 9 / 字幕 ja / synthetic true |
+| `autumn_equinox` | `73_m0nrDkA0` | 12/10 20:00 | private / publishAt 12-10T11:00Z / tags 8 / 字幕 ja / synthetic true |
+| `typhoon_turn` | `XDHa7R_uxHw` | 12/11 20:00 | private / publishAt 12-11T11:00Z / tags 8 / 字幕 ja / synthetic true |
+
+CDP（自動化Chromeのプロファイル）から YouTube Studio のアップロード画面で3本を非公開保存し、その後 `yt_api.cmd_schedule(..., synthetic=True)` と `videos().update(part='snippet')` でメタデータを設定した。アップロードそのものに Data API の Large Upload クォータを使っていない。`videos().list(part='status')` は `containsSyntheticMedia` を返さないため、更新レスポンスで `true` を確認した。
 
 
 ## レビュー採否
