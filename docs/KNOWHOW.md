@@ -33,6 +33,7 @@
 
 視聴傾向とコメント（10件以上）からの関心トピック分析は [`research/20261126_audience_topics_from_ask_studio.md`](research/20261126_audience_topics_from_ask_studio.md)。3分類（経済・時事／歴史の通説のウラ／自然科学・天文の検証）と、議論が活性化する結びの投げかけを記録している。新規題材の選定と台本の結び方に使う。
 2026-11-28 に Ask Studio へ9質問して戦略を組み立てた。質問と返答の要点は [`research/20261128_ask_studio_interview.md`](research/20261128_ask_studio_interview.md)、現行方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio 画面か一次資料で照合するまで確定値にしない。
+戦略の制作への反映先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「2026-11-28 追記」、`SOLO_SHORT_PROCEDURE.md` の1章、`SHORTS_PRODUCTION_NOTES.md` の同名追記、`shorts-standard/README.md` / `CHANGELOG.md` v1.1.1。共通ルールは0秒の画面上結論カード禁止・末尾定型文カット・「確かめる」型優先。**`shorts-standard/` の30〜45秒固定は変更していない**（50〜60秒化はオーナー判断待ち）。
 
 **毎日23:30の競合ショーツ調査は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md)。** 自チャンネル（寄り道ラボ、約60人）より登録者が多く同ジャンルのショーツ上位チャンネルを調べ、冒頭フック・タイトル型・投稿頻度の戦略を記録している。定期タスク ID `schedule-be0b2a9d-f455-4827-b47a-107dfc53ccd0`。`docs/KNOWHOW.md` が参照する5つの戦略文書が未存在（参照切れ）もここに明記した。
 
