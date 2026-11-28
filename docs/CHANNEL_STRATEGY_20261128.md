@@ -103,3 +103,4 @@ Ask Studio 回答の現在値: 登録61人、過去365日の総再生4時間、�
 - 反映済み: 0秒の画面上結論カード禁止、末尾の定型アナウンス／登録誘導カット、「〜で確かめる」型優先、25〜30秒の転換維持。反映先は [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の追記、`SOLO_SHORT_PROCEDURE.md` 1章・10章、`SHORTS_PRODUCTION_NOTES.md` の追記、`shorts-standard/README.md` と `CHANGELOG.md` v1.1.1、`KNOWHOW.md` の索引。
 - 未反映（オーナー判断待ち）: 50〜60秒化、投稿枠の11:00/20:00化、1日2〜3本への削減。`shorts-standard/` は30〜45秒固定を維持し、solo Short も50〜55秒を維持する。延長や枠変更は E1/E3 の実験結果と承認を待つ。
 - 反映済みのルールも、継続率の因果は未実測。生成・デコード成功や AI レビューを投稿可としない従来のゲートは変えていない。
+- 同ジャンルの伸びているショーツの実数調査（[`research/20261128_rising_shorts_same_genre.md`](research/20261128_rising_shorts_same_genre.md)）も反映済み。採用: 固有名詞＋具体数字のタイトル、0秒から動く映像、大河連動の歴史題材。実験: 謎提示だけの冒頭、22〜32秒への短縮（標準は緩めない）。
