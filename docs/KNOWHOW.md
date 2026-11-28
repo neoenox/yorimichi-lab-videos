@@ -32,6 +32,7 @@
 新規動画のテーマ提案・着手前は、台帳（`data/youtube_ids.json`）に加えて `docs/` 全体（SHORTS_PRODUCTION_NOTES / research / themes）を grep して既出を確認すること（2026-11-23 にオーナー指示。「1円玉」が制作済みだった見落としによる）。
 
 視聴傾向とコメント（10件以上）からの関心トピック分析は [`research/20261126_audience_topics_from_ask_studio.md`](research/20261126_audience_topics_from_ask_studio.md)。3分類（経済・時事／歴史の通説のウラ／自然科学・天文の検証）と、議論が活性化する結びの投げかけを記録している。新規題材の選定と台本の結び方に使う。
+2026-11-28 に Ask Studio へ9質問して戦略を組み立てた。質問と返答の要点は [`research/20261128_ask_studio_interview.md`](research/20261128_ask_studio_interview.md)、現行方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio 画面か一次資料で照合するまで確定値にしない。
 
 **毎日23:30の競合ショーツ調査は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md)。** 自チャンネル（寄り道ラボ、約60人）より登録者が多く同ジャンルのショーツ上位チャンネルを調べ、冒頭フック・タイトル型・投稿頻度の戦略を記録している。定期タスク ID `schedule-be0b2a9d-f455-4827-b47a-107dfc53ccd0`。`docs/KNOWHOW.md` が参照する5つの戦略文書が未存在（参照切れ）もここに明記した。
 
@@ -45,7 +46,7 @@
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
 
-**チャンネル全体の運営方針は [`CHANNEL_STRATEGY_20261124.md`](CHANNEL_STRATEGY_20261124.md)。** 収益化の2段階（早期アクセス500人・本則1,000人）、長尺とShortの役割分担、投稿枠（長尺 火金19:00／Short 火金20:00と木・土12:00）、週次カレンダーをまとめてある。個々の制作手順より上位の方針なので、題材や投稿ペースを変える前に必ず読む。
+**チャンネル全体の運営方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。** 収益化の2段階、長尺とShortの役割分担、投稿枠の提案、4週間の実験と撤退条件をまとめてある。旧 `CHANNEL_STRATEGY_20261124.md` は存在しない（参照切れ）。個々の制作手順より上位の方針なので、題材や投稿ペースを変える前に必ず読む。
 
 **ニッチの決定と100本の題材候補は [`NICHE_AND_100_IDEAS_20261124.md`](NICHE_AND_100_IDEAS_20261124.md)。** サジェストAPIの実測（`data/suggestion_20261124.json`）で需要を確かめ、全384本との既出照合を済ませた100本を採点順に並べてある。新しい題材を出す前に、まずこの表に無いかを確認する（重複した3本は差し替え済み）。
 
