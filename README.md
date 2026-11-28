@@ -89,7 +89,7 @@ python scripts/script_review.py solo_mito --dry-run       # 依頼文だけ表�
 python -m ytkit.review report --roots "E:\rekishikaisetu-honnoji,E:\rakuten-shorts-affiliate,E:\rekishikaisetu-detour-lab" --out out/review_index.html
 ```
 
-完成動画を Google AI でレビューする場合は次を使う。
+完成動画を Google AI でレビューする場合は次を使う。**Muse(muse.ai)は使用禁止**(2026-11-28 オーナー指示)。
 
 ```powershell
 python scripts/script_review_video.py out/short_solo_x.mp4 --slug solo_x
