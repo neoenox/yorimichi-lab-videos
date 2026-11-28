@@ -30,9 +30,9 @@
 - `videos().list(part='status')` は `containsSyntheticMedia` を返さないため読み戻しに使えない。`videos().update(part='status', body=...)` のレスポンスで6本すべて `containsSyntheticMedia=true` を確認（新3本へ再設定済み、`google-api-python-client 2.202.0` の discovery schema に当該フィールドあり）。
 
 
-## クォータ回復後に実行する手順
+## 実行した差し替え手順（記録）
 
-各 slug について、**旧版を削除する前に**新IDを同時刻で予約する。旧版は private のままだが、予約時刻が来ると公開されるため、二重公開を避けるため新予約後に削除する。
+各 slug について、旧版を削除する前に新IDを同時刻で予約した。旧版は private のままだが予約時刻が来ると公開されるため、新予約後に削除した。
 
 ```bash
 # 1) 新バージョンを非公開アップ（旧IDは superseded に記録される）

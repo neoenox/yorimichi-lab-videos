@@ -2,7 +2,7 @@
 
 ## 目的と調査範囲
 
-予約済み6本（初回は 2026-12-01 20:00 JST の `solo_sakoku`）について、公開直後と公開後の監視で何が取れて何が取れないかを整理した。**本ファイルはコードとドキュメントの静的調査のみ**。YouTubeへの接続、`yt_api.py` の実行（読み取りも含む）、予約・公開設定の変更、台帳・既存ドキュメントの変更は行っていない。下表の「公開予定」は台帳 `data/youtube_ids.json` の記録値を JST に換算したもので、API 読み戻しによる再確認は未実施。
+予約済み6本（初回は 2026-12-01 20:00 JST の `solo_sakoku`）について、公開直後と公開後の監視で何が取れて何が取れないかを整理した。作成時はコードとドキュメントの静的調査のみだったが、2026-11-28 17:23 JST の差し替え時に API 読み戻しを実施し、新3本の `publishAt`、旧3IDの削除、`videos().update` レスポンスの `containsSyntheticMedia=true` を確認済み（`videos().list` は当該フィールドを返さない）。下表の「公開予定」は台帳 `data/youtube_ids.json` の記録値を JST に換算したもので、API 読み戻しとも一致している。
 
 根拠としたファイル: `scripts/yt_api.py`、`scripts/solo_schedule.py`、`scripts/check_published.py`、`scripts/check_publish.py`、`scripts/collect_stats.py`、`scripts/attach_captions.py`、`scripts/_wait_processed.py`、`scripts/preflight_replace.py`、`data/youtube_ids.json`、`docs/SHORTS_PRODUCTION_NOTES.md`、`docs/PRODUCTION_CYCLE.md`、`docs/SOLO_SHORT_PROCEDURE.md`、`docs/ANALYSIS_2026-11-01_long_zero_views.md`、および既存の記録 `docs/research/20261128_four_shorts_production.md` / `20261127_person_experiment_build.md` / `20261127_person_experiment_reviews.md` / `20261127_shorts_competitor_survey.md` / `data/studio_notes.md`。
 
