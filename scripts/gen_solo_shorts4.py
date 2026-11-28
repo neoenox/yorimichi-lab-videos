@@ -14,12 +14,14 @@ def J(n, pack, o):
         print('skip', n, '(長尺が台帳にない)'); return
     o['long_id'] = rec['video_id']
     o.setdefault('credit', CREDIT)
+    o.setdefault('hook_card', False)
+    o.setdefault('cta', False)
     (R / 'data' / f'short_{n}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
     print('wrote', n)
 
 
 def end():
-    return dict(text='くわしくは、長い動画で、確かめています。', end=True)
+    return dict(text='', end=True)
 
 
 def A(slug, name): return f'assets/{slug}/art_{name}.png'

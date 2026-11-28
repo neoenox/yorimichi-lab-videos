@@ -47,16 +47,16 @@ notes = ('■ 日本語版Wikipedia「徳川光圀」(2026年11月8日に原文�
 o = dict(title='水戸黄門は、本当に全国を旅した？', head='水戸黄門は全国を旅した？', pron=f'data/{slug}_pron.json', art='assets/tohoku/bg_one.png',
          hook=scenes[0]['text'], notes=notes, answer='本物の光圀が訪れた記録は、ほぼ関東だけ',
          credit='・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・史実の再現ではありません\n・図・表：自作',
-         suffix='整理', nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
+         suffix='確かめる', hook_card=False, cta=False, nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
 (R / 'data' / f'short_solo_{slug}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
 
 # --- 台本レビュー依頼用のテキスト(動画を作る前に、ChatGPTへ渡す) ---
-L = [f"タイトル案: {o['title']} 約60秒で整理 #Shorts", f"冒頭の結論カード: {o['answer']}", '', '【場面ごとの台本(ナレーション)・画面の文字・図・背景の予定】']
+L = [f"タイトル案: {o['title']} 約55秒で確かめる #Shorts", f"冒頭の結論(言葉のみ・カードなし): {o['answer']}", '', '【場面ごとの台本(ナレーション)・画面の文字・図・背景の予定】']
 for i, s in enumerate(scenes):
     v = s['viz']
     vz = ' / '.join(f'{a}={b}' for a, b in v['events']) if v['type'] == 'timeline' else json.dumps(v, ensure_ascii=False)
     L += [f'場面{i + 1}', f"  ナレーション: {s['text']}", f"  大見出し: {s['big']} / 小見出し: {s['sub']} / 出典表示: {s['src']}", f'  図: {vz}', f'  背景(AI生成映像)の予定: {BG_PLAN[i]}']
-L += ['', '【終わりの画面のナレーション】出典は、説明欄にまとめています。チャンネル登録も、お願いします。', '', '【説明欄(根拠と未確認)】', notes]
+L += ['', '【説明欄(根拠と未確認)】', notes]
 out = Path('E:/rekishikaisetu/out') / f'script_solo_{slug}.txt'
 out.write_text('\n'.join(L), encoding='utf8')
 print('ok', len('\n'.join(L)), '字 ->', out)

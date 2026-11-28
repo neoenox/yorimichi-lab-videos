@@ -20,7 +20,7 @@ def mk(slug, title, head, hook, answer, notes, pron, scenes):
         sc.append(d)
     sc.append(dict(text='', end=True, vid=V(1), dim=0.7))
     o = dict(title=title, head=head, pron=f'data/{slug}_pron.json', art='assets/tohoku/bg_one.png', hook=hook, notes=notes + NOTE_TAIL, answer=answer,
-             credit=BG, suffix='整理', nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
+             credit=BG, suffix='確かめる', hook_card=False, cta=False, nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
     (R / 'data' / f'short_solo_{slug}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
     print('ok', slug)
 

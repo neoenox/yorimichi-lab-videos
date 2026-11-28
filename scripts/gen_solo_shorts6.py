@@ -12,12 +12,14 @@ CREDIT_MAP = '・図：自作（国土地理院タイル(陰影起伏図・標�
 def J(n, pack, o):
     o['long_id'] = IDS[pack]['video_id']
     o.setdefault('credit', CREDIT_ART)
+    o.setdefault('hook_card', False)
+    o.setdefault('cta', False)
     (R / 'data' / f'short_{n}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
     print('wrote', n, o['long_id'])
 
 
 def end():
-    return dict(text='くわしくは、長い動画で、確かめています。', end=True)
+    return dict(text='', end=True)
 
 
 def A(slug, name): return f'assets/{slug}/art_{name}.png'
