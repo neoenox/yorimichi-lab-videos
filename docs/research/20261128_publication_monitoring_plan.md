@@ -11,13 +11,13 @@
 | # | 台帳キー | video_id | 公開予定（JST） | publishAt（UTC／台帳記録） | 備考 |
 |---|---|---|---|---|---|
 | 1 | `short_solo_sakoku` | `_MyERLN94-c` | 2026-12-01(火) 20:00 | `2026-12-01T11:00:00Z` | 人物あり版。初回公開 |
-| 2 | `short_solo_hinoeuma` | `xjgG6JdyME8` | 2026-12-02(水) 20:00 | `2026-12-02T11:00:00Z` | 人物なし版。上と対の比較実験 |
+| 2 | `short_solo_hinoeuma` | `CKuwF7lJpog`（旧 `xjgG6JdyME8` は削除済み） | 2026-12-02(水) 20:00 | `2026-12-02T11:00:00Z` | 人物なし版。上と対の比較実験 |
 | 3 | `short_solo_cold_bath` | `MwRrMU8NGw0` | 2026-12-03(木) 20:00 | `2026-12-03T11:00:00Z` | 2026-11-28 制作の4本 |
 | 4 | `short_solo_winter_sunrise` | `DcnTyCM8KMk` | 2026-12-04(金) 20:00 | `2026-12-04T11:00:00Z` | 同上 |
-| 5 | `short_solo_edo_soba` | `RBvI_H3J5vo` | 2026-12-05(土) 20:00 | `2026-12-05T11:00:00Z` | 同上 |
-| 6 | `short_solo_mountain_extremes` | `H34gTvrXkEI` | 2026-12-08(火) 20:00 | `2026-12-08T11:00:00Z` | 同上 |
+| 5 | `short_solo_edo_soba` | `Awcs4EE0NzY`（旧 `RBvI_H3J5vo` は削除済み） | 2026-12-05(土) 20:00 | `2026-12-05T11:00:00Z` | 同上 |
+| 6 | `short_solo_mountain_extremes` | `eFBN1EDGa78`（旧 `H34gTvrXkEI` は削除済み） | 2026-12-08(火) 20:00 | `2026-12-08T11:00:00Z` | 同上 |
 
-台帳上の6本はいずれも `privacy: "private"`、`via: "api"`、`superseded: []`、`deleted: []`。UTC→JST は +9時間で、`cmd_schedule()` も同じ換算を使う（`scripts/yt_api.py:257-270`）。予約後も `privacyStatus` は `private` のままで、`publishAt` に UTC が入る（`docs/SHORTS_PRODUCTION_NOTES.md:166-175`）。
+台帳上の6本はいずれも `privacy: "private"`、`via: "api"`、`superseded: []`。差し替え3本は旧IDが `deleted` に移動済み。UTC→JST は +9時間で、`cmd_schedule()` も同じ換算を使う（`scripts/yt_api.py:257-270`）。予約後も `privacyStatus` は `private` のままで、`publishAt` に UTC が入る（`docs/SHORTS_PRODUCTION_NOTES.md:166-175`）。
 
 ## 2. 既存コマンドで取得できる情報
 

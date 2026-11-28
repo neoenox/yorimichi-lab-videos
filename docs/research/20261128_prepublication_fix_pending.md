@@ -1,26 +1,34 @@
-# 公開前QAの修正と差し替え保留（2026-11-28）
+# 公開前QAの修正と差し替え完了（2026-11-28）
 
 ## 判定
 
-公開前UI QA（`20261128_prepublication_ui_qa.md`）で指摘された単語・数値途中の改行は、3本すべて修正・再描画して実フレームで解消を確認した。ただし**差し替えアップロードは未実施**。当日の YouTube API クォータを試算すると残りが約1,600ユニットで、1本あたり約2,102ユニットの新バージョンアップができないため。
+公開前UI QA（`20261128_prepublication_ui_qa.md`）で指摘された単語・数値途中の改行は3本すべて修正・再描画し、実フレームで解消を確認した。当日は4本の新規アップでクォータ残りが約1,600ユニットだったため差し替えを保留したが、**2026-11-28 17:23 JST にクォータ回復後、3本すべて差し替え完了**した。
 
-- 今日の消費見積もり: 新規4本のアップ 4×2,051 = 8,204、予約 4×51 = 204、合計約8,408／10,000。残り約1,592。
-- 根拠: `scripts/replace_versions.py:50-51` の `COST_SHORT = 2102`、`scripts/daily_quota_run.py:191` の `short_upload` 2,051。
-- Google API のクォータは太平洋時間 0:00（冬季は日本時間 17:00）に回復する。**2026-11-28 17:00 JST 以降**に改めて実行する。データ API 自体には残クォータを返すエンドポイントがなく、上記は自分のコマンド履歴からの試算である。
+- 実行: `upload --new-version` → 処理完了待ち → `cmd_schedule(..., synthetic=True)` → `yt.save_ids_atomic()` で `publishAt` 書き戻し → 旧3IDだけ個別削除。
+- コスト見積もり: 3×2,102 = 6,306ユニット。Google APIに残クォータの読み取り手段はない。
+- 旧版は削除前にすべて `private` であることを確認済み。`delete-superseded` は使っていない。
 
 ## 修正済みの3本
 
-| slug | 修正 | 尺 | 旧ID（まだ予約済み） | 予約（JST） |
-|---|---|---|---|---|
-| `solo_hinoeuma` | scene2 に読点を追加し「火事が多／い」「丙午／生まれ」「変わ／った」を解消。台本92字→91字 | 52.47秒 | `xjgG6JdyME8` | 12/2 20:00 |
-| `solo_edo_soba` | 「区別される、とされます」「節分が12月に来る年もありました」に変更 | 52.93秒 | `RBvI_H3J5vo` | 12/5 20:00 |
-| `solo_mountain_extremes` | answer を `富士山3776m・弁天山6.1m` に短縮し、数値分割を解消。「自然の山」条件は notes／シーン／claims に維持 | 57.23秒 | `H34gTvrXkEI` | 12/8 20:00 |
+| slug | 修正 | 尺 | 旧ID（削除済み） | 新ID | 予約（JST） |
+|---|---|---|---|---|---|
+| `solo_hinoeuma` | scene2 に読点を追加し「火事が多／い」「丙午／生まれ」「変わ／った」を解消。台本92字→91字 | 52.47秒 | `xjgG6JdyME8` | `CKuwF7lJpog` | 12/2 20:00 |
+| `solo_edo_soba` | 「区別される、とされます」「節分が12月に来る年もありました」に変更 | 52.93秒 | `RBvI_H3J5vo` | `Awcs4EE0NzY` | 12/5 20:00 |
+| `solo_mountain_extremes` | answer を `富士山3776m・弁天山6.1m` に短縮し、数値分割を解消。「自然の山」条件は notes／シーン／claims に維持 | 57.23秒 | `H34gTvrXkEI` | `eFBN1EDGa78` | 12/8 20:00 |
 
 - 生成器: `scripts/gen_solo_experiment_person.py:118-119`、`scripts/gen_solo_edo_soba.py:41`、`scripts/gen_solo_mountain_extremes.py:135`
 - spec は3本とも `check_short_evidence.py` exit 0（WARN 4件のみ）。
 - 投稿パック `upload/short_solo_{hinoeuma,edo_soba,mountain_extremes}/` は修正後の動画・字幕・概要欄で再パック済み。
 - 確認フレーム: `cache/_experiment_frames/hinoeuma_26.0.png`、`edo_soba_22.0.png`、`mountain_extremes_54.0.png`（いずれも git 跟踪外）。
 - `sakoku`、`cold_bath`、`winter_sunrise` は差し替え不要。音声QAは6本すべてで差し替え根拠なしだった。
+
+### 差し替え後のAPI確認（2026-11-28 17:24 JST）
+
+- 新3本: `privacyStatus=private`、`uploadStatus=processed`、`publishAt` は元の日本時刻のまま（`11:00:00Z`）。字幕は `captions ok`。
+- `check_slots.py --days 14` で6本の予約を確認。同時刻の重複なし。
+- 旧3IDは `videos().list` で0件、台帳では `deleted` に移動、`superseded` は空。
+- `videos().list(part='status')` は `containsSyntheticMedia` を返さないため読み戻しに使えない。`videos().update(part='status', body=...)` のレスポンスで6本すべて `containsSyntheticMedia=true` を確認（新3本へ再設定済み、`google-api-python-client 2.202.0` の discovery schema に当該フィールドあり）。
+
 
 ## クォータ回復後に実行する手順
 
@@ -78,5 +86,5 @@ yt.save_ids_atomic(d)
 
 ## 未確認
 
-- 差し替え後の API 状態（新IDの `publishAt`、`containsSyntheticMedia`、字幕、旧IDの削除）は未実施のため未確認。
+- 差し替え後の API 状態は上節のとおり確認済み。未確認はスマホ実機の UI オーバーレイと全編実聴のみ。
 - 3本の全編実聴とスマホ実機UIは、いずれも公開前QAで「機械・静止画で確認した範囲」にとどまる。

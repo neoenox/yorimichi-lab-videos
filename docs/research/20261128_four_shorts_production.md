@@ -6,10 +6,12 @@
 |---|---|---|---|---|
 | `solo_cold_bath` | 風邪のときの入浴は昔の常識か | 55.9秒 | `MwRrMU8NGw0` | 2026-12-03 20:00 |
 | `solo_winter_sunrise` | 冬至は一番日の出が遅い日ではない | 57.6秒 | `DcnTyCM8KMk` | 2026-12-04 20:00 |
-| `solo_edo_soba` | 江戸時代にも年越しそばはあったか | 52.6秒 | `RBvI_H3J5vo` | 2026-12-05 20:00 |
-| `solo_mountain_extremes` | 日本一高い山と低い山の定義 | 57.2秒 | `H34gTvrXkEI` | 2026-12-08 20:00 |
+| `solo_edo_soba` | 江戸時代にも年越しそばはあったか | 52.9秒 | `Awcs4EE0NzY`（旧 `RBvI_H3J5vo` は削除済み） | 2026-12-05 20:00 |
+| `solo_mountain_extremes` | 日本一高い山と低い山の定義 | 57.2秒 | `eFBN1EDGa78`（旧 `H34gTvrXkEI` は削除済み） | 2026-12-08 20:00 |
 
-すべて `privacy=private`、`uploadStatus=processed`、日本語字幕付き。`containsSyntheticMedia=True` は `scripts/solo_schedule.py` から `yt_api.cmd_schedule(..., synthetic=True)` で設定した。
+すべて `privacy=private`、`uploadStatus=processed`、日本語字幕付き。`containsSyntheticMedia=True` は `cmd_schedule(..., synthetic=True)` で設定し、`videos().update` のレスポンスで6本すべて確認した（`videos().list` は当該フィールドを返さない）。
+
+`hinoeuma` の動画IDは字幕改行修正に伴い `xjgG6JdyME8` → `CKuwF7lJpog` へ差し替えた（旧IDは削除済み）。詳細は `20261128_prepublication_fix_pending.md`。
 
 ## 出典と制作
 

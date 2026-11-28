@@ -1778,11 +1778,13 @@
   "publishAt": "2026-12-01T11:00:00Z"
  },
  "short_solo_hinoeuma": {
-  "video_id": "xjgG6JdyME8",
+  "video_id": "CKuwF7lJpog",
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "xjgG6JdyME8"
+  ],
   "publishAt": "2026-12-02T11:00:00Z"
  },
  "short_solo_cold_bath": {
@@ -1802,19 +1804,23 @@
   "publishAt": "2026-12-04T11:00:00Z"
  },
  "short_solo_edo_soba": {
-  "video_id": "RBvI_H3J5vo",
+  "video_id": "Awcs4EE0NzY",
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "RBvI_H3J5vo"
+  ],
   "publishAt": "2026-12-05T11:00:00Z"
  },
  "short_solo_mountain_extremes": {
-  "video_id": "H34gTvrXkEI",
+  "video_id": "eFBN1EDGa78",
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "H34gTvrXkEI"
+  ],
   "publishAt": "2026-12-08T11:00:00Z"
  }
 }
