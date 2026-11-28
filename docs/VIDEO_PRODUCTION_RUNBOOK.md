@@ -700,6 +700,8 @@ tools\blender-4.5.3-windows-x64\blender.exe -b -t 6 --python scripts\hn_render.p
 ## 2026-10-29 追記：単独Short（量産ライン）
 - 長尺の要約ではなく、一つの切り口で完結するShortを `scripts/gen_solo_shorts.py` で作る。長尺のイラスト・読み辞書を流用するので画像生成は要らない。7本を、spec作成から非公開アップまで、約15分で作れた。
 - 流れ：`gen_solo_shorts.py` → `make_short2.py solo_<名>` → `pack_short.py solo_<名> <長尺pack>` → `yt_api.py upload short_solo_<名>`。
+- 2026-11-28以降の新規制作: `gen_solo_shorts*.py` の `J()` は `hook_card=False` / `cta=False` を明示し、`end()` は `dict(text='', end=True)`（結論で止める）。タイトルは「〜で整理」ではなく「〜で確かめる」、末尾の登録誘導・「出典は説明欄に…」の口頭案内は入れない。`make_short2.py` の既定も `cta=False` / `hook_card=False` に変更済みで、明示TrueのspecだけCTA・結論カードを出す。概要欄の「長い動画にまとめています」はテキストなので残してよい。
+- 古いspecをそのまま再現したい場合は、再生成せず保存済みの `data/*.json` と既存成果物を使う。2026-11-28以降のジェネレータは新ルールを前提としている。
 - 公開は、元の長尺の公開日よりあとにする（説明欄のリンク切れを避ける）。
 - 方針：エンタメ優先なので、査読は省き、読み確認(kana)だけ見る。
 - 単独Shortは、作ったら各場面のコマを並べた一覧(contact sheet)を目で確認する。読み確認(kana)だけでは、タイトルの画面はみ出し(19字超)、見出しの語中折り返し、src なしの補足枠(中身が空に見える)を拾えない。見出しは短く、補足枠(sub)には必ず src も付ける。
