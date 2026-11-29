@@ -31,7 +31,7 @@
 |---|---|---|---|
 | `earliest_sunset` | `Ce7c8GDrOCo` | 12/9 20:00 | private / publishAt 12-09T11:00Z / tags 9 / 字幕 ja / synthetic true |
 | `autumn_equinox` | `73_m0nrDkA0` | 12/10 20:00 | private / publishAt 12-10T11:00Z / tags 8 / 字幕 ja / synthetic true |
-| `typhoon_turn` | `XDHa7R_uxHw` | 12/11 20:00 | private / publishAt 12-11T11:00Z / tags 8 / 字幕 ja / synthetic true |
+| `typhoon_turn` | `oTNukHksPg4`（旧 `XDHa7R_uxHw` は削除済み） | 12/11 20:00 | private / publishAt 12-11T11:00Z / tags 8 / 字幕 ja / synthetic true |
 
 CDP（自動化Chromeのプロファイル）から YouTube Studio のアップロード画面で3本を非公開保存し、その後 `yt_api.cmd_schedule(..., synthetic=True)` と `videos().update(part='snippet')` でメタデータを設定した。アップロードそのものに Data API の Large Upload クォータを使っていない。`videos().list(part='status')` は `containsSyntheticMedia` を返さないため、更新レスポンスで `true` を確認した。
 
@@ -47,10 +47,9 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - 動画ID・予約枠は確定済み（12/9・10・11 20:00 JST、IDは上表）。未確認は公開後の継続率とスマホ実機UIのみ。
 - 全編実聴・スマホ実機UIは公開前の別ゲートとして残す。
 
-### 全9本プレビュー後の追加指摘（未対応）
+### 全9本プレビュー後の追加修正（完了）
 
-- `typhoon_turn`（`XDHa7R_uxHw`）の後半2シーンに、フォールバックで流用した `sakoku` の帆船クリップが写っており、台風の題材と不一致。
-- 修正版の動画・投稿パックは再作成済み（clip4=東京の屋根、clip5=冬の街路、5クリップのmd5はすべて異なる、尺52.57秒）。
-- 差し替え試行: APIで新版 `euiM1GX4OUc` をアップしたが通信タイムアウトで `uploadStatus=uploaded` のまま処理が進まず、予約・旧ID削除に至らなかった。孤立した `euiM1GX4OUc` は private であることを確認して削除済み。旧ID `XDHa7R_uxHw` は現在も12/11 20:00に予約済みで、YouTube上は帆船版のまま。
-- CDP再アップロードは自動化ChromeのCDP端点（9224）が消えていたため試行できず。Google本人確認ダイアログが再出る可能性もある。
-- 次回対応: 回線安定後に `upload/short_solo_typhoon_turn/` から新版を非公開アップ → 12/11 20:00に予約 → `XDHa7R_uxHw` を削除 → 台帳更新。尺台本・spec・パックは修正済みなので再生成不要。
+- `typhoon_turn` の後半2シーンに帆船クリップが写っていたため、clip4=東京の屋根、clip5=冬の街路へ差し替えた（5クリップのmd5すべて異なる、尺52.57秒）。
+- 最初のAPIアップロードは通信タイムアウトで `uploadStatus=uploaded` のまま停止したため、孤立した `euiM1GX4OUc` を private 確認後に削除。
+- CDP端点が9666で復帰したため、修正版を `oTNukHksPg4` として非公開アップ → 12/11 20:00に予約 → 旧 `XDHa7R_uxHw` を削除。
+- 更新レスポンスで `containsSyntheticMedia=true` を確認。`cache/verify_after_replace.py` は9本すべて OK、`check_slots.py --days 14` で同時刻重複なし。
