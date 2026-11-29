@@ -26,12 +26,12 @@
 
 ## 差し替え予算の分割
 
-1本あたり約2,102ユニット。6本で約12,612ユニットになり1日上限10,000を超えるため、2日に分ける。
+CDPアップロードで先の3本をLarge Uploadクォータなしで差し替えたため、残り3本（約6,306ユニット）は11/29 17:00 JSTのクォータ窓で実行できる。
 
 | 日（JST 17:00以降） | 対象 | 公開日 |
 |---|---|---|
-| 2026-11-29 | `sakoku` / `hinoeuma` / `cold_bath` | 12/1 / 12/2 / 12/3 |
-| 2026-11-30 | `winter_sunrise` / `edo_soba` / `mountain_extremes` | 12/4 / 12/5 / 12/8 |
+| 2026-11-29（CDPで完了） | `sakoku` / `hinoeuma` / `cold_bath` | 12/1 / 12/2 / 12/3 |
+| 2026-11-29 17:00以降（API方式） | `winter_sunrise` / `edo_soba` / `mountain_extremes` | 12/4 / 12/5 / 12/8 |
 
 - [x] 14本の新規クリップ生成とmd5確認（全14本、6本すべて5クリップ一意）
 - [x] 生成器の再実行・specゲート・6本再描画（check_short_evidence exit 0／WARN 9件、ffprobe 52.5〜57.6秒）
@@ -40,7 +40,7 @@
   - `hinoeuma`: `CKuwF7lJpog` → `U-woL00x7DU`（12/2 20:00）
   - `cold_bath`: `MwRrMU8NGw0` → `n7xb8RTCVFU`（12/3 20:00）
   - 3本とも private / publishAt / tags 8件 / 字幕 ja / synthetic true を確認。旧IDは削除済み（hinoeumaは過去の旧ID `xjgG6JdyME8` も含め deleted に記録）。
-- [ ] 残り3本差し替え（winter_sunrise / edo_soba / mountain_extremes）: CDPアップロードはGoogleの本人確認ダイアログで停止。17:00以降にAPI方式（`cache/replace_six.py 2`）で実行する。
+- [ ] 残り3本差し替え（winter_sunrise / edo_soba / mountain_extremes）: 11/29 17:00以降にAPI方式（`cache/replace_six.py 2`）で実行する。
 - [ ] 台帳・記録の更新とコミット
 
 ## 未確認
