@@ -49,7 +49,8 @@
 
 **「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
 
-2026-11-23 に AGENTS.md の「イラスト・背景画像は必ずChatGPTに依頼する」を削除し、「背景映像は FreeVideo の AI 映像を使う」に置き換えた（オーナー確認）。古い記述を見て ChatGPT 画像生成を前提にしないこと。
+2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
+h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
 
