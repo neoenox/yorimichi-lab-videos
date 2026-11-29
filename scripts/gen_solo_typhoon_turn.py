@@ -75,8 +75,8 @@ needs_research = [
 ]
 
 WOMAN_PROMPT = (
-    'A woman in a light raincoat standing at the edge of a quiet coastal town under an overcast sky, '
-    'wind moving her hair, calm expression, soft gray morning light, '
+    'A woman in a light raincoat standing on a quiet coastal lane at dawn, wet pavement and low wooden walls behind her, '
+    'no open sky in frame, wind moving her hair, calm expression, no signs, no poles, '
     'the camera slowly gliding closer, cinematic realistic look.'
 )
 FV = [

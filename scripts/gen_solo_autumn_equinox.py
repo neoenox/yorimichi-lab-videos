@@ -81,9 +81,9 @@ needs_research = [
 ]
 
 WOMAN_PROMPT = (
-    'A woman in a simple light coat standing beside a quiet stone path in an autumn park at dawn, '
-    'fallen leaves on the ground, soft morning light through trees, calm expression, '
-    'the camera slowly gliding closer, cinematic realistic look.'
+    'A woman in a simple light coat standing on a stone path in a quiet autumn park at dawn, '
+    'fallen leaves around her feet, warm low light through bare trees, calm expression, '
+    'framing cropped below the rooftops with no open sky, no signs, the camera slowly gliding closer, cinematic realistic look.'
 )
 FV = [
     WOMAN_PROMPT,

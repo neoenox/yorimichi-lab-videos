@@ -53,3 +53,13 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - 最初のAPIアップロードは通信タイムアウトで `uploadStatus=uploaded` のまま停止したため、孤立した `euiM1GX4OUc` を private 確認後に削除。
 - CDP端点が9666で復帰したため、修正版を `oTNukHksPg4` として非公開アップ → 12/11 20:00に予約 → 旧 `XDHa7R_uxHw` を削除。
 - 更新レスポンスで `containsSyntheticMedia=true` を確認。`cache/verify_after_replace.py` は9本すべて OK、`check_slots.py --days 14` で同時刻重複なし。
+
+### 冒頭クリップの重複解消（ローカル完了・YouTube差し替え未完）
+
+- 9本の `clip1.mp4` を照合すると `winter_sunrise` と `typhoon_turn`、`mountain_extremes` と `autumn_equinox` が同一md5で、サムネが同じに見えた。
+- `autumn_equinox` と `typhoon_turn` の冒頭女性クリップを256x448・5秒・低メモリ設定で新規生成。9本のclip1 md5はすべて異なることを確認。
+- 旧clip1は各 `assets/<slug>/fv/old/` へ退避。生成器の `WOMAN_PROMPT` と `prompts.json` も新しいプロンプトに更新。
+- 2本とも再描画・再パック完了（秋分51.48秒、台風52.57秒、根拠ゲート WARN 0）。
+- YouTube差し替えは失敗: CDPはタブが繰り返し閉じ、APIアップロードは35%でタイムアウト。未処理のまま残った `JC4AkDmE4T0` / `TX5DI1moz8M` は private を確認して削除済み。
+- 現在もYouTube上は旧ID（`autumn_equinox`=`73_m0nrDkA0`、`typhoon_turn`=`oTNukHksPg4`）が予約済みで、冒頭は旧クリップのまま。
+- 次回: 回線安定後（11/30 17:00 JST以降のクォータ窓が安全）に2本を `upload --new-version` → 同時刻予約 → 旧ID削除 → 台帳更新。
