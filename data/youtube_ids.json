@@ -1801,30 +1801,34 @@
   "publishAt": "2026-12-03T11:00:00Z"
  },
  "short_solo_winter_sunrise": {
-  "video_id": "DcnTyCM8KMk",
-  "privacy": "private",
-  "via": "api",
-  "superseded": [],
-  "deleted": [],
-  "publishAt": "2026-12-04T11:00:00Z"
- },
- "short_solo_edo_soba": {
-  "video_id": "Awcs4EE0NzY",
+  "video_id": "_o2Y13lUPKY",
   "privacy": "private",
   "via": "api",
   "superseded": [],
   "deleted": [
-   "RBvI_H3J5vo"
+   "DcnTyCM8KMk"
+  ],
+  "publishAt": "2026-12-04T11:00:00Z"
+ },
+ "short_solo_edo_soba": {
+  "video_id": "UPQevZo32RY",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [
+   "RBvI_H3J5vo",
+   "Awcs4EE0NzY"
   ],
   "publishAt": "2026-12-05T11:00:00Z"
  },
  "short_solo_mountain_extremes": {
-  "video_id": "eFBN1EDGa78",
+  "video_id": "j3Mdsn_NzI4",
   "privacy": "private",
   "via": "api",
   "superseded": [],
   "deleted": [
-   "H34gTvrXkEI"
+   "H34gTvrXkEI",
+   "eFBN1EDGa78"
   ],
   "publishAt": "2026-12-08T11:00:00Z"
  },

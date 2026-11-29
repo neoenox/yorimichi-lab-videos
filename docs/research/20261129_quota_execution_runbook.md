@@ -10,10 +10,10 @@
 
 | 実行時刻（JST） | コマンド | 必要ユニット（目安） |
 |---|---|---|
-| 2026-11-29 17:00以降 | `PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe cache/replace_six.py 2` | 約6,306 |
-- `replace_six.py 1` 相当の3本（sakoku / hinoeuma / cold_bath）はCDP方式で完了済み（再実行してもIDガードでスキップ）。
+| 2026-11-29 17:00以降 | 実行済み（`cache/replace_six.py 2`、3本とも新ID予約・旧ID削除完了） |
+- 全9本の予約を `cache/verify_after_replace.py` で確認済み（private / publishAt / tags / 字幕 / 旧ID削除）。
 - `replace_six.py 2` = `winter_sunrise` / `edo_soba` / `mountain_extremes`（公開 12/4・12/5・12/8）
-- `upload_three.py` は実行済みのため予定表から削除。残る作業は既存3本の差し替え1バッチのみ。
+- `upload_three.py` は実行済み。全作業が完了し、残る未確認は公開後の継続率とスマホ実機UIのみ。
 
 どのスクリプトも再実行安全:
 

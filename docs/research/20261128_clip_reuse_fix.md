@@ -40,9 +40,13 @@ CDPアップロードで先の3本をLarge Uploadクォータなしで差し替�
   - `hinoeuma`: `CKuwF7lJpog` → `U-woL00x7DU`（12/2 20:00）
   - `cold_bath`: `MwRrMU8NGw0` → `n7xb8RTCVFU`（12/3 20:00）
   - 3本とも private / publishAt / tags 8件 / 字幕 ja / synthetic true を確認。旧IDは削除済み（hinoeumaは過去の旧ID `xjgG6JdyME8` も含め deleted に記録）。
-- [ ] 残り3本差し替え（winter_sunrise / edo_soba / mountain_extremes）: 11/29 17:00以降にAPI方式（`cache/replace_six.py 2`）で実行する。
-- [ ] 台帳・記録の更新とコミット
+- [x] 残り3本差し替え（11/29 17:00 JST、API方式で完了）
+  - `winter_sunrise`: `DcnTyCM8KMk` → `_o2Y13lUPKY`（12/4 20:00）
+  - `edo_soba`: `Awcs4EE0NzY` → `UPQevZo32RY`（12/5 20:00）
+  - `mountain_extremes`: `eFBN1EDGa78` → `j3Mdsn_NzI4`（12/8 20:00）
+  - 9本すべて `private` / `publishAt` 台帳一致 / タグ8件以上 / 字幕ja / 旧ID削除を `cache/verify_after_replace.py` で確認。`check_slots.py --days 14` で同時刻重複なし。
+- [x] 台帳・記録の更新とコミット
 
 ## 未確認
 
-11/29の3本は差し替え完了。残り3本は本人確認ダイアログのためCDP方式を中断し、API方式に切り替える予定。予約中の動画は残り3本のみ旧版のまま。
+全6本の差し替えが完了し、9本の予約が確定した。残る未確認は公開後の継続率とスマホ実機UIのみ。
