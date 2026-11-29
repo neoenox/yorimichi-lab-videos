@@ -35,10 +35,14 @@
 
 - [x] 14本の新規クリップ生成とmd5確認（全14本、6本すべて5クリップ一意）
 - [x] 生成器の再実行・specゲート・6本再描画（check_short_evidence exit 0／WARN 9件、ffprobe 52.5〜57.6秒）
-- [ ] 11/29 17:00以降に3本差し替え（sakoku / hinoeuma / cold_bath）
-- [ ] 11/30 17:00以降に3本差し替え（winter_sunrise / edo_soba / mountain_extremes）
+- [x] 11/29の3本差し替え（CDPで非公開アップ → APIで同時刻予約・タグ・AI開示 → 旧ID削除。完了）
+  - `sakoku`: `_MyERLN94-c` → `Pjkg5c1zNwk`（12/1 20:00）
+  - `hinoeuma`: `CKuwF7lJpog` → `U-woL00x7DU`（12/2 20:00）
+  - `cold_bath`: `MwRrMU8NGw0` → `n7xb8RTCVFU`（12/3 20:00）
+  - 3本とも private / publishAt / tags 8件 / 字幕 ja / synthetic true を確認。旧IDは削除済み（hinoeumaは過去の旧ID `xjgG6JdyME8` も含め deleted に記録）。
+- [ ] 残り3本差し替え（winter_sunrise / edo_soba / mountain_extremes）: CDPアップロードはGoogleの本人確認ダイアログで停止。17:00以降にAPI方式（`cache/replace_six.py 2`）で実行する。
 - [ ] 台帳・記録の更新とコミット
 
 ## 未確認
 
-再描画までは完了。差し替えは11/29・11/30のクォータ回復を待つため、それまで予約中のYouTube動画は旧版（同一クリップ再利用あり）のまま。
+11/29の3本は差し替え完了。残り3本は本人確認ダイアログのためCDP方式を中断し、API方式に切り替える予定。予約中の動画は残り3本のみ旧版のまま。

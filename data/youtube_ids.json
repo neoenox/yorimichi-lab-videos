@@ -1770,29 +1770,34 @@
   "publishAt": "2026-11-28T03:00:00Z"
  },
  "short_solo_sakoku": {
-  "video_id": "_MyERLN94-c",
-  "privacy": "private",
-  "via": "api",
-  "superseded": [],
-  "deleted": [],
-  "publishAt": "2026-12-01T11:00:00Z"
- },
- "short_solo_hinoeuma": {
-  "video_id": "CKuwF7lJpog",
+  "video_id": "Pjkg5c1zNwk",
   "privacy": "private",
   "via": "api",
   "superseded": [],
   "deleted": [
-   "xjgG6JdyME8"
+   "_MyERLN94-c"
+  ],
+  "publishAt": "2026-12-01T11:00:00Z"
+ },
+ "short_solo_hinoeuma": {
+  "video_id": "U-woL00x7DU",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [
+   "xjgG6JdyME8",
+   "CKuwF7lJpog"
   ],
   "publishAt": "2026-12-02T11:00:00Z"
  },
  "short_solo_cold_bath": {
-  "video_id": "MwRrMU8NGw0",
+  "video_id": "n7xb8RTCVFU",
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "MwRrMU8NGw0"
+  ],
   "publishAt": "2026-12-03T11:00:00Z"
  },
  "short_solo_winter_sunrise": {

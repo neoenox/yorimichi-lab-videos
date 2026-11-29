@@ -3,19 +3,18 @@
 ## 状態
 
 - 新規3本（`earliest_sunset` / `autumn_equinox` / `typhoon_turn`）はCDPで非公開アップロードし、APIで12/9・10・11 20:00 JSTに予約済み（ID: `Ce7c8GDrOCo` / `73_m0nrDkA0` / `XDHa7R_uxHw`）。
-- 既存6本（12/1〜12/8公開）の同一クリップ再利用を解消した新版も、差し替えアップが未実施。
+- 既存6本の差し替えのうち11/29の3本（sakoku / hinoeuma / cold_bath）もCDPでアップ・予約・旧ID削除まで完了。残り3本はGoogleの本人確認ダイアログでCDP生成を中断したため、API方式で実行する。
 - Google API のクォータは太平洋時間 0:00（冬季は日本時間 17:00）に回復する。データ API に残クォータを返すエンドポイントはない。
 
 ## 実行順序
 
 | 実行時刻（JST） | コマンド | 必要ユニット（目安） |
 |---|---|---|
-| 2026-11-29 17:00以降 | `PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe cache/replace_six.py 1` | 約6,306 |
-| 2026-11-30 17:00以降 | 同上 `cache/replace_six.py 2` | 約6,306 |
+| 2026-11-30 17:00以降 | `PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe cache/replace_six.py 2` | 約6,306 |
 
-- `replace_six.py 1` = `sakoku` / `hinoeuma` / `cold_bath`（公開 12/1・12/2・12/3）
+- `replace_six.py 1` 相当の3本（sakoku / hinoeuma / cold_bath）はCDP方式で完了済み（再実行してもIDガードでスキップ）。
 - `replace_six.py 2` = `winter_sunrise` / `edo_soba` / `mountain_extremes`（公開 12/4・12/5・12/8）
-- `upload_three.py` は実行済みのため予定表から削除。残る作業は既存6本の差し替え2バッチのみ。
+- `upload_three.py` は実行済みのため予定表から削除。残る作業は既存3本の差し替え1バッチのみ。
 
 どのスクリプトも再実行安全:
 
