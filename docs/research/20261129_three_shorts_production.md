@@ -57,9 +57,8 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 ### 冒頭クリップの重複解消（ローカル完了・YouTube差し替え未完）
 
 - 9本の `clip1.mp4` を照合すると `winter_sunrise` と `typhoon_turn`、`mountain_extremes` と `autumn_equinox` が同一md5で、サムネが同じに見えた。
-- `autumn_equinox` と `typhoon_turn` の冒頭女性クリップを256x448・5秒・低メモリ設定で新規生成。9本のclip1 md5はすべて異なることを確認。
+- `autumn_equinox` と `typhoon_turn` の冒頭女性クリップを新規生成（最終的に他シーンと揃えた384x704・7.3秒）。9本のclip1 md5はすべて異なることを確認。当初の256x448・5秒版は解像度とテンポがずれるため再生成して破棄。
 - 旧clip1は各 `assets/<slug>/fv/old/` へ退避。生成器の `WOMAN_PROMPT` と `prompts.json` も新しいプロンプトに更新。
 - 2本とも再描画・再パック完了（秋分51.48秒、台風52.57秒、根拠ゲート WARN 0）。
 - YouTube差し替えは失敗: CDPはタブが繰り返し閉じ、APIアップロードは35%でタイムアウト。未処理のまま残った `JC4AkDmE4T0` / `TX5DI1moz8M` は private を確認して削除済み。
-- 現在もYouTube上は旧ID（`autumn_equinox`=`73_m0nrDkA0`、`typhoon_turn`=`oTNukHksPg4`）が予約済みで、冒頭は旧クリップのまま。
-- 次回: 回線安定後（11/30 17:00 JST以降のクォータ窓が安全）に2本を `upload --new-version` → 同時刻予約 → 旧ID削除 → 台帳更新。
+- 次回: 11/30 17:00 JSTのクォータ窓で `cache/replace_two_unique.py` を実行（端末ジョブ `term-96b43b3c-3` が待機中）。2本を `upload --new-version` → 同時刻予約 → 旧ID削除 → 台帳更新。尺台本・spec・パックは完成済みなので再生成不要。
