@@ -54,7 +54,7 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - CDP端点が9666で復帰したため、修正版を `oTNukHksPg4` として非公開アップ → 12/11 20:00に予約 → 旧 `XDHa7R_uxHw` を削除。
 - 更新レスポンスで `containsSyntheticMedia=true` を確認。`cache/verify_after_replace.py` は9本すべて OK、`check_slots.py --days 14` で同時刻重複なし。
 
-### 冒頭クリップの重複解消（ローカル完了・YouTube差し替え未完）
+### 冒頭クリップの重複解消（完了）
 
 - 9本の `clip1.mp4` を照合すると `winter_sunrise` と `typhoon_turn`、`mountain_extremes` と `autumn_equinox` が同一md5で、サムネが同じに見えた。
 - `autumn_equinox` と `typhoon_turn` の冒頭女性クリップを新規生成（最終的に他シーンと揃えた384x704・7.3秒）。9本のclip1 md5はすべて異なることを確認。当初の256x448・5秒版は解像度とテンポがずれるため再生成して破棄。
@@ -62,5 +62,5 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - 2本とも再描画・再パック完了（秋分51.48秒、台風52.57秒、根拠ゲート WARN 0）。
 - YouTube差し替えは失敗: CDPはタブが繰り返し閉じ、APIアップロードは35%でタイムアウト。未処理のまま残った `JC4AkDmE4T0` / `TX5DI1moz8M` は private を確認して削除済み。
 - 11/30 09:00頃、CDPアップロード（ブラウザは途中で落ちたが動画は処理完了）で秋分を新版 `lQ4D6_C2_Uw` へ差し替え、12/10 20:00予約・タグ8件・AI開示true・旧 `73_m0nrDkA0` 削除を確認。台帳更新済み。
-- 台風はCDP経由で新版 `bbSk2SwikrY` のアップロード・処理完了まで成功したが、予約・タグ・旧ID削除の前にAPI認証が期限切れ（`未認証です。先に: python scripts/yt_api.py auth`）となり停止。旧 `oTNukHksPg4` は12/11 20:00に予約済みのまま。17:10の端末ジョブも失敗するため停止した。
-- 再開手順: ユーザーが `E:/rekishikaisetu-honnoji` で `C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/yt_api.py auth` を実行して認証を更新後、`bbSk2SwikrY` を12/11 20:00に予約しタグ・AI開示を設定、`oTNukHksPg4` を削除して台帳を更新する。
+- 認証更新後、台風も新版 `bbSk2SwikrY` を12/11 20:00に予約し、タグ8件・字幕ja・`synthetic=true` を確認、旧 `oTNukHksPg4` を削除。台帳更新済み。
+- `cache/verify_after_replace.py` は9本すべてOK。`check_slots.py --days 14` で12/1〜12/11の9本に同時刻重複なし。固有の冒頭女性クリップ9本がすべて反映された。
