@@ -1833,31 +1833,35 @@
   "publishAt": "2026-12-08T11:00:00Z"
  },
  "short_solo_earliest_sunset": {
-  "video_id": "Ce7c8GDrOCo",
+  "video_id": "jf2oXSyv7mE",
   "privacy": "private",
-  "via": "api-browser",
+  "via": "api",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "Ce7c8GDrOCo"
+  ],
   "publishAt": "2026-12-09T11:00:00Z"
  },
  "short_solo_autumn_equinox": {
-  "video_id": "lQ4D6_C2_Uw",
+  "video_id": "7Zu05Dfwjm4",
   "privacy": "private",
-  "via": "api-browser",
+  "via": "api",
   "superseded": [],
   "deleted": [
-   "73_m0nrDkA0"
+   "73_m0nrDkA0",
+   "lQ4D6_C2_Uw"
   ],
   "publishAt": "2026-12-10T11:00:00Z"
  },
  "short_solo_typhoon_turn": {
-  "video_id": "bbSk2SwikrY",
+  "video_id": "YEPkA0S6uPg",
   "privacy": "private",
-  "via": "api-browser",
+  "via": "api",
   "superseded": [],
   "deleted": [
    "XDHa7R_uxHw",
-   "oTNukHksPg4"
+   "oTNukHksPg4",
+   "bbSk2SwikrY"
   ],
   "publishAt": "2026-12-11T11:00:00Z"
  }
