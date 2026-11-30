@@ -52,7 +52,7 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - `typhoon_turn` の後半2シーンに帆船クリップが写っていたため、clip4=東京の屋根、clip5=冬の街路へ差し替えた（5クリップのmd5すべて異なる、尺52.57秒）。
 - 最初のAPIアップロードは通信タイムアウトで `uploadStatus=uploaded` のまま停止したため、孤立した `euiM1GX4OUc` を private 確認後に削除。
 - CDP端点が9666で復帰したため、修正版を `oTNukHksPg4` として非公開アップ → 12/11 20:00に予約 → 旧 `XDHa7R_uxHw` を削除。
-- 更新レスポンスで `containsSyntheticMedia=true` を確認。`cache/verify_after_replace.py` は9本すべて OK、`check_slots.py --days 14` で同時刻重複なし。
+- 更新レスポンスで `containsSyntheticMedia=true` を確認。`scripts/verify_after_replace.py` は9本すべて OK、`check_slots.py --days 14` で同時刻重複なし。
 
 ### 冒頭クリップの重複解消（完了）
 
@@ -63,7 +63,7 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - YouTube差し替えは失敗: CDPはタブが繰り返し閉じ、APIアップロードは35%でタイムアウト。未処理のまま残った `JC4AkDmE4T0` / `TX5DI1moz8M` は private を確認して削除済み。
 - 11/30 09:00頃、CDPアップロード（ブラウザは途中で落ちたが動画は処理完了）で秋分を新版 `lQ4D6_C2_Uw` へ差し替え、12/10 20:00予約・タグ8件・AI開示true・旧 `73_m0nrDkA0` 削除を確認。台帳更新済み。
 - 認証更新後、台風も新版 `bbSk2SwikrY` を12/11 20:00に予約し、タグ8件・字幕ja・`synthetic=true` を確認、旧 `oTNukHksPg4` を削除。台帳更新済み。
-- `cache/verify_after_replace.py` は9本すべてOK。`check_slots.py --days 14` で12/1〜12/11の9本に同時刻重複なし。固有の冒頭女性クリップ9本がすべて反映された。
+- `scripts/verify_after_replace.py` は9本すべてOK。`check_slots.py --days 14` で12/1〜12/11の9本に同時刻重複なし。固有の冒頭女性クリップ9本がすべて反映された。
 
 ### チャット内AIレビュー（2026-11-30、Google AIアップロードはしない）
 

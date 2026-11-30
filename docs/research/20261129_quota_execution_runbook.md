@@ -22,7 +22,7 @@
 
 | 実行時刻（JST） | 内容 | 目安 |
 |---|---|---|
-| 2026-12-01 17:10 | `cache/upload_newlot.py` で新ロット3本をアップ・予約（12/6・7・12 20:00） | 約6,300 |
+| 2026-12-01 17:10 | `scripts/upload_newlot.py` で新ロット3本をアップ・予約（12/6・7・12 20:00） | 約6,300 |
 
 ## 待機ジョブの扱い（必須）
 
@@ -34,12 +34,12 @@
 
 ```bash
 cd E:/rekishikaisetu-honnoji
-PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe cache/upload_newlot.py
+PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/upload_newlot.py
 ```
 
 4. セッションを跨ぐ確実性が必要なら、OSスケジューラ（`schtasks`）に登録して端末ジョブに依存しないようにする。現時点では未登録。
 
-現在の待機ジョブ: `term-aab1149c-1`（2026-12-01 17:10 JST 実行、2026-11-30 18:51 に実在確認済み）。
+待機ジョブの作成履歴: `term-aab1149c-1`（2026-12-01 17:10 JST 実行、2026-11-30 18:51 に実在確認済み）。ただし 2026-11-30 時点の `terminal list` では端末が一覧に無い。実行直前の確認が必須で、消えていれば上記の手動実行、`schtasks` 登録に切り替える。
 
 ## 実行前のゲート
 
@@ -56,13 +56,14 @@ PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe s
 ## 実行後の確認
 
 ```bash
-PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe cache/verify_after_replace.py
+PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/verify_after_replace.py
 PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/check_slots.py --days 14
 ```
 
-- 12本すべて `private` / `publishAt` 台帳一致 / タグ8件以上 / 字幕ja / 旧ID削除。
+- 12本すべて `private` / `publishAt` 台帳一致 / タグ8件以上 / 字幕ja / 旧ID（`deleted` / `superseded`）がAPI上0件。`scripts/verify_after_replace.py` が新ロット3本を含む12本を検査する。
 - 同時刻の重複なし。
 - `containsSyntheticMedia` は `videos().list` で返らない。`videos().update` のレスポンスで `true` を確認する。
+- `upload_newlot.py` はアップ成功・予約未完了の途中状態で再実行すると `yt_api.cmd_upload` の登録済みガードで停止する。その場合は予約・タグ・AI開示を手動で仕上げてから台帳へ `publishAt` を記録する。
 
 ## X予約のID制約
 
