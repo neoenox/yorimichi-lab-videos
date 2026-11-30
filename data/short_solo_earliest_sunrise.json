@@ -1,0 +1,203 @@
+{
+ "title": "一番日の出が早い日は夏至？ 東京の表で確かめる",
+ "head": "夏至が一番早い？",
+ "pron": "data/earliest_sunrise_pron.json",
+ "art": "assets/tohoku/bg_one.png",
+ "hook": "日の出が一番早い日は夏至？ いいえ。東京では夏至の前、4時25分です。",
+ "notes": "■ 2026-11-30に国立天文台の原文を確認して作った整理です。\n・暦Wiki「日の出入りの季節変化」: https://eco.mtk.nao.ac.jp/koyomi/wiki/C6FCA4CEBDD0C6FEA4EAA4C8C6EEC3E62FC6FEA4EAA4C8C6EEC3E62FC6FEA4EAA4CEB5A8C0E1CAD1B2BD.html\n  「日の出が最も早くなるのは夏至の前」「南中高度の変化の影響が小さくなり、南中時刻の変化の影響が大きい」。\n・FAQ 質問1-4: https://www.nao.ac.jp/faq/a0104.html\n  「日本では、日の出がもっとも早い日は、夏至より1週間ほど早く」「日本中どこでもほぼ同様」。\n・暦要項: https://eco.mtk.nao.ac.jp/koyomi/faq/24sekki.html。2026年・2027年とも夏至は6月21日。\n・日出入表: https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1306.html 、https://eco.mtk.nao.ac.jp/koyomi/dni/2027/s1306.html\n  東京の日の出は6/6〜6/21が4時25分、6/22が4時26分（1分刻み、両年とも同値）。\n・使わなかったこと: 既出の winter_sunrise（最も遅い日の出）・earliest_sunset（最も早い日の入り）の数値、秒単位の断定、他地点。\n・背景はFreeVideoによるAI生成のイメージです。実在の人物や実際の風景ではありません。\n・動画内の図(年表・比較)は自作です。背景の映像は FreeVideo(MiniMax H3)によるAI生成で、イメージです。実際の風景・史実の再現ではありません。\n",
+ "answer": "いいえ。夏至の前、4時25分",
+ "hook_text": null,
+ "hook_label": null,
+ "credit": "・背景映像: FreeVideoによるAI生成のイメージです。実際の東京の風景ではありません。\n・人物: AI生成のイメージで実在の人物ではありません。\n・図・表: 自作",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
+ "nolong": true,
+ "nolink": true,
+ "long_id": "qzxzekd5j-I",
+ "long_title": "43_bukka",
+ "scenes": [
+  {
+   "text": "日の出が一番早い日は夏至？ いいえ。東京では夏至の前、4時25分です。",
+   "big": "夏至が一番早い？",
+   "sub": "東京の表で4時25分",
+   "src": "国立天文台",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.6,
+    "events": [
+     [
+      "問い",
+      "夏至が一番早い？"
+     ],
+     [
+      "答え",
+      "いいえ"
+     ],
+     [
+      "数値",
+      "4時25分"
+     ]
+    ]
+   },
+   "vid": "assets/earliest_sunrise/fv/clip1.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c1",
+    "c5"
+   ]
+  },
+  {
+   "text": "国立天文台の東京の表では、6月6日から21日まで日の出は4時25分。夏至の翌日、22日は4時26分です。表は1分刻みなので、同じ値が続きます。",
+   "big": "表では4時25分",
+   "sub": "夏至の翌日は4時26分",
+   "src": "国立天文台・日出入表",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "6/6〜6/21",
+      "4時25分"
+     ],
+     [
+      "夏至 6/21",
+      "4時25分"
+     ],
+     [
+      "6/22",
+      "4時26分"
+     ]
+    ]
+   },
+   "vid": "assets/earliest_sunrise/fv/clip2.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c5"
+   ]
+  },
+  {
+   "text": "暦Wikiは、日の出が最も早くなるのは夏至の前と書いています。国立天文台FAQは、1週間ほど前としています。",
+   "big": "夏至の前が最早",
+   "sub": "暦WikiとFAQ",
+   "src": "国立天文台",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "暦Wiki",
+      "夏至の前"
+     ],
+     [
+      "FAQ",
+      "1週間ほど前"
+     ],
+     [
+      "留保",
+      "1日には断定しない"
+     ]
+    ]
+   },
+   "vid": "assets/earliest_sunrise/fv/clip3.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "text": "理由は南中高度と南中時刻の2つ。南中高度は太陽の高さ、南中時刻は太陽が南を通る時刻です。夏至の前後は南中時刻の変化が目立ちます。表は1分刻みで、最早日を1日には特定できません。",
+   "big": "南中時刻の変化",
+   "sub": "1分刻みの表",
+   "src": "国立天文台",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "要因",
+      "南中高度と時刻"
+     ],
+     [
+      "夏至付近",
+      "時刻の変化"
+     ],
+     [
+      "留保",
+      "分刻みの同値"
+     ]
+    ]
+   },
+   "vid": "assets/earliest_sunrise/fv/clip4.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c1",
+    "c3"
+   ]
+  },
+  {
+   "text": "",
+   "end": true,
+   "vid": "assets/earliest_sunrise/fv/clip5.mp4",
+   "dim": 0.7
+  }
+ ],
+ "tags": [
+  "日の出",
+  "夏至",
+  "国立天文台",
+  "暦",
+  "東京",
+  "天文",
+  "季節",
+  "雑学",
+  "Shorts"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "東京の日の出は2026年6月6日から21日まで4時25分",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1306.html",
+   "evidence_note": "2026-11-30に原表を開いて確認"
+  },
+  {
+   "id": "c2",
+   "statement": "東京の日の出は夏至の翌日6月22日が4時26分",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1306.html",
+   "evidence_note": "2026-11-30に原表を開いて確認"
+  },
+  {
+   "id": "c3",
+   "statement": "暦Wikiは日の出が最も早くなるのは夏至の前としている",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C6FCA4CEBDD0C6FEA4EAA4C8C6EEC3E62FC6FEA4EAA4C8C6EEC3E62FC6FEA4EAA4CEB5A8C0E1CAD1B2BD.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  },
+  {
+   "id": "c4",
+   "statement": "国立天文台FAQは日本の日の出が最も早い日が夏至より1週間ほど前としている",
+   "source_type": "primary",
+   "source_url": "https://www.nao.ac.jp/faq/a0104.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  },
+  {
+   "id": "c5",
+   "statement": "2026年と2027年の夏至は6月21日",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/faq/24sekki.html",
+   "evidence_note": "2026-11-30に暦要項を確認"
+  }
+ ],
+ "needs_research": [
+  "秒単位の真の最早日は未確認（表が1分刻みで同値）。答えに影響しない: 夏至の前という範囲で提示した。",
+  "他地点・他年の実測は未確認。答えに影響しない: 東京の2026年・2027年の表だけを根拠にした。"
+ ]
+}
