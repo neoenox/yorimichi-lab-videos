@@ -62,5 +62,5 @@ CDP（自動化Chromeのプロファイル）から YouTube Studio のアップ�
 - 2本とも再描画・再パック完了（秋分51.48秒、台風52.57秒、根拠ゲート WARN 0）。
 - YouTube差し替えは失敗: CDPはタブが繰り返し閉じ、APIアップロードは35%でタイムアウト。未処理のまま残った `JC4AkDmE4T0` / `TX5DI1moz8M` は private を確認して削除済み。
 - 11/30 09:00頃、CDPアップロード（ブラウザは途中で落ちたが動画は処理完了）で秋分を新版 `lQ4D6_C2_Uw` へ差し替え、12/10 20:00予約・タグ8件・AI開示true・旧 `73_m0nrDkA0` 削除を確認。台帳更新済み。
-- 残る台風は旧 `oTNukHksPg4` のまま。11/30 17:10 JSTのAPIバッチ `term-96b43b3c-4` が `replace_two_unique.py` を実行する際、秋分はIDガードでスキップされ台風のみ差し替わる。
-- 11/30朝の最初のCDP試行（`aKUdy3pSAZY`）は処理が進まなかったため削除済み。その後の再試行で秋分は成功した。台風はCDP端点が消えて再試行できず、17:10のAPIバッチに委ねる。
+- 台風はCDP経由で新版 `bbSk2SwikrY` のアップロード・処理完了まで成功したが、予約・タグ・旧ID削除の前にAPI認証が期限切れ（`未認証です。先に: python scripts/yt_api.py auth`）となり停止。旧 `oTNukHksPg4` は12/11 20:00に予約済みのまま。17:10の端末ジョブも失敗するため停止した。
+- 再開手順: ユーザーが `E:/rekishikaisetu-honnoji` で `C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/yt_api.py auth` を実行して認証を更新後、`bbSk2SwikrY` を12/11 20:00に予約しタグ・AI開示を設定、`oTNukHksPg4` を削除して台帳を更新する。
