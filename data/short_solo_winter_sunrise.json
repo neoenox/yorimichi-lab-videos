@@ -1,0 +1,219 @@
+{
+ "title": "冬至が一番日の出が遅い日ではない？ 東京の時刻で確かめる",
+ "head": "冬至が最も遅い日？",
+ "pron": "data/winter_sunrise_pron.json",
+ "art": "assets/tohoku/bg_one.png",
+ "hook": "冬至が一年で一番日の出の遅い日？ 答えは、ちがいます。東京・日本標準時で最も遅いのは、冬至の後の1月上旬です。",
+ "notes": "■ 2026-11-28に国立天文台暦計算室のページを実際に開いて確認した整理です。日付・時刻はすべて東京・日本標準時です。\n・暦Wiki「日の出入りの季節変化」: https://eco.mtk.nao.ac.jp/koyomi/wiki/C6FCA4CEBDD0C6FEA4EAA4C8C6EEC3E62FC6FCA4CEBDD0C6FEA4EAA4CEB5A8C0E1CAD1B2BD.html\n   原文「冬至や夏至がピークになりません」「日の出が最も遅くなるのは冬至の後」「12月下旬から1月上旬には、日の出時刻が長期にわたってほとんど変わらない」。\n・令和8年(2026)暦要項: https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html\n   原文「冬至270度12月22日5時50分」（中央標準時）。\n・日の出入り＠東京 2026年12月: https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html\n   12月21日6:46、冬至の12月22日6:47、12月29日〜31日6:50。地点は緯度35.6581°・経度139.7414°、標準時UT+9h。\n・日の出入り＠東京 2027年1月: https://eco.mtk.nao.ac.jp/koyomi/dni/2027/s1301.html\n   1月1日6:50、1月2日〜13日6:51、1月14日6:50。\n・国立天文台FAQ 質問1-4: https://www.nao.ac.jp/faq/a0104.html\n   原文「日の出がもっとも遅い日は冬至の半月ほど後」。\n・使った事実: 上記の冬至の日付・各日の日の出時刻・冬至がピークにならないこと・南中時刻の変化。\n・使わなかった事実: 日の入りの最も早い日、夏至側のピーク、月齢・方位の数値。\n・言い過ぎを避けた点: 1分単位の掲載値なので「最も遅い日は1月2日」と1日には断定せず、1月2日〜13日という期間で示した。全国の最遅日や別の年には言及しない。\n・未確認: 2027年1月14日以降、他の年・他の地点の最遅日。答えには影響しない。\n・人物はAI生成のイメージで実在の人物ではない。\n・動画内の図(年表・比較)は自作です。背景の映像は FreeVideo(MiniMax H3)によるAI生成で、イメージです。実際の風景・史実の再現ではありません。\n",
+ "answer": "最も遅いのは冬至の後、1月上旬",
+ "hook_text": null,
+ "hook_label": null,
+ "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の東京の風景ではありません\n・人物はAI生成のイメージで実在の人物ではない\n・図・表：自作",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
+ "nolong": true,
+ "nolink": true,
+ "long_id": "qzxzekd5j-I",
+ "long_title": "43_bukka",
+ "scenes": [
+  {
+   "text": "冬至が一年で一番日の出の遅い日？ 答えは、ちがいます。東京・日本標準時で最も遅いのは、冬至の後の1月上旬です。",
+   "big": "冬至が最遅ではない",
+   "sub": "東京・日本標準時の日出",
+   "src": "国立天文台 暦Wiki",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.6,
+    "events": [
+     [
+      "問い",
+      "冬至が最遅？"
+     ],
+     [
+      "答え",
+      "いいえ"
+     ],
+     [
+      "最遅",
+      "1月上旬"
+     ]
+    ]
+   },
+   "vid": "assets/winter_sunrise/fv/clip1.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c4",
+    "c5",
+    "c6",
+    "c7"
+   ]
+  },
+  {
+   "text": "国立天文台の暦では、2026年の冬至は12月22日。東京の日の出は午前6時47分。前日は6時46分でした。",
+   "big": "冬至は12月22日",
+   "sub": "東京の日の出 6:47",
+   "src": "国立天文台 暦要項・日出入",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "冬至",
+      "2026年12月22日"
+     ],
+     [
+      "当日",
+      "6:47"
+     ],
+     [
+      "前日",
+      "6:46"
+     ]
+    ]
+   },
+   "vid": "assets/winter_sunrise/fv/clip2.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "text": "その後、日の出はゆっくり遅くなります。12月29日から1月1日は6時50分。1月2日から13日は6時51分で、冬至より4分遅い時刻です。",
+   "big": "最遅は1月上旬",
+   "sub": "1月2〜13日は6:51",
+   "src": "国立天文台 日出入2027",
+   "viz": {
+    "type": "timeline",
+    "gap": 3.0,
+    "events": [
+     [
+      "12/29〜1/1",
+      "6:50"
+     ],
+     [
+      "1/2〜1/13",
+      "6:51"
+     ],
+     [
+      "冬至",
+      "6:47"
+     ]
+    ]
+   },
+   "vid": "assets/winter_sunrise/fv/clip3.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c2",
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "text": "理由は、太陽の高さの変化だけではありません。冬至の頃は、太陽が真南を通る南中時刻が日ごとに遅くなります。だから12月下旬から1月上旬、日の出はほぼ変わらないのです。",
+   "big": "南中時刻がずれる",
+   "sub": "暦Wikiの説明",
+   "src": "国立天文台 暦Wiki",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "高さ",
+      "冬至で最低"
+     ],
+     [
+      "南中時刻",
+      "日ごとに遅い"
+     ],
+     [
+      "重なる",
+      "日出が遅い"
+     ]
+    ]
+   },
+   "vid": "assets/winter_sunrise/fv/clip4.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c5",
+    "c6"
+   ]
+  },
+  {
+   "text": "出典は、説明欄にまとめています。",
+   "end": true,
+   "vid": "assets/winter_sunrise/fv/clip5.mp4",
+   "dim": 0.7
+  }
+ ],
+ "tags": [
+  "冬至",
+  "日の出",
+  "国立天文台",
+  "暦",
+  "日本標準時",
+  "天文",
+  "雑学",
+  "Shorts"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "2026年の冬至は12月22日5時50分（中央標準時）である",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+   "evidence_note": "2026-11-28にHTML本文を開いて確認。「冬至270度12月22日5時50分」と記載。"
+  },
+  {
+   "id": "c2",
+   "statement": "東京・日本標準時の2026年12月22日の日の出は6時47分、前日21日は6時46分である",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。表の22日=6:47、21日=6:46。標準時UT+9hと明記。"
+  },
+  {
+   "id": "c3",
+   "statement": "2026年12月29日から31日の東京の日の出は6時50分である",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。表の29日・30日・31日はいずれも6:50。"
+  },
+  {
+   "id": "c4",
+   "statement": "2027年1月2日から13日の東京の日の出は6時51分で、確認した期間で最も遅い",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/dni/2027/s1301.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。2日〜13日が6:51、1日と14日は6:50。"
+  },
+  {
+   "id": "c5",
+   "statement": "冬至や夏至がピークにならず、日の出が最も遅くなるのは冬至の後である",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C6FCA4CEBDD0C6FEA4EAA4C8C6EEC3E62FC6FCA4CEBDD0C6FEA4EAA4CEB5A8C0E1CAD1B2BD.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。「冬至や夏至がピークになりません」「日の出が最も遅くなるのは冬至の後」。"
+  },
+  {
+   "id": "c6",
+   "statement": "12月下旬から1月上旬には日の出時刻が長期にわたってほとんど変わらない",
+   "source_type": "primary",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C6FCA4CEBDD0C6FEA4EAA4C8C6EEC3E62FC6FCA4CEBDD0C6FEA4EAA4CEB5A8C0E1CAD1B2BD.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。「12月下旬から1月上旬には、日の出時刻が長期にわたってほとんど変わらない時期が続きます」。"
+  },
+  {
+   "id": "c7",
+   "statement": "日本では日の出が最も遅い日は冬至の半月ほど後になる",
+   "source_type": "primary",
+   "source_url": "https://www.nao.ac.jp/faq/a0104.html",
+   "evidence_note": "2026-11-28に本文を開いて確認。「日の出がもっとも遅い日は冬至の半月ほど後」と記載。"
+  }
+ ],
+ "needs_research": [
+  "日本全国・全年の日の出を日単位で網羅したわけではない。答えに影響しない: 東京の2026年12月〜2027年1月の計算値と同台の一般的な説明だけを使い、「冬至当日ではない」ことに限定している。",
+  "日の出時刻は1分単位の掲載値で、実際に見える時刻は地平線の高さや大気の状態で変わる。答えに影響しない: 同じ出典・同じ地点の掲載時刻だけを比較し、体感や1分未満の差は述べていない。",
+  "2027年1月14日以降や別の年の最遅日は確認していない。答えに影響しない: 結論は確認した期間の最遅が1月上旬であることと、冬至がピークではないことだけを述べている。"
+ ]
+}

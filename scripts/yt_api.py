@@ -254,7 +254,7 @@ def cmd_delete_superseded():
 
 
 
-def cmd_schedule(video_id, when):
+def cmd_schedule(video_id, when, synthetic=None):
     """公開予約（日本時間 'YYYY-MM-DD HH:MM'）。動画は private のまま、公開日時だけ設定する。ユーザーの許可を得てから使う。"""
     import datetime
     jst = datetime.datetime.strptime(when, '%Y-%m-%d %H:%M')
@@ -265,7 +265,7 @@ def cmd_schedule(video_id, when):
     cur = yt.videos().list(part='status', id=video_id).execute()['items'][0]['status']
     body = dict(id=video_id, status=dict(privacyStatus='private', publishAt=utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
                                          selfDeclaredMadeForKids=cur.get('selfDeclaredMadeForKids', False), embeddable=cur.get('embeddable', True),
-                                         license=cur.get('license', 'youtube'), containsSyntheticMedia=cur.get('containsSyntheticMedia', False)))
+                                         license=cur.get('license', 'youtube'), containsSyntheticMedia=(cur.get('containsSyntheticMedia', False) if synthetic is None else synthetic)))
     r = yt.videos().update(part='status', body=body).execute()
     print(video_id, r['status']['privacyStatus'], '公開予約(日本時間):', when, '->', r['status'].get('publishAt'))
 

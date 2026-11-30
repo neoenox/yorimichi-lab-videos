@@ -54,7 +54,7 @@ def draw_scene(im, sc, spec, a):
             return
         panel(d, (60, 480, 1020, 860), '本編の動画', spec['long_title'], 50, hi=True, alpha=A)
         d.rounded_rectangle((90, 905, 990, 1215), 18, fill=(7, 24, 36, int(215 * a)))
-        if spec.get('cta', True):   # 登録の呼びかけ版（2026-10-26から）。cta:false で従来の終わり方
+        if spec.get('cta', False):   # 既定は登録呼びかけなし。CTA を出すspecだけ明示True
             d.text((540, 955), '続きは、本編の動画で', font=font(48), fill=WHITE + (A,), anchor='mm')
             d.text((540, 1060), 'チャンネル登録', font=font(96, True), fill=GOLD + (A,), anchor='mm')
             d.text((540, 1150), '寄り道ラボ　資料で確かめます', font=font(38), fill=DIM + (A,), anchor='mm')
@@ -116,10 +116,10 @@ def render(spec, segs, total, out_mp4, slug):
         ratio = min(1.0, k / max(1.0, seg['end'] - seg['start']))
         im = bg(sc.get('art') or spec['art'], ratio, sc.get('dim', 0.55), spec.get('bg_fit', 1.12)).convert('RGBA')
         draw_scene(im, sc, spec, a)
-        if spec.get('hook_card', True):
+        if spec.get('hook_card', False):
             draw_hook(im, spec, t)
         ck = next((c for c in cks if c[0] <= t < c[1]), None)
-        if ck and not (spec.get('hook_card', True) and spec.get('answer') and t < 1.75):   # 結論カードと字幕が同じことを二重に言わないようにする
+        if ck and not (spec.get('hook_card', False) and spec.get('answer') and t < 1.75):   # 結論カードと字幕が同じことを二重に言わないようにする
             d = ImageDraw.Draw(im, 'RGBA')
             lns = wrap(d, ck[2], font(60), 880)
             nh = len(lns) * 84
@@ -183,7 +183,7 @@ def main():
     is_tt = spec.get('platform') == 'tiktok'
     if is_tt and spec.get('end_text'):
         texts[-1] = spec['end_text']
-    elif spec.get('cta', True) and not is_tt:   # 最後の場面の読み上げに、登録の呼びかけを足す
+    elif spec.get('cta', False) and not is_tt:   # 明示Trueのときだけ、最後の場面に登録の呼びかけを足す
         texts[-1] = texts[-1] + '資料で確かめています。続きが気になったら、チャンネル登録を。'
     segs, total = synth(dict(pron=spec['pron'], scenes=[dict(text=t, kind='') for t in texts]), work)
     (ROOT / 'out' / f'short_{slug}_kana.txt').write_text('\n'.join(f"{s['text']}\n    {s['kana']}" for s in segs), encoding='utf8')

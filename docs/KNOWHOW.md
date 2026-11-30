@@ -1,6 +1,68 @@
 # ノウハウの入口（まずこれを読む）
 
-更新日: 2026-11-05。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+更新日: 2026-11-27。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+
+2026-11-28の4本（冬至の日の出／江戸の年越しそば／日本一高い山と低い山／風邪と入浴）: 一次資料の確認記録は [`research/20261128_solo_winter_sunrise_sources.md`](research/20261128_solo_winter_sunrise_sources.md)、[`...edo_soba_sources.md`](research/20261128_solo_edo_soba_sources.md)、[`...mountain_extremes_sources.md`](research/20261128_solo_mountain_extremes_sources.md)、[`...cold_bath_sources.md`](research/20261128_solo_cold_bath_sources.md)。いずれも冒頭クリップにAI生成の女性を配置。
+4本の採否・尺・動画ID・予約枠・未確認の範囲は [`research/20261128_four_shorts_production.md`](research/20261128_four_shorts_production.md)。
+公開前の実フレームQA（音声の機械検査・字幕の折り返し／安全域）は [`research/20261128_prepublication_audio_qa.md`](research/20261128_prepublication_audio_qa.md) と [`research/20261128_prepublication_ui_qa.md`](research/20261128_prepublication_ui_qa.md)。APIで取れる指標とStudio手読みの分離は [`research/20261128_publication_monitoring_plan.md`](research/20261128_publication_monitoring_plan.md)。
+公開前QAで見つかった3本の改行修正と、クォータ回復後に行う差し替え手順（旧IDの二重公開回避）は [`research/20261128_prepublication_fix_pending.md`](research/20261128_prepublication_fix_pending.md)。
+同一クリップ再利用の解消（2026-11-28〜30、14本の新規背景と2日分割の差し替え計画）は [`research/20261128_clip_reuse_fix.md`](research/20261128_clip_reuse_fix.md)。
+新規3本（2026-11-29: 日の入り／秋分の日／台風の進路）の一次資料・台本・進捗は [`research/20261129_three_shorts_production.md`](research/20261129_three_shorts_production.md)、重複チェックは [`research/20261129_three_topics_checklist.md`](research/20261129_three_topics_checklist.md)。
+クォータ回復後の差し替え・新規3本アップロードの実行手順と再実行安全なスクリプトは [`research/20261129_quota_execution_runbook.md`](research/20261129_quota_execution_runbook.md)。
+2026-11-30の新ロット3本（一番早い日の出／台風の目／津波と高潮）の出典・制作・予定は [`research/20261130_three_shorts_production.md`](research/20261130_three_shorts_production.md)、重複チェックは [`research/20261130_three_topics_checklist.md`](research/20261130_three_topics_checklist.md)。
+動画のAIレビューはGoogle AIへアップロードせず、このチャット内のフレーム・kana・specで行う（オーナー指示）。スマホ実機のUI確認も不要。
+12本量産の振り返り（失敗原因・再発防止チェックリスト・未完了）は [`research/20261130_retrospective.md`](research/20261130_retrospective.md)。
+人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
+夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
+
+**Google AI（gemini.google.com）への動画レビュー依頼は bsk では添付できない**。bsk の `upload` は `set_file_input_failed / Not allowed`、`drop` も `file_drop_failed`、メニュー経由も `human_intervention` で止まる。**CDP + Playwright**（`scripts/gemini_review_cdp.py`）を使う。v4 レビューと v5 改善（中央帯の削除、吹き出しの簡素化、冒頭字幕の核心提示）の実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v5」節。
+
+**AIレビューは厳しめに**（2026-11-26 オーナー指示）。「公開可」をそのまま受け取らず、低重大度の指摘も原文・実フレームで照合し、根拠を超えた表現を actively 探す。さらに **冒頭の結論カード（ドデカ結論フリップ）と、締めの定型挨拶「寄り道ラボ、また寄り道、続けます」が無いことも必須確認項目** にする。依頼文にこの2点を明示して聞くこと。詳細は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「AIレビューは厳しめに」節。
+
+既存ShortをFreeVideo背景に作り直すときの実測（古い spec の `vid` 差し替え、同じID差し替え不可、根拠テーブル、Studio の AI 設定）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「既存ShortをFreeVideo背景に作り直す」節。夕焼けShortの7シーン分の背景生成と、clip5 の電柱・電線を構図変更で直した実測は同文書の「夕焼けShortのFreeVideo背景」節、対応表は `data/solo_sunset_art_map.json`。
+
+エージェントチームの役割分担・受け渡し・ゲートは [`AGENT_TEAM.md`](AGENT_TEAM.md)。Shorts 制作を複数エージェントで進めるときは、担当を起動する前にまずこの定義を読む。動画に触れる担当は各自で `VIDEO_CREATION_PRECHECK.md` と `SOLO_SHORT_PROCEDURE.md` を読む必要がある。
+
+夕焼けShortの成果物判定（`_fv` が元ファイルと SHA256 完全一致した実測）、修正台本を上書きせず別 slug で再描画する手順、kana・字幕・末尾3カードの確認結果は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShortの成果物判定と修正台本の再描画」節。`make_short2.main()` は slug から出力名を決めるので、**slug を変えないと既存 mp4 を上書きする**。
+
+夕焼けShort v3（冒頭結論カードと締め挨拶の削除）と v4（末尾の「チャンネル登録」誘導の削除）の手順・実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。共通パッケージ `E:\yt-shorts-kit\ytcore\make_short2.py` の CTA をプロセス内だけで差し替える方法を記録している。**現行の成果物は `out/short_solo_sunset_v4.mp4`**。
+
+夕焼けShort v3（冒頭結論カードを `hook_card=false` で削除、締めの定型挨拶を削除）の作り方・代表フレーム確認・描画前提ファイルの復元は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v3：冒頭結論カードの削除と締め挨拶の削除」節。新規スクリプトは `scripts/gen_solo_sunset_v3.py` と `scripts/build_solo_sunset_v3.py`。
+
+夕焼けShort v4（末尾の登録誘導を削除）の作り方は同文書の「夕焼けShort v4：登録誘導の削除」節。**ytcore の実体は `E:\yt-shorts-kit\ytcore`（`__editable__.yt_shorts_kit-0.2.0.pth` 経由）で、`E:\ytcore` ではない**。共通パッケージの `make_short2.main()` が `nolong` の末尾ナレーションに CTA を足すため、v4 は `scripts/gen_solo_sunset_v4.py` と `scripts/build_solo_sunset_v4.py` の中だけで spec と `draw_scene` を上書きしている。
+
+夕焼けShort v8（上部3列吹き出しをAI生成プレゼン画像2枚へ置換）の作り方・`inspect.getsource → exec` による `draw_scene` のプロセス内差し替え・768x1376→1080x1920 の cover で上下15pxを切る実測・確認範囲は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v8」節。共通パッケージ `E:\yt-shorts-kit\ytcore\make_short2.py` は書き換えず、slug は `solo_sunset_v8`。採用画像と却下理由は `docs/research/20261127_sunset_diagram_review.md`。
+
+夕焼けShort v9（v8 へ魔王魂「ピアノ41」のBGMを追加）の曲選定理由・**spec の `bgm` 曲名だけではファイルが選ばれず `channel.toml` の既定 piano12 が鳴る落とし穴**・プロセス内での `BGM['file']`/`BGM['credit']` 差し替え・BGM混入の相関による証明（ナレーション後の無音窓で v9 と音源の相関 0.947）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v9」節。slug は `solo_sunset_v9`。
+
+新規動画のテーマ提案・着手前は、台帳（`data/youtube_ids.json`）に加えて `docs/` 全体（SHORTS_PRODUCTION_NOTES / research / themes）を grep して既出を確認すること（2026-11-23 にオーナー指示。「1円玉」が制作済みだった見落としによる）。
+
+視聴傾向とコメント（10件以上）からの関心トピック分析は [`research/20261126_audience_topics_from_ask_studio.md`](research/20261126_audience_topics_from_ask_studio.md)。3分類（経済・時事／歴史の通説のウラ／自然科学・天文の検証）と、議論が活性化する結びの投げかけを記録している。新規題材の選定と台本の結び方に使う。
+2026-11-28 に Ask Studio へ9質問して戦略を組み立てた。質問と返答の要点は [`research/20261128_ask_studio_interview.md`](research/20261128_ask_studio_interview.md)、現行方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio 画面か一次資料で照合するまで確定値にしない。
+2026-11-30 に Ask Studio へ「今週の優先3つ／やめること1つ／KPI」を質問した。回答と自プロジェクトでの採用・保留の判断は [`research/20261130_ask_studio_strategy.md`](research/20261130_ask_studio_strategy.md)。AI回答の数値は未照合。1日2〜3本化と尺・長尺時間の変更はオーナー判断待ちで反映していない。
+戦略の制作への反映先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「2026-11-28 追記」、`SOLO_SHORT_PROCEDURE.md` の1章、`SHORTS_PRODUCTION_NOTES.md` の同名追記、`shorts-standard/README.md` / `CHANGELOG.md` v1.1.1。共通ルールは0秒の画面上結論カード禁止・末尾定型文カット・「確かめる」型優先。**`shorts-standard/` の30〜45秒固定は変更していない**（50〜60秒化はオーナー判断待ち）。
+同ジャンルで伸びているショーツの実数調査は [`research/20261128_rising_shorts_same_genre.md`](research/20261128_rising_shorts_same_genre.md)。YouTube Data API の再生数と yt-dlp の冒頭字幕から、伸びた動画の0秒は「結論カード」ではなく行為・会話・具体日付だったと記録している。採用ルールと実験に分けてあり、`shorts-standard/` の30〜45秒固定は変更しない。
+競合調査から使えるものは制作ルールへすべて反映済み（`VIDEO_CREATION_PRECHECK.md` の追記、`SOLO_SHORT_PROCEDURE.md` 1章、`SHORTS_PRODUCTION_NOTES.md` の追記）。必須化したのは固有名詞＋具体数字のタイトル、0秒から動く実写／図、今月の天文イベント、大河ドラマ連動の題材。史料引用文だけの0秒・誤解→「実は」・22〜32秒は別slugの実験候補で、結果までルール化しない。競合素材のコピー・権利未確認クリップの使用は禁止。
+ユーザーから渡された Shorts リサーチャー兼構成作家の依頼文は [`research/20261128_shorts_researcher_prompt.md`](research/20261128_shorts_researcher_prompt.md) に保存済み。波括弧は例示なので、実行時は寄り道ラボの実データへ置き換え、既出チェックと事実／仮説の分離を守る。23:55 の scheduled task 用の完全仕様は [`research/20261128_shorts_research_spec.md`](research/20261128_shorts_research_spec.md)。
+
+**毎日23:30の競合ショーツ調査は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md)。** 自チャンネル（寄り道ラボ、約60人）より登録者が多く同ジャンルのショーツ上位チャンネルを調べ、冒頭フック・タイトル型・投稿頻度の戦略を記録している。定期タスク ID `schedule-be0b2a9d-f455-4827-b47a-107dfc53ccd0`。`docs/KNOWHOW.md` が参照する5つの戦略文書が未存在（参照切れ）もここに明記した。
+
+**ショーツの成否は長尺のCTRではなく「視聴を継続（Stayed to watch）率」で測る**（2026-11-27 オーナー指示）。直近5本の実測は継続率14.55〜22.62%、平均約19.5%、平均視聴時間は多くが25秒前後。約8割が冒頭で離脱している。戦略は「冒頭1〜2秒で結論を出す」「タイトルは疑問形＋結論の先出し」「25〜30秒時点で図を切り替える」に更新済み。ループ再生で平均視聴時間4分50秒になった「冬に息が白くなる」は例外扱い。詳細は同レポートの「自チャンネルの直近ショーツ実績」節。
+
+**この決定は制作フローの3つの入口に反映済み**（2026-11-27）。台本を作る担当は [`shorts-standard/PROMPT.md`](../shorts-standard/PROMPT.md) 項目2・3、すべての動画制作担当は [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「Shorts の成否指標」、実測ノウハウは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節を読む。**冒頭の結論カード（ドデカフリップ）は画像として禁止（`hook_card=false` 維持）だが、ナレーション／字幕の言葉で問い＋結論を先出しするのは今回の実測に基づく新ルール**。両者は別の指示で両立する（根拠: `scripts/make_short2.py` L119-122）。`tests/test_shorts_standard.py` は22件すべて通った。
+
+**「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
+
+2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
+h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
+
+味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
+
+**チャンネル全体の運営方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。** 収益化の2段階、長尺とShortの役割分担、投稿枠の提案、4週間の実験と撤退条件をまとめてある。旧 `CHANNEL_STRATEGY_20261124.md` は存在しない（参照切れ）。個々の制作手順より上位の方針なので、題材や投稿ペースを変える前に必ず読む。
+
+**ニッチの決定と100本の題材候補は [`NICHE_AND_100_IDEAS_20261124.md`](NICHE_AND_100_IDEAS_20261124.md)。** サジェストAPIの実測（`data/suggestion_20261124.json`）で需要を確かめ、全384本との既出照合を済ませた100本を採点順に並べてある。新しい題材を出す前に、まずこの表に無いかを確認する（重複した3本は差し替え済み）。
+
+**アルゴリズム指標ごとの成長戦略は [`YOUTUBE_ALGORITHM_GROWTH_STRATEGY.md`](YOUTUBE_ALGORITHM_GROWTH_STRATEGY.md)。** インプレッション、動画別CTR、スワイプ率、視聴時間、リピーター、検索流入、関連動画の導線を実測値つきで整理し、テスト方法と週次計測を設計してある。動画別CTR、トラフィックソース、視聴者属性、リピーター回数は未取得と明記している。**Shortの台本設計の型は [`YOUTUBE_GROWTH_SYSTEM.md`](YOUTUBE_GROWTH_SYSTEM.md)**（CTR・維持率を設計するフック／タイトル／サムネイル／構成／CTAのルール）。**AI活用の制作ワークフローは [`AI_PRODUCTION_WORKFLOW.md`](AI_PRODUCTION_WORKFLOW.md)**（工程ごとの道具・テンプレート・公開前チェックリスト・人が残す場所）。**収益化システム一式は [`MONETIZATION_SYSTEM.md`](MONETIZATION_SYSTEM.md)**（YPP申請準備、AdSense、各収入源の導入時期、権利の未確認、リスク）。**パフォーマンス分析システムは [`ANALYTICS_SYSTEM.md`](ANALYTICS_SYSTEM.md)**（指標ごとの取得状況、成功パターンの実測、低パフォーマンスの切り分け、週次・月次レビュー、未取得のTo Do）。題材や投稿ペースを変える前に、まず運営方針とこの5つを読む。
 
 ## 1. 動画を作るときに読む順番
 
@@ -29,6 +91,8 @@
 
 ### 制作
 - Shorts は **brief → result.json → check → to-spec → 描画**。`needs_review` のままでは `to-spec` が通らない
+- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）
+- **`python` は Windows Store のスタブでゲートが実行できない**（2026-11-26、夕焼けShortで実測）。`python scripts/check_short_evidence.py ...` は `[exit code: 1]` で stderr に `Python` だけ出る。`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe` を明示すると実行でき、出力は文字化けするが終了コードと「OK／ERROR」は読める。
 - 画面の安全領域: タイトル y≈200（**全角18文字まで**）／大テロップ y≈520／字幕 1470–1540／注記は 1556 以降
 - 背景は **シーンごとに変える**（`art_map.json`）。同じ絵が続くと単調
 - 明るい画像の上に字幕を置くときは、**下半分に暗幕**を入れる（入れないと読めない）
