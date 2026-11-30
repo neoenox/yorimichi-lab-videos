@@ -34,4 +34,10 @@ PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe s
 ## 未確認
 
 - 実際の残クォータ。上記は自分のコマンド履歴からの試算。
-- 公開後の継続率（Studio手読み）とスマホ実機のUI被り。
+- スマホ実機のUI確認はオーナー指示で不要。AIレビューをチャット内で通すことをもって代替とする。
+
+## X予約のID制約
+
+- 今この時点でXに貼ってよいのは、IDが確定している6本（`Pjkg5c1zNwk` / `U-woL00x7DU` / `n7xb8RTCVFU` / `_o2Y13lUPKY` / `UPQevZo32RY` / `j3Mdsn_NzI4`）だけ。
+- `Ce7c8GDrOCo` / `lQ4D6_C2_Uw` / `bbSk2SwikrY` は17:10の差し替えで旧IDになるため、今X予約に使うとリンク切れになる。差し替え完了後の新IDを確認してから予約する。
+- 12/6・7・12公開の新ロット3本は、12/1 17:10のアップ完了まで動画IDが存在しない。アップ完了後にIDを取得してからX予約する。
