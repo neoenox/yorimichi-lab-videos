@@ -92,7 +92,7 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 
 ### 制作
 - Shorts は **brief → result.json → check → to-spec → 描画**。`needs_review` のままでは `to-spec` が通らない
-- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と各シーンの `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。**根拠ゲートは `end` の有無にかかわらず全シーンの `claim_ids` を検査する**。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）。
+- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と各シーンの `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。**`end: true` のエンドカードは対象外とし、それ以外のシーンの `claim_ids` を検査する**。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）。
 - **`python` は Windows Store のスタブでゲートが実行できない**（2026-11-26、夕焼けShortで実測）。`python scripts/check_short_evidence.py ...` は `[exit code: 1]` で stderr に `Python` だけ出る。`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe` を明示すると実行でき、出力は文字化けするが終了コードと「OK／ERROR」は読める。
 - 画面の安全領域: タイトル y≈200（**全角18文字まで**）／大テロップ y≈520／字幕 1470–1540／注記は 1556 以降
 - 背景は **シーンごとに変える**（`art_map.json`）。同じ絵が続くと単調
