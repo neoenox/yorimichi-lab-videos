@@ -1841,11 +1841,13 @@
   "publishAt": "2026-12-09T11:00:00Z"
  },
  "short_solo_autumn_equinox": {
-  "video_id": "73_m0nrDkA0",
+  "video_id": "lQ4D6_C2_Uw",
   "privacy": "private",
   "via": "api-browser",
   "superseded": [],
-  "deleted": [],
+  "deleted": [
+   "73_m0nrDkA0"
+  ],
   "publishAt": "2026-12-10T11:00:00Z"
  },
  "short_solo_typhoon_turn": {
