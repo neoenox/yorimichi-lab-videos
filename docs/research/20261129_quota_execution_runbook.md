@@ -38,6 +38,5 @@ PYTHONUTF8=1 C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe s
 
 ## X予約のID制約
 
-- 今この時点でXに貼ってよいのは、IDが確定している6本（`Pjkg5c1zNwk` / `U-woL00x7DU` / `n7xb8RTCVFU` / `_o2Y13lUPKY` / `UPQevZo32RY` / `j3Mdsn_NzI4`）だけ。
-- `Ce7c8GDrOCo` / `lQ4D6_C2_Uw` / `bbSk2SwikrY` は17:10の差し替えで旧IDになるため、今X予約に使うとリンク切れになる。差し替え完了後の新IDを確認してから予約する。
-- 12/6・7・12公開の新ロット3本は、12/1 17:10のアップ完了まで動画IDが存在しない。アップ完了後にIDを取得してからX予約する。
+- 実行済み（2026-11-30）: ID確定6本を公開5分後（20:05 JST）に予約。`Pjkg5c1zNwk`(12/1) / `U-woL00x7DU`(12/2) / `n7xb8RTCVFU`(12/3) / `_o2Y13lUPKY`(12/4) / `UPQevZo32RY`(12/5) / `j3Mdsn_NzI4`(12/8)。予約一覧で各IDが1件ずつ、時刻が20:05であることを確認済み。
+- 残り6本は未予約。17:10の差し替え完了後（12/9・10・11）と、12/1 17:10の新ロットアップ完了後（12/6・7・12）に、最終IDで予約する。
