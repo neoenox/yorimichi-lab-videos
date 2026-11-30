@@ -103,7 +103,7 @@ def check_spec(path):
     if not isinstance(scenes, list) or not scenes:
         issues.append(err(f'{path}: scenes が空'))
     for i, sc in enumerate(scenes):
-        if not isinstance(sc, dict):
+        if not isinstance(sc, dict) or sc.get('end') is True:
             continue
         cids = sc.get('claim_ids') or []
         if not cids:

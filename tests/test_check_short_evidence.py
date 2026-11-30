@@ -11,7 +11,7 @@ import check_short_evidence as checker  # noqa: E402
 
 
 class SceneEvidenceTests(unittest.TestCase):
-    def check_spec(self, claim_ids):
+    def check_spec(self, scene):
         data = {
             'claims': [{
                 'id': 'c1',
@@ -20,7 +20,7 @@ class SceneEvidenceTests(unittest.TestCase):
                 'source_url': 'https://example.go.jp/source',
                 'evidence_note': '一次資料の該当箇所を確認した',
             }],
-            'scenes': [{'start': 0, 'end': 4, 'claim_ids': claim_ids}],
+            'scenes': [scene],
             'needs_research': [],
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -28,15 +28,20 @@ class SceneEvidenceTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding='utf-8')
             return checker.check_spec(path)
 
-    def test_timed_scene_requires_claim_for_assertion(self):
-        issues = self.check_spec([])
+    def test_scene_without_claim_requires_evidence_id(self):
+        issues = self.check_spec({'text': '事実を述べる', 'claim_ids': []})
         self.assertTrue(any(level == 'ERROR' and 'claim_ids が無い' in message
                             for level, message in issues), issues)
 
-    def test_timed_scene_rejects_unknown_claim_id(self):
-        issues = self.check_spec(['missing'])
+    def test_scene_rejects_unknown_claim_id(self):
+        issues = self.check_spec({'text': '事実を述べる', 'claim_ids': ['missing']})
         self.assertTrue(any(level == 'ERROR' and '存在しない claim_id' in message
                             for level, message in issues), issues)
+
+    def test_end_card_flag_does_not_require_claim(self):
+        issues = self.check_spec({'text': '', 'end': True})
+        self.assertFalse(any(level == 'ERROR' and 'claim_ids が無い' in message
+                             for level, message in issues), issues)
 
 
 if __name__ == '__main__':
