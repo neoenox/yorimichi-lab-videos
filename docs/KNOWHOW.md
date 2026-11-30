@@ -38,6 +38,7 @@
 
 視聴傾向とコメント（10件以上）からの関心トピック分析は [`research/20261126_audience_topics_from_ask_studio.md`](research/20261126_audience_topics_from_ask_studio.md)。3分類（経済・時事／歴史の通説のウラ／自然科学・天文の検証）と、議論が活性化する結びの投げかけを記録している。新規題材の選定と台本の結び方に使う。
 2026-11-28 に Ask Studio へ9質問して戦略を組み立てた。質問と返答の要点は [`research/20261128_ask_studio_interview.md`](research/20261128_ask_studio_interview.md)、現行方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio 画面か一次資料で照合するまで確定値にしない。
+2026-11-30 に Ask Studio へ「今週の優先3つ／やめること1つ／KPI」を質問した。回答と自プロジェクトでの採用・保留の判断は [`research/20261130_ask_studio_strategy.md`](research/20261130_ask_studio_strategy.md)。AI回答の数値は未照合。1日2〜3本化と尺・長尺時間の変更はオーナー判断待ちで反映していない。
 戦略の制作への反映先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「2026-11-28 追記」、`SOLO_SHORT_PROCEDURE.md` の1章、`SHORTS_PRODUCTION_NOTES.md` の同名追記、`shorts-standard/README.md` / `CHANGELOG.md` v1.1.1。共通ルールは0秒の画面上結論カード禁止・末尾定型文カット・「確かめる」型優先。**`shorts-standard/` の30〜45秒固定は変更していない**（50〜60秒化はオーナー判断待ち）。
 同ジャンルで伸びているショーツの実数調査は [`research/20261128_rising_shorts_same_genre.md`](research/20261128_rising_shorts_same_genre.md)。YouTube Data API の再生数と yt-dlp の冒頭字幕から、伸びた動画の0秒は「結論カード」ではなく行為・会話・具体日付だったと記録している。採用ルールと実験に分けてあり、`shorts-standard/` の30〜45秒固定は変更しない。
 競合調査から使えるものは制作ルールへすべて反映済み（`VIDEO_CREATION_PRECHECK.md` の追記、`SOLO_SHORT_PROCEDURE.md` 1章、`SHORTS_PRODUCTION_NOTES.md` の追記）。必須化したのは固有名詞＋具体数字のタイトル、0秒から動く実写／図、今月の天文イベント、大河ドラマ連動の題材。史料引用文だけの0秒・誤解→「実は」・22〜32秒は別slugの実験候補で、結果までルール化しない。競合素材のコピー・権利未確認クリップの使用は禁止。
