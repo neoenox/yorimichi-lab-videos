@@ -11,6 +11,7 @@
 クォータ回復後の差し替え・新規3本アップロードの実行手順と再実行安全なスクリプトは [`research/20261129_quota_execution_runbook.md`](research/20261129_quota_execution_runbook.md)。
 2026-11-30の新ロット3本（一番早い日の出／台風の目／津波と高潮）の出典・制作・予定は [`research/20261130_three_shorts_production.md`](research/20261130_three_shorts_production.md)、重複チェックは [`research/20261130_three_topics_checklist.md`](research/20261130_three_topics_checklist.md)。
 動画のAIレビューはGoogle AIへアップロードせず、このチャット内のフレーム・kana・specで行う（オーナー指示）。スマホ実機のUI確認も不要。
+12本量産の振り返り（失敗原因・再発防止チェックリスト・未完了）は [`research/20261130_retrospective.md`](research/20261130_retrospective.md)。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 
