@@ -1053,3 +1053,16 @@ v1 の Google AI 動画レビューで採用した字幕2点を、`scripts/gen_s
 - `cache/` は `.gitignore` で無視される（`git status --ignored` で `!! cache/`）。runbook が依存する `upload_newlot.py` / `verify_after_replace.py` を `scripts/` へ移して追跡した。fresh clone や cache 削除後も手順が再現できるようにする。
 - `scripts/verify_after_replace.py` は12本を検証する。予約状態・タグ・字幕に加え、台帳の `deleted` / `superseded` の旧IDを `videos().list(part='id', id=...)` で引いて0件を確認する（従来は `deleted` を表示するだけだった）。
 - `freevideo_batch.pyc`（`__tmp_pyc/`）は既存クリップを存在チェックなしで `shutil.copy` 上書きし、失敗しても終了コード0（`FAILED` 表示のみ、`SERVER DOWN` は2）。ラッパーが `$LASTEXITCODE` を見ずに成功表示すると生成失敗を見逃す。作り直しは `fv/old/` へ退避してから1本ずつ実行する。
+
+## 完全失業率2.4%のShort：AI生成動画の背景と、最初のフレームに人物を置く（2026-12-01）
+
+題材は当日発表の労働力調査（2026年10月分）。slug は `shitsugyoritsu_2026_10`。詳細は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。
+
+- **repo の `scripts/make_short2.py` は `vid` を読まない（再発）**。`art` だけで描くため、全場面が同じ静止画になる。最初にこれを踏み、38.9秒ぶんを約1分で無駄に描いた（`cache/_superseded_bg/` へ退避）。正しくは `ytcore.make_short2`（共通パッケージ側）。`scripts/build_shitsugyoritsu_2026_10.py` のように `sys.argv=['make_short2', slug]` で `ms2.main()` を呼ぶ。
+- **`scripts/freevideo_api.py` と `scripts/freevideo_batch.py` が HEAD に無かった**。`git show 2d0dff7:scripts/freevideo_batch.py` で復元して動いた（2.2KB / 4.2KB）。無いと `fv_clips.sh` も `solo_ship.py clips` も即死する。fresh clone では先に存在を確認する。
+- **`freevideo_batch.py` の待ち時間は待ち行列の待ちも含む**。1回の呼び出しで clip2..clip7 をまとめて指定したら、clip1 の生成待ち（約26分）が 1800秒の上限を食い、clip2 が `timeout` → 同じプロンプトを attempt 2 で追加して**二重に積まれた**。対策: **1本ずつ呼ぶ**（1本目が終わってから次を add すれば待ちはほぼゼロ）。積まれた重複は `POST /queue {"delete":["<full prompt_id>"]}` で消す。**8文字の短縮IDでは消えない**（`freevideo_api.py cancel` は短縮IDを渡すと無反応で `{}` を返す）。
+- 実測: clip1 は初回モデル読み込み込みで約26分、clip3〜7 は各5〜10分。544x960 / 24fps / 7.30秒 / 約0.5〜1.5MB。**7本で約60分**。ComfyUI は `nvidia-smi` で 10% 前後・VRAM 7GB。生成中にログの `video.engine.log` を見ると `sampling_progress` が11ステップで進む。
+- **最初のフレームに人物を置くプロンプト**（効いた形）: 人物を「後ろ姿」ではなく**こちらへ歩いてくる**構図にして、「is already in the center of the frame at the very first moment, mid-stride」と明記した。`first_frame_reference` は使っていない。生成後に `ffmpeg -i clip1.mp4 -frames:v 1` で **f00 を出して目視**する（先頭フレームの確認はこれで足りる）。否定語（no people など）は書かず、見せたいものだけを書く原則どおり。
+- 人物入りクリップは背景を `dim=0.7` に落としても人物が残る。看板・標識の疑似文字は遠景なら縮小で判読不能だが、**近景に来る構図は避ける**（clip1 は並木道で標識が小さい）。
+- 「10月分」は VOICEVOX が `ジュウガツワケ` と読む。`pron` に `10月分: ジュウガツブン` を追加して直した（kana で確認）。数字を含む語は `--kana` 相当（ytcore 版の `--kana`）で先に読む。
+- 末尾の定型を足さない設定: `nolong=False` にしないと `make_short2.main()` が最終場面の読み上げに「出典は、説明欄にまとめています。チャンネル登録も、お願いします。」を足す。`nolong=True` は使わない、`cta=False`、エンドカードの場面も作らない。

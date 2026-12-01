@@ -13,6 +13,7 @@
 2026-11-30の新ロット3本（一番早い日の出／台風の目／津波と高潮）の出典・制作・予定は [`research/20261130_three_shorts_production.md`](research/20261130_three_shorts_production.md)、重複チェックは [`research/20261130_three_topics_checklist.md`](research/20261130_three_topics_checklist.md)。
 動画のAIレビューはGoogle AIへアップロードせず、このチャット内のフレーム・kana・specで行う（オーナー指示）。スマホ実機のUI確認も不要。
 12本量産の振り返り（失敗原因・再発防止チェックリスト・未完了）は [`research/20261130_retrospective.md`](research/20261130_retrospective.md)。
+2026-12-01の当日ニュースShort（完全失業率2.4%＝`shitsugyoritsu_2026_10`）の出典・AI生成動画の背景・確認範囲は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。**最初のクリップの先頭フレームに人物を置くプロンプト**、`freevideo_batch.py` が待ち行列の待ち時間も上限に数えて重複を積む件、`freevideo_api.py`/`freevideo_batch.py` が HEAD に無く commit 2d0dff7 から復元した件は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 
