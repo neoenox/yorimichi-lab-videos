@@ -62,3 +62,9 @@
 - 率は季節調整値であることを字幕（場面3）に出した。原数値と混同させない。
 - 「仕事を探していない人は分母に入らない」は、FAQの労働力人口の定義から直接読み取れる範囲にとどめた。非労働力人口の人数・内訳、求職をやめた理由は扱っていない。
 - 同日発表の有効求人倍率1.19倍（厚生労働省・別調査）は、混同を避けるため扱わない。
+
+## 公開（2026-12-01 12:00 予約）
+
+- YouTube に非公開でアップロードし、12:00（日本時間）の公開予約を入れた。動画ID `NvQgfAbBmgk`。台帳 `data/youtube_ids.json` に記録済み。概要欄は `upload/shitsugyoritsu_2026_10/description.txt`、字幕は `subtitles_ja.srt`（API で登録、captions ok）。
+- **AI生成映像の申告**: `containsSyntheticMedia=True` を `videos().update(part='status')` で設定した（`schedule` の引数だけでは `None` のままだったため、後から単独で更新）。ただし `videos().list(part='status')` はこの項目を返さないので、**API側では読み戻せない**。Studio 画面での確認は未実施。
+- アップロードと予約はシステムPython（`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe`）で実行した。**`.venv` には `googleapiclient` が入っていない**（`ModuleNotFoundError`）。`yt_api.py` はシステムPythonで動かす。
