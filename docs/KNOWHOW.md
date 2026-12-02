@@ -1,14 +1,72 @@
 # ノウハウの入口（まずこれを読む）
 
-更新日: 2026-11-23。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+更新日: 2026-11-27。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+
+2026-11-28の4本（冬至の日の出／江戸の年越しそば／日本一高い山と低い山／風邪と入浴）: 一次資料の確認記録は [`research/20261128_solo_winter_sunrise_sources.md`](research/20261128_solo_winter_sunrise_sources.md)、[`...edo_soba_sources.md`](research/20261128_solo_edo_soba_sources.md)、[`...mountain_extremes_sources.md`](research/20261128_solo_mountain_extremes_sources.md)、[`...cold_bath_sources.md`](research/20261128_solo_cold_bath_sources.md)。いずれも冒頭クリップにAI生成の女性を配置。
+4本の採否・尺・動画ID・予約枠・未確認の範囲は [`research/20261128_four_shorts_production.md`](research/20261128_four_shorts_production.md)。
+公開前の実フレームQA（音声の機械検査・字幕の折り返し／安全域）は [`research/20261128_prepublication_audio_qa.md`](research/20261128_prepublication_audio_qa.md) と [`research/20261128_prepublication_ui_qa.md`](research/20261128_prepublication_ui_qa.md)。APIで取れる指標とStudio手読みの分離は [`research/20261128_publication_monitoring_plan.md`](research/20261128_publication_monitoring_plan.md)。
+公開前QAで見つかった3本の改行修正と、クォータ回復後に行う差し替え手順（旧IDの二重公開回避）は [`research/20261128_prepublication_fix_pending.md`](research/20261128_prepublication_fix_pending.md)。
+同一クリップ再利用の解消（2026-11-28〜30、14本の新規背景と2日分割の差し替え計画）は [`research/20261128_clip_reuse_fix.md`](research/20261128_clip_reuse_fix.md)。
+新規3本（2026-11-29: 日の入り／秋分の日／台風の進路）の一次資料・台本・進捗は [`research/20261129_three_shorts_production.md`](research/20261129_three_shorts_production.md)、重複チェックは [`research/20261129_three_topics_checklist.md`](research/20261129_three_topics_checklist.md)。
+クォータ回復後の差し替え・新規3本アップロードの実行手順と再実行安全なスクリプトは [`research/20261129_quota_execution_runbook.md`](research/20261129_quota_execution_runbook.md)。
+- 実行手順が依存するスクリプトは `scripts/` に置いて追跡する。`cache/` は `.gitignore` 済みで fresh clone には無い（2026-11-30 確認）。新ロットアップは `scripts/upload_newlot.py`、予約確認は `scripts/verify_after_replace.py`（12本・旧IDのAPI照合つき）。
+2026-11-30の新ロット3本（一番早い日の出／台風の目／津波と高潮）の出典・制作・予定は [`research/20261130_three_shorts_production.md`](research/20261130_three_shorts_production.md)、重複チェックは [`research/20261130_three_topics_checklist.md`](research/20261130_three_topics_checklist.md)。
+動画のAIレビューはGoogle AIへアップロードせず、このチャット内のフレーム・kana・specで行う（オーナー指示）。スマホ実機のUI確認も不要。
+12本量産の振り返り（失敗原因・再発防止チェックリスト・未完了）は [`research/20261130_retrospective.md`](research/20261130_retrospective.md)。
+2026-12-01の当日ニュースShort（完全失業率2.4%＝`shitsugyoritsu_2026_10`）の出典・AI生成動画の背景・確認範囲は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。**最初のクリップの先頭フレームに人物を置くプロンプト**、`freevideo_batch.py` が待ち行列の待ち時間も上限に数えて重複を積む件、`freevideo_api.py`/`freevideo_batch.py` が HEAD に無く commit 2d0dff7 から復元した件は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02のボーナス平均Short（`bonus_heikin_2026`）の出典・制作・確認範囲は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。`to-spec` が `claim_ids` を写さないこと、ChatGPT画像生成の利用制限とbskでの画像取得、FreeVideoの文字混入時の作り直しは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02の議員定数Short（`giin_teisu_31`）の出典・制作・確認範囲は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。異体字の読み間違い、実尺が45秒を超えた時の詰め方は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02の当日ニュースからショーツ候補4件（半導体市場1.8兆ドル／消費者態度指数34.5／エゾシカ100万頭超／最高裁の記録提供命令）を選定。一次資料の確認状況・既出除外・未確認事項は [`research/20261202_news_topic_candidates.md`](research/20261202_news_topic_candidates.md)。エゾシカと最高裁は一次資料未確認のため制作前にもう一度照合する。
+描画エンジン `scripts/make_short2.py` と外部 `ytcore` の挙動差（`vid` の動画背景・BGM曲名）は 2026-12-02 に repo 側へ吸収した。同日、標準ゲートが fixture の書き換え（`needs_research` を空にして `ready` 化）で黙って無効化されていた件も修復。**`ready` に上げる前に原文照合の記録を残す**。実測・未実施範囲は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名2節。
+2026-12-02 オーナー判断で制作標準 **v1.2**: **背景は動画のみ**（静止画の背景は禁止）。静止画は説明のためのフリップ＝前景の資料・図・模式図だけ許可。Shorts は `python scripts/shorts_standard.py bg-check data/short_<slug>.json` で検査（`end: true` / `flip: true` は対象外）。AI生成動画から切り出したframeを背景にしていた既存specは祖父扱い。実測・影響は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
+夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
+
+**Google AI（gemini.google.com）への動画レビュー依頼は bsk では添付できない**。bsk の `upload` は `set_file_input_failed / Not allowed`、`drop` も `file_drop_failed`、メニュー経由も `human_intervention` で止まる。**CDP + Playwright**（`scripts/gemini_review_cdp.py`）を使う。v4 レビューと v5 改善（中央帯の削除、吹き出しの簡素化、冒頭字幕の核心提示）の実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v5」節。
+
+**AIレビューは厳しめに**（2026-11-26 オーナー指示）。「公開可」をそのまま受け取らず、低重大度の指摘も原文・実フレームで照合し、根拠を超えた表現を actively 探す。さらに **冒頭の結論カード（ドデカ結論フリップ）と、締めの定型挨拶「寄り道ラボ、また寄り道、続けます」が無いことも必須確認項目** にする。依頼文にこの2点を明示して聞くこと。詳細は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「AIレビューは厳しめに」節。
+
+既存ShortをFreeVideo背景に作り直すときの実測（古い spec の `vid` 差し替え、同じID差し替え不可、根拠テーブル、Studio の AI 設定）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「既存ShortをFreeVideo背景に作り直す」節。夕焼けShortの7シーン分の背景生成と、clip5 の電柱・電線を構図変更で直した実測は同文書の「夕焼けShortのFreeVideo背景」節、対応表は `data/solo_sunset_art_map.json`。
+
+エージェントチームの役割分担・受け渡し・ゲートは [`AGENT_TEAM.md`](AGENT_TEAM.md)。Shorts 制作を複数エージェントで進めるときは、担当を起動する前にまずこの定義を読む。動画に触れる担当は各自で `VIDEO_CREATION_PRECHECK.md` と `SOLO_SHORT_PROCEDURE.md` を読む必要がある。
+
+夕焼けShortの成果物判定（`_fv` が元ファイルと SHA256 完全一致した実測）、修正台本を上書きせず別 slug で再描画する手順、kana・字幕・末尾3カードの確認結果は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShortの成果物判定と修正台本の再描画」節。`make_short2.main()` は slug から出力名を決めるので、**slug を変えないと既存 mp4 を上書きする**。
+
+夕焼けShort v3（冒頭結論カードと締め挨拶の削除）と v4（末尾の「チャンネル登録」誘導の削除）の手順・実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。共通パッケージ `E:\yt-shorts-kit\ytcore\make_short2.py` の CTA をプロセス内だけで差し替える方法を記録している。**現行の成果物は `out/short_solo_sunset_v4.mp4`**。
+
+夕焼けShort v3（冒頭結論カードを `hook_card=false` で削除、締めの定型挨拶を削除）の作り方・代表フレーム確認・描画前提ファイルの復元は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v3：冒頭結論カードの削除と締め挨拶の削除」節。新規スクリプトは `scripts/gen_solo_sunset_v3.py` と `scripts/build_solo_sunset_v3.py`。
+
+夕焼けShort v4（末尾の登録誘導を削除）の作り方は同文書の「夕焼けShort v4：登録誘導の削除」節。**ytcore の実体は `E:\yt-shorts-kit\ytcore`（`__editable__.yt_shorts_kit-0.2.0.pth` 経由）で、`E:\ytcore` ではない**。共通パッケージの `make_short2.main()` が `nolong` の末尾ナレーションに CTA を足すため、v4 は `scripts/gen_solo_sunset_v4.py` と `scripts/build_solo_sunset_v4.py` の中だけで spec と `draw_scene` を上書きしている。
+
+夕焼けShort v8（上部3列吹き出しをAI生成プレゼン画像2枚へ置換）の作り方・`inspect.getsource → exec` による `draw_scene` のプロセス内差し替え・768x1376→1080x1920 の cover で上下15pxを切る実測・確認範囲は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v8」節。共通パッケージ `E:\yt-shorts-kit\ytcore\make_short2.py` は書き換えず、slug は `solo_sunset_v8`。採用画像と却下理由は `docs/research/20261127_sunset_diagram_review.md`。
+
+夕焼けShort v9（v8 へ魔王魂「ピアノ41」のBGMを追加）の曲選定理由・**spec の `bgm` 曲名だけではファイルが選ばれず `channel.toml` の既定 piano12 が鳴る落とし穴**・プロセス内での `BGM['file']`/`BGM['credit']` 差し替え・BGM混入の相関による証明（ナレーション後の無音窓で v9 と音源の相関 0.947）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v9」節。slug は `solo_sunset_v9`。
 
 新規動画のテーマ提案・着手前は、台帳（`data/youtube_ids.json`）に加えて `docs/` 全体（SHORTS_PRODUCTION_NOTES / research / themes）を grep して既出を確認すること（2026-11-23 にオーナー指示。「1円玉」が制作済みだった見落としによる）。
 
-2026-11-23 に AGENTS.md の「イラスト・背景画像は必ずChatGPTに依頼する」を削除し、「背景映像は FreeVideo の AI 映像を使う」に置き換えた（オーナー確認）。古い記述を見て ChatGPT 画像生成を前提にしないこと。
+視聴傾向とコメント（10件以上）からの関心トピック分析は [`research/20261126_audience_topics_from_ask_studio.md`](research/20261126_audience_topics_from_ask_studio.md)。3分類（経済・時事／歴史の通説のウラ／自然科学・天文の検証）と、議論が活性化する結びの投げかけを記録している。新規題材の選定と台本の結び方に使う。
+2026-11-28 に Ask Studio へ9質問して戦略を組み立てた。質問と返答の要点は [`research/20261128_ask_studio_interview.md`](research/20261128_ask_studio_interview.md)、現行方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。Ask Studio の回答は AI 生成なので、数字・因果関係は Studio 画面か一次資料で照合するまで確定値にしない。
+2026-11-30 に Ask Studio へ「今週の優先3つ／やめること1つ／KPI」を質問した。回答と自プロジェクトでの採用・保留の判断は [`research/20261130_ask_studio_strategy.md`](research/20261130_ask_studio_strategy.md)。AI回答の数値は未照合。1日2〜3本化と尺・長尺時間の変更はオーナー判断待ちで反映していない。
+戦略の制作への反映先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「2026-11-28 追記」、`SOLO_SHORT_PROCEDURE.md` の1章、`SHORTS_PRODUCTION_NOTES.md` の同名追記、`shorts-standard/README.md` / `CHANGELOG.md` v1.1.1。共通ルールは0秒の画面上結論カード禁止・末尾定型文カット・「確かめる」型優先。**`shorts-standard/` の30〜45秒固定は変更していない**（50〜60秒化はオーナー判断待ち）。
+同ジャンルで伸びているショーツの実数調査は [`research/20261128_rising_shorts_same_genre.md`](research/20261128_rising_shorts_same_genre.md)。YouTube Data API の再生数と yt-dlp の冒頭字幕から、伸びた動画の0秒は「結論カード」ではなく行為・会話・具体日付だったと記録している。採用ルールと実験に分けてあり、`shorts-standard/` の30〜45秒固定は変更しない。
+競合調査から使えるものは制作ルールへすべて反映済み（`VIDEO_CREATION_PRECHECK.md` の追記、`SOLO_SHORT_PROCEDURE.md` 1章、`SHORTS_PRODUCTION_NOTES.md` の追記）。必須化したのは固有名詞＋具体数字のタイトル、0秒から動く実写／図、今月の天文イベント、大河ドラマ連動の題材。史料引用文だけの0秒・誤解→「実は」・22〜32秒は別slugの実験候補で、結果までルール化しない。競合素材のコピー・権利未確認クリップの使用は禁止。
+ユーザーから渡された Shorts リサーチャー兼構成作家の依頼文は [`research/20261128_shorts_researcher_prompt.md`](research/20261128_shorts_researcher_prompt.md) に保存済み。波括弧は例示なので、実行時は寄り道ラボの実データへ置き換え、既出チェックと事実／仮説の分離を守る。23:55 の scheduled task 用の完全仕様は [`research/20261128_shorts_research_spec.md`](research/20261128_shorts_research_spec.md)。
+
+**毎日23:30の競合ショーツ調査は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md)。** 自チャンネル（寄り道ラボ、約60人）より登録者が多く同ジャンルのショーツ上位チャンネルを調べ、冒頭フック・タイトル型・投稿頻度の戦略を記録している。定期タスク ID `schedule-be0b2a9d-f455-4827-b47a-107dfc53ccd0`。`docs/KNOWHOW.md` が参照する5つの戦略文書が未存在（参照切れ）もここに明記した。
+
+**ショーツの成否は長尺のCTRではなく「視聴を継続（Stayed to watch）率」で測る**（2026-11-27 オーナー指示）。直近5本の実測は継続率14.55〜22.62%、平均約19.5%、平均視聴時間は多くが25秒前後。約8割が冒頭で離脱している。戦略は「冒頭1〜2秒で結論を出す」「タイトルは疑問形＋結論の先出し」「25〜30秒時点で図を切り替える」に更新済み。ループ再生で平均視聴時間4分50秒になった「冬に息が白くなる」は例外扱い。詳細は同レポートの「自チャンネルの直近ショーツ実績」節。
+
+**この決定は制作フローの3つの入口に反映済み**（2026-11-27）。台本を作る担当は [`shorts-standard/PROMPT.md`](../shorts-standard/PROMPT.md) 項目2・3、すべての動画制作担当は [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「Shorts の成否指標」、実測ノウハウは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節を読む。**冒頭の結論カード（ドデカフリップ）は画像として禁止（`hook_card=false` 維持）だが、ナレーション／字幕の言葉で問い＋結論を先出しするのは今回の実測に基づく新ルール**。両者は別の指示で両立する（根拠: `scripts/make_short2.py` L119-122）。`tests/test_shorts_standard.py` は22件すべて通った。
+
+**「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
+
+2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
+画像生成の道具は 2026-12-02 に再確認: FreeVideo のテンプレート「**Z-Image-Turbo Int8: テキストから画像へ**」で背景の静止画を作れる（モデル 11.33 GB の初回配置が必要）。モデル URL と配置先、GUI の操作手順は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「FreeVideo の『テキストから画像へ』で背景画像を作る」節。
+h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
 
-**チャンネル全体の運営方針は [`CHANNEL_STRATEGY_20261124.md`](CHANNEL_STRATEGY_20261124.md)。** 収益化の2段階（早期アクセス500人・本則1,000人）、長尺とShortの役割分担、投稿枠（長尺 火金19:00／Short 火金20:00と木・土12:00）、週次カレンダーをまとめてある。個々の制作手順より上位の方針なので、題材や投稿ペースを変える前に必ず読む。
+**チャンネル全体の運営方針は [`CHANNEL_STRATEGY_20261128.md`](CHANNEL_STRATEGY_20261128.md)。** 収益化の2段階、長尺とShortの役割分担、投稿枠の提案、4週間の実験と撤退条件をまとめてある。旧 `CHANNEL_STRATEGY_20261124.md` は存在しない（参照切れ）。個々の制作手順より上位の方針なので、題材や投稿ペースを変える前に必ず読む。
 
 **ニッチの決定と100本の題材候補は [`NICHE_AND_100_IDEAS_20261124.md`](NICHE_AND_100_IDEAS_20261124.md)。** サジェストAPIの実測（`data/suggestion_20261124.json`）で需要を確かめ、全384本との既出照合を済ませた100本を採点順に並べてある。新しい題材を出す前に、まずこの表に無いかを確認する（重複した3本は差し替え済み）。
 
@@ -24,76 +82,44 @@
 | 4 | [`VIDEO_PRODUCTION_RUNBOOK.md`](VIDEO_PRODUCTION_RUNBOOK.md) | 長尺の手順（VOICEVOX・描画・公開・トラブル対処） |
 | 5 | [`MAIN_TEXT_ONLY_WORKFLOW.md`](MAIN_TEXT_ONLY_WORKFLOW.md) | リモートへ素材を上げない運用（push の作法） |
 
-Short の根拠テーブルゲート（2026-11-20 判断）は [`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)。日々の Short は `data/short_*.json` に `claims` を書き、`scripts/check_short_evidence.py` を通さないとアップできない。
-
-## レビューは Google AI モード（2026-11-20 オーナー指示）
-動画レビューは **Google AI モード**（https://www.google.com/ai）のみ。**台本レビューは Google AI モード＋ChatGPT の併用**（`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。Gemini は必須ではない。`python scripts/google_ai_review.py <slug> --mode script|video [--video out/...mp4]` で、CDP 9222 が落ちていても自動起動する。AIの指摘は根拠の原文と照合して採用・不採用を決め、判断を `docs/research/` に残す。Muse は起動しない。
-
 ## 2. ツール（スクリプト）と役割
 
 | スクリプト | 役割 | 実測 |
 | --- | --- | --- |
 | `scripts/shorts_standard.py` | 標準 JSON の検査（`validate.py` 実行＋追加規則）とレンダラ spec への変換 | 2026-11-04 |
-| `scripts/check_short_evidence.py` | **`data/short_*.json` の根拠テーブル検査**。アップ前・CI・pre-commit で変更分のみ | 2026-11-20 |
-| `scripts/review_short_cdp.py` | **ChatGPT / Gemini へ台本を送る**（CDP、ログイン済みセッション）。応答は `out/<site>_review_<slug>_short.txt`。ChatGPTの応答要素は `div[class*="DilResponseRoot"]`（2026-11-20時点） | 2026-11-20 |
 | `scripts/gen_image_cdp.py` | **ChatGPT の画像生成**（Chrome を CDP で操作、blob 画像を canvas 経由で取得） | 2026-11-05 |
 | `scripts/studio_cdp.py` | **Studio の公開設定・字幕**（Playwright、チャンネルID検証つき） | 2026-11-05 |
 | `scripts/chatgpt_image.py` | bsk 経由の画像生成（**不安定・非推奨**。CDP 版を使う） | 2026-11-05 |
-| `scripts/check_slots.py` | **公開予約の実測**（時刻の重複を API で検査。重複ありで終了コード1） | 2026-11-19 |
 | `scripts/make_short2.py` | 縦型 Short の描画（1080x1920、VOICEVOX、FFmpeg） | 既存 |
 | `scripts/pack_short.py` | 投稿パック作成（`--tags=` で単独 Shorts も可） | 2026-11-04 |
 | `scripts/main_push_textonly.py` | 素材を含めずに main を更新（`--path` で範囲限定） | 2026-11-04 |
 | `scripts/install_git_hooks.py` | pre-push（素材の push 防止）/ pre-commit（Shorts 検査） | 2026-11-04 |
-| `scripts/spec_common.py` | `make_spec_*.py` の共通部品（`TOP`／`_starts`／`_fit`／`_remap`／`finalize`）。**ここが唯一の定義元** | 2026-11-08 |
 
 ## 3. これだけは覚えておく（要点）
 
-### コード
-- `scripts/` は 300 本以上の単発スクリプトが平坦に並ぶ。**共通部品は `spec_common.py`（spec 生成）／`specart.py`（画像差し込み）／`vp.py`（描画）** に寄せる
-- `make_spec_*.py` は「データ（台本の行番号と画面要素）」だけを書き、`TOP`・`_starts`・`_fit`・`_remap` は `spec_common` から import する（コピーしない）
-- `scripts/*_before_*.py` は過去のスナップショット。**現行版ではない**ので、動かす前に `vp.py` / `make_spec_<slug>.py` のどれが現行か確認する
-- `data/*_spec.json` は生成物だが、スクリプトが古いと**古い形式で上書きされる**。生成し直す前に `git diff data/` を見る
-
 ### 制作
 - Shorts は **brief → result.json → check → to-spec → 描画**。`needs_review` のままでは `to-spec` が通らない
-- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）
+- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と各シーンの `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。**`end: true` のエンドカードは対象外とし、それ以外のシーンの `claim_ids` を検査する**。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）。
+- **`python` は Windows Store のスタブでゲートが実行できない**（2026-11-26、夕焼けShortで実測）。`python scripts/check_short_evidence.py ...` は `[exit code: 1]` で stderr に `Python` だけ出る。`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe` を明示すると実行でき、出力は文字化けするが終了コードと「OK／ERROR」は読める。
+- 素の `pytest` は `pytest.ini` の `testpaths = tests` により `tests/` のみを収集する。`out/` と `tools/` は生成物・同梱ツールのテストを拾わないための除外（2026-12-01 実測）。
 - 画面の安全領域: タイトル y≈200（**全角18文字まで**）／大テロップ y≈520／字幕 1470–1540／注記は 1556 以降
 - 背景は **シーンごとに変える**（`art_map.json`）。同じ絵が続くと単調
-- **FreeVideoのクリップ指定は `scripts/fv_clips.sh <slug> clipN`**（`1` だと該当なしで何も作らず「ALL OK」。2026-11-19）。「古い地図」を頼むとAIは擬似文字を描くので、「無地の紙＋線だけ」を明示する（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md)）
 - 明るい画像の上に字幕を置くときは、**下半分に暗幕**を入れる（入れないと読めない）
-- **TikTok 向けの制作は廃止**（2026-11-11 オーナー判断：投稿しても動画が再生されないため）。**新規制作・投稿準備・背景の作り直しはしない**。`check_tiktok.py` / `tiktok_launch_audit.py` / `tiktok_post.py` も実行不要
-  - 既存の物は**削除せず残す**（方針A）：`out/short_tiktok_*.mp4`、`data/short_tiktok_*.json`、`assets/*/tiktok/`、`docs/TIKTOK_*.md`、関連スクリプト。再開する場合の参考資料扱い
-  - `docs/TIKTOK_STRATEGY.md` / `docs/TIKTOK_POSTING_PACK.md` は廃止前の計画（11/02 時点）。**現行の方針ではない**
-  - 経緯：11/08 に一度「廃止」として削除→同日 `git revert` で復元。git 管理外の mp4 と `assets/<slug>/tiktok/bg_*.png` は戻らず、元画像（`aerial_1936.png` / `relief.png` / `fillmap_N.png`）のコピーで再描画した（hibiya・ginza・fukagawa・shibuya の背景。元のトリミングとは違う可能性あり）。代用背景の見た目確認は、廃止により行わない
-  - 再生されない原因は**未調査**（アカウント側か動画側か不明。推測は書かない）
+- 描画は repo 内の `scripts/make_short2.py` で足りる。`scenes[].vid`（動画背景）と `spec['bgm']` の曲名指定（`channel.toml` の `[bgm] dir`+`pattern` で引く）に対応済み（2026-12-02）
 
 ### 根拠
 - claims は `source_type: primary`（一次資料URL必須）か `ai_assistant`（AI回答可・WARN が出る）
 - 数字・固有名詞・因果関係は可能なら一次資料で裏取り。誤りが判明したら概要欄で訂正
-- **出典URLの一括到達性チェック**: `docs/themes` 全96テーマ206URLを2026-11-19に実施。結果は [`SOURCE_REVIEW_20261119.md`](SOURCE_REVIEW_20261119.md)。死にリンク4件。到達性と内容の一致は別の確認（後者は未実施）
-- **政府PDFの数値は、取得してテキスト抽出（PyMuPDF）＋該当ページの画像目視で確認する**（例: koharu の 51.7%/41.7%、文化庁「平成26年度 国語に関する世論調査」報告書 p.82/86/90・概要版 p.19。`web_fetch` はPDF非対応、PowerShell で取得→`fitz` で抽出）
-- 調査結果の数値は「約5割」のような丸めより公表値（小数第1位）を出し、原典の表現（差10ポイント等）を使う
-- **年ごとに変わる日付は、その年の公式案内で確認する**（例: 年賀状は2027年用が2026年12月20日引受開始・元日配達の目安が12月27日。過年度の12/15・12/25を一般則にしない。`docs/research/20261118_nenga_sources.md`）
 
 ### ブラウザ自動化（重要）
 - **Studio と画像生成は CDP + Playwright を使う**（bsk はクリックが弾かれ、ラベルが文字化けする）
 - Chrome は `--remote-debugging-port=9222 --user-data-dir=C:\Users\neoen\.chrome-automation` で起動
 - 未ログイン・チャンネル違いを検知したら**止まる**（無限リトライしない）
 - ChatGPT の生成画像は `blob:` URL。**ページ内 canvas → toDataURL** で取り出す
-- **Muse の添付確認は、`img` の blob URL と「添付ファイルを削除」ボタンで判定する**（Muse はファイル名を本文に出さない。前回の下書きが残っていると新しい添付が付かないので、先に削除ボタンを押す。`muse_review.py`、2026-11-18）
-- **Muse の「届いていない」検知は、動画・添付を主語にした文だけを見る**（部分一致だと `0.0 dB には届いてない` `偽文字も見当たらない` で誤検知して有効な返答を捨てる。2026-11-19 inou）
-- **非公開動画の確認用コピーは Studio のプレビュー配信から取れる**: `studio.youtube.com/video/<id>/edit` の `<video>.currentSrc` を CDP で読み、`context.request.get()` で保存すると 360x640（Short）／640x360（長尺）の圧縮版が得られる。元解像度の確認にはならない（2026-11-20 seijin）。
-- **根拠ゲートの `.ac.jp` 判定に注意**（2026-11-20）: 旧版は `.ac.jp` をすべて「大学による再掲」として「代替」明記を要求していたため、発行主体の国立天文台（`www.nao.ac.jp`）まで誤検知した。再掲先は `web.archive.org` と `jahis.law.nagoya-u.ac.jp` の明示ホストに限定し、`.go.jp` / `.ac.jp` は一次発行主体として扱う（回帰テスト追加）。
-- **Gemini の動画添付は「アップロードとツール」ボタンを押すと `input[type=file]` が出る**。Short（3.8MB）は送信・回答まで成功したが、長尺（6.7MB）はアップロードが完了せず送信ボタンが無効のまま。Enter ではなく `button[aria-label="プロンプトを送信"]` の有効化を確認する。
 - Studio の公開設定は `ytcp-icon-button#select-button`（同じ id が4つあるので限定する）
 
 ### 公開
 - API は**常に private** でアップロード。公開は Studio（または `studio_cdp.py publish`）
-- **同時刻の予約重複は `python scripts/check_slots.py` で API 実測して確認する**（`videos().list` のみ・約7ユニット。重複ありで終了コード1）。**`data/youtube_ids.json` の `publishAt` は予約時にしか書かれず実態より古いので、台帳を正にしない**（2026-11-19、11/19 19:00 の長尺2本を見落とした）。予約経路は3系統（長尺／`_nl` 一括再投稿／新作単独Short）あり、互いの枠を見ていない。枠の原則は 12:00・17:00 に単独Short 1本ずつ、19:00 に長尺1本、20:00 に 19:00 長尺と同題材の Short（`PRODUCTION_CYCLE.md`）
-- **「AI の使用」の設定確認は Studio の radio を CDP+Playwright で読む**（`get_by_role('radio')` は shadow DOM を貫通する。`aria-checked` と `aria-label` で「はい、AI を使用しました」が選択済みか判定。`containsSyntheticMedia` は API で書き込めても読み戻しは None）
-- Studio の自動化は CDP 9222 の Chrome（`--user-data-dir=%USERPROFILE%\.chrome-automation`）で、**寄り道ラボにログイン済み**であること。未ログインだと `accounts.google.com` へ飛ぶ
-- **Xのページが空になるときはリロードする**（2026-11-20）: Chromeのメモリ節約でタブが休止すると `document.body.innerText` が空になり、`x_schedule.py` のアカウント確認や予約オプション検出が失敗する。プロフィール確認と予約オプションの待機に3回のリロード再試行を入れた。成功済みの予約は再実行しない（重複防止）。
-- **アップロード前に `data/youtube_ids.json` に同じ `short_<slug>` キーが無いか確認する**（koharu は既に public で登録済みなのに「未アップロード」と誤認し、新版を別IDで上げることになった。作り直しは `--new-version`、旧IDは `superseded` に残る）
 - 公開判定は `https://www.youtube.com/oembed?url=...&format=json` が **200/403** で確認できる
 - API クォータは**残量で落ち方が変わる**（captions 400 units が落ちても videos.update 50 units は通ることがある）
 - 1日のクォータ回復は太平洋時間の深夜（日本時間の夕方ごろ）
@@ -101,19 +127,6 @@ Short の根拠テーブルゲート（2026-11-20 判断）は [`SHORT_EVIDENCE_
 ### 記録
 - 失敗したら「症状 → 原因 → 対処」を [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) に追記する
 - 再現できる粒度で書く（URL形式、切り出し比率、セレクタ、コマンド）
-- **アップロード済みの動画はローカルから消す**（2026-11-08 実施）。台帳は `data/youtube_ids.json`（全キーに `video_id` がある）
-  - 対象は `out/<key>.mp4`、`upload/<key>/video.mp4`、および `scripts/make_upload_pack.py` の対応表にある長尺の元ファイル（`out/gm_video.mp4` など）
-  - 台帳にキーが無いもの（`out/short_tiktok_*`、`80_ginza_*_candidate`、モデル比較の `*_video.mp4`）は消さない
-  - 再生成は `scripts/make_spec_*.py` → `scripts/vp.py` / `scripts/make_short2.py`。元の台本・素材（`docs/themes/`、`assets/`、`data/*_spec.json`）は残す
-- **中間音声（`out/*.wav`）と旧版レンダー（`out/_archive/`）も削除してよい**（2026-11-08）。
-  - `out/*_narration.wav` / `out/*_bgm.wav` は描画時に毎回作り直される中間ファイル。描画後に読むスクリプトは無い
-  - 例外：`scripts/build_earth_film.py` / `build_youtube_trial.py` は `out/earth_narration.wav` / `out/trial_narration.wav` を入力にするので、その2本を作り直すときは先に wav を再生成する
-  - `out/_archive/superseded_renders/` は置き換え済みの旧版。コードからの参照ゼロを確認して削除した（4.4GB）
-- **レビュー用の派生物も削除してよい**（2026-11-08 実施、計 3.9GB）。
-  - 削除：`out/*_watch/*.png`（フレーム確認用。`audio_report.txt` などのテキストは残す）、`out/*_review/`、`out/*_pv/`、`out/cs*`（コンタクトシート）、`out/qa_tiktok/`、モデル比較の `*_video.mp4`、`upload/80_ginza_*_candidate` などの候補 mp4、`out/ginza_*_work/` の `cache/` と `out/*.mp4`
-  - 残す：`out/ginza_*_work/scripts`・`data`・`assets`（`scripts/make_spec_ginza.py` が `out/ginza_remaster_work/assets/ginza_street/*.jpg` を参照）、`out/codex/`（`docs/` から参照）
-  - 残す：`out/short_tiktok_*.mp4`、`out/short_mikatagahara.mp4`、`out/short_solo_news_tohoku.mp4`（台帳にキーが無く、アップロード済みか確認できない）
-  - `docs/` には `out/oke_review/sheet_*.png` のような**削除済みパスへの記述が残る**（当時の確認記録なので書き換えない）
 
 ## 4. 直近の実例（時系列）
 
@@ -121,69 +134,9 @@ Short の根拠テーブルゲート（2026-11-20 判断）は [`SHORT_EVIDENCE_
 | --- | --- | --- |
 | 2026-11-04 | `edo_map_date`（江戸図の年代） | NDL の IIIF 画像利用、資料の切り出し、タイトル文字数、`long_id` 任意化 |
 | 2026-11-05 | `shodo_heritage`（書道の無形文化遺産） | ニュース題材、AI生成背景、日付表示、CDP での画像取得と Studio 操作 |
-| 2026-11-11 | `kamakura_seiritsu`（鎌倉幕府の成立年） | 図書館レファレンス（NDL crd）を根拠にする方法、`ai_assistant` の使い方、EUC-JP 記事の取得。**needs_review のまま。試作を描画済み（`proto_`・投稿不可）**（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md)） |
-| 2026-11-12 | `koharu`（小春日和） | 文化庁世論調査の原典PDF（p.82/86/90）で数値を確認し、Wikipedia の丸め（約5割/約4割）を 51.7%/41.7% に差し替え。画面の出典ラベル（Wikipedia→文化庁・辞書・歳時記）も同時に更新。59.8秒で描画 |
-| 2026-11-12 | `yoritomo_zo`（伝源頼朝像＝足利直義説） | 「昔の説→いまの説」型（高年齢層向け）。文化庁DBで国宝指定名称を直接確認、所蔵者（神護寺）の反論も公式ページで確認。**PD の肖像画像を Commons から使い、`sub` パネル・画像の上端境界・`flow` 図の偏りを実測で直した**。**needs_review のまま。試作のみ**（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md)） |
-| 2026-11-18 | `nenga`（年賀状の元日配達） | 2027年用は**受付開始2026/12/20・元日配達の目安12/27**（日本郵便FAQ）。過年度の12/15・12/25を一般則にしない。ChatGPTの「場面3が誤解を招く」指摘を採用、Geminiの「年内に届く」は公式に説明がないため不採用。**単独Short経路で制作中（11/26 19:00枠）**（[`research/20261118_nenga_sources.md`](research/20261118_nenga_sources.md) / [`research/20261118_nenga_reviews.md`](research/20261118_nenga_reviews.md)） |
-| 2026-11-19 | 予約枠の棚卸し（同時刻の重複） | API 実測で 11/19〜11/21 の5枠に同時刻予約。11/19 19:00 は**長尺2本**（`27_forest` と `79_hibiya`）。原因は予約経路が3系統に分かれていること。**台帳の `publishAt` は実態より古い**ので `scripts/check_slots.py`（API実測）で確認する。当日分4件を移動し重複ゼロ（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md)） |
-| 2026-11-20 | 根拠テーブルゲート＋`seijin` 再利用 | `data/short_*.json` に `claims` を埋め、アップ前・CI・pre-commit で検査。既存284本は祖父化。成人の日は未公開の `short_seijin` を再利用し、1/11 19:00 長尺＋20:00 Short のペア公開を予定（**AIレビューは両方「公開可」完了。実聴・予約は未実施**）。[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md) |
-| 2026-11-22 | `baby_hone` / `baby_namida` / `fuji` のAIレビュー | Google AIモードで台本・動画をレビューし、指摘を原文と実フレームで照合して再描画。3本とも最終版「公開可」。ChatGPTはCDP未ログインで未実施。根拠テーブル・アップ・予約は未実施（[`research/20261122_baby_fuji_reviews.md`](research/20261122_baby_fuji_reviews.md)） |
-| 2026-11-22 | `thunder_metal`（雷と金属） | 提案3案のうち制作可能と判断して新規制作。学会論文p.53/54/56と気象庁本文で根拠を確認し、根拠ゲートOK（WARN 3）。自作イラスト背景、60.4秒。Google AIモードで台本3回・動画4回レビューし、残る指摘は原文・silencedetectで照合して不採用（[`research/20261122_thunder_metal_sources.md`](research/20261122_thunder_metal_sources.md)） |
-| 2026-11-23 | `tongue_taste_map`（味覚マップ） | 3案から味覚マップを選択。Spence 2022の総説と市民研通信PDFで根拠を確認。単独Short（57.6秒・4場面）として制作し、Google AIモード＋ChatGPTの台本レビューと動画レビューは両方「公開可」。FreeVideo背景4本。VOICEVOXがカタカナ「ヘーニッヒ」を「エーニッヒ」と読むため、字幕はカタカナ・発音辞書はひらがなで対処。YouTubeは11/25 11:00、Xは11/25 11:05に予約（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) / [`research/20261123_tongue_taste_map_reviews.md`](research/20261123_tongue_taste_map_reviews.md)） |
-| 2026-11-23 | `shorui_awaremi`（生類憐みの令） | J-Stage論文PDFで根拠を確認。「犬だけではなかったが罰は厳しかった」の両保存。Google AIモード＋ChatGPTの台本レビューは「公開可」、動画レビューは厳格プロンプトで「修正必要」→「10万頭」を「約10万頭」にし、背景の金属フェンスを消すなど直して再ビルド。53.9秒。YouTubeは11/24 11:00、Xは11/24 11:05に予約（[`research/20261123_shorui_awaremi_sources.md`](research/20261123_shorui_awaremi_sources.md)） |
-| 2026-11-24 | `baby_taste`（赤ちゃんの味覚） | 新ルールの既出チェックで「涙・骨」は既出、「味覚」は新規と確認。PMC総説で「感じるが、好みは経験で形作られる」の両保存。発音辞書の値を逆に登録して「くみ／かんみ」と誤読したのを動画レビューで発見し修正。53.4秒。YouTubeは11/26 20:00、Xは11/26 20:05に予約（[`research/20261124_baby_taste_sources.md`](research/20261124_baby_taste_sources.md)） |
 
-## 5. 調査・検証の記録（2026-11-11、エージェントチーム作業）
+## 5. 未対応・残課題
 
-| 文書 | 内容 | 要点 |
-| --- | --- | --- |
-| [`research/20261120_channel_performance_28d.md`](research/20261120_channel_performance_28d.md) | 過去28日間のパフォーマンス要約 | Shorts 72,467回／長尺198回。Shorts優先方針の裏付け。11/16に視聴回数の集計仕様変更あり |
-| [`SHORTS_ANALYTICS_20261120.md`](SHORTS_ANALYTICS_20261120.md) / [`data/shorts_analytics_20261120.json`](../data/shorts_analytics_20261120.json) | 全Shorts（127本）のアナリティクス調査と戦略 | 30〜45秒が中値715回、歴史622回、再生率>100%の13本は918回。新型フックはスワイプ悪化で11/26まで保留 |
-| [`research/20261120_seijin_reviews.md`](research/20261120_seijin_reviews.md) | 成人の日Shortの ChatGPT/Gemini 台本レビュー | 両方「公開可」。軽微な改善提案（シーン5の文言・小テロップ等）は、再描画と新ID差し替えが必要なため今回は不採用。次回の新規制作の候補として記録 |
-| [`research/20261120_seijin_video_qa.md`](research/20261120_seijin_video_qa.md) | 成人の日Short/長尺の動画確認 | Studio プレビュー配信から非公開動画を取得。全編デコード・音量・字幕時刻＋Gemini 動画レビュー（Short は「公開可」）＋代表フレーム目視。元解像度・スマホ実機・人間の実聴は未実施 |
-| [`research/20261120_islands_reviews.md`](research/20261120_islands_reviews.md) | 日本の島の数Shortの台本レビューと候補変更 | ChatGPT「公開可」／Gemini「修正必要」（表現のみ）。計算表現に難のあった magnitude 候補から差し替え。国土地理院の報道発表本文を確認 |
-| [`research/20261120_islands_video_qa.md`](research/20261120_islands_video_qa.md) | 同Shortの動画確認と予約 | 全編デコード・音量・字幕時刻・代表フレーム目視はOK。Geminiの動画添付は失敗。1/11 12:00に予約、他2件は予約解除 |
-| [`research/20261120_equinox_sources.md`](research/20261120_equinox_sources.md) / [`20261120_equinox_reviews.md`](research/20261120_equinox_reviews.md) | 春分／秋分Shortの根拠と台本レビュー | 国立天文台FAQの数値・2理由を確認。ChatGPT公開可／Gemini修正必要の共通指摘を描画前に反映 |
-| [`research/20261120_equinox_video_qa.md`](research/20261120_equinox_video_qa.md) | 同Shortの動画確認と予約 | 56.5秒・-14.08 LUFS・ASR一致。出典行の見切れを直してMuse「公開可」。`ZSRepHwe500` を1/12 12:00に予約 |
-| [`research/20261120_proto_tatsumaki.md`](research/20261120_proto_tatsumaki.md) | 戦略を試す試作（竜巻注意報） | 今日のニュースを30〜45秒で検証。44.0秒・Muse「公開可」。背景は既存クリップ流用で、未アップ・未予約 |
-| [`research/20261120_rain0.md`](research/20261120_rain0.md) | 降水確率0%ショートの調査・制作 | 0%=5%未満の丸め＋1ミリ未満対象外。気象庁＋市立気象館を確認。44.1秒・Muse公開可。11/22 20:00予約 |
-| [`research/20261120_ambulance.md`](research/20261120_ambulance.md) | 救急車の軽症ショート | Ask Studioの提案から選択。消防庁の46.9%=軽症＋その他を一次確認。Google AIモードで公開可。11/23 20:00予約 |
-| [`research/20261122_baby_fuji_reviews.md`](research/20261122_baby_fuji_reviews.md) | 赤ちゃん2本＋富士山Shortの台本・動画AIレビュー | 字幕の改行誤読は実フレームで確認してから修正。結論カードの出し順・日付の読み上げを調整。ChatGPT未ログインと根拠テーブル未記入を明記 |
-| [`research/20261122_thunder_metal_sources.md`](research/20261122_thunder_metal_sources.md) | 雷と金属Shortの出典確認とAIレビュー | 金属を外す必要はない（論文p.56）。気象庁は「まず安全な空間へ」、木は幹・枝・葉から2m以上。AIの無音1.2秒指摘は実測0.4秒で不採用 |
-| [`research/20261111_kamakura_release_check.md`](research/20261111_kamakura_release_check.md) | 公開予約済み Shorts `kamakura_seiritsu`（11/16 17:00）の公開前チェック | validate PASS・check は ERROR 0/WARN 7。`status` は `needs_review` のまま（標準は緩めない）。公開前に Studio で「AIの使用」と概要欄全文を目視。`FreeVideo(MiniMax H3)` の利用条件が権利台帳に無い |
-| [`research/20261111_worktree_review.md`](research/20261111_worktree_review.md) | 未コミット変更の検証 | `scripts/_chain3.sh` は使い捨てキューによる事故 → 復元。`end_q` は休眠機能で安全。`proto_spec.json` の credit は描画済み FV 版と一致 |
-| [`research/20261111_takatenjin_sources.md`](research/20261111_takatenjin_sources.md) | 高天神城（天正9年落城）の一次資料到達性 | 『信長公記』『三河物語』『甲陽軍鑑』の本文に到達（NDL・PDM）。落城日は諸説（22日／25日）。**救援不出の理由は後世の『甲陽軍鑑』に依存**＝制作時の最大リスク |
-| [`research/20261112_toji_sources.md`](research/20261112_toji_sources.md) | 冬至 Short の根拠（気象庁平年値・国立天文台） | 東京の1991〜2020年平年値では気温の底は**1月下旬（日別1/21〜22）**、冬至から**約1か月**。NEXT_TOPICS の「2月上旬」「1か月半」は不支持。日の出最遅は半月後・日の入最早は半月前 |
-| [`research/20261112_edo_shuiki_sources.md`](research/20261112_edo_shuiki_sources.md) | 江戸朱引図の到達性（12/10 枠） | 公文書館「旧江戸朱引内図」は高精細画像2コマが認証なしで取得可（IIIF非対応）、NDL切絵図は IIIF+PDM。**朱引＝御府内／墨引＝町奉行支配**で前提修正が必要。二次利用条件と朱引線の視認は未了 |
-| [`research/20261112_yoritomo_zo_sources.md`](research/20261112_yoritomo_zo_sources.md) | 神護寺「伝源頼朝像」＝足利直義説の根拠到達性 | 文化庁の2DBで名称「絹本著色伝源頼朝像」・国宝1951.06.09・神護寺蔵を直接確認。**所蔵者は公式サイトで新説に反論**。願文の年は1345年（帝国書院FAQのみ1354年で不一致→動画では年を言わない）。教科書の会社別・年度別比較は未取得。Commons の画像は PD だが**撮影者不明** |
-
-## 6. 未対応・残課題
-
-- **楽天アフィリエイト（商品起点）の企画は別プロジェクトへ移設した**（2026-11-16）。移設先は `E:\rakuten-shorts-affiliate`（独立した git リポジトリ）。調査・設計・台本・制作標準のコピーはそちらにある。このリポジトリには残していない
 - 画像は API（`OPENAI_API_KEY`）にできれば最も安定（ブラウザは UI 変更に弱い）
-- 既存の `data/short_*.json`（旧形式）の標準形式への移行
+- 既存の `data/short_*.json`（旧形式）の標準形式への移行：`scripts/migrate_short_to_standard.py` で機械移行（status=needs_review、claims は空、needs_research に未確認項目を列挙）。人が出典を照合して claims を埋め status=ready に上げてから to-spec で変換する。
 - 長尺と Shorts の自動ペアリング（現在は手動）
-| [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) | 2026-11-17追記: Analyticsの日別区切りは**太平洋時間**（JST 17:00）／**離脱は4〜7秒**（Ask Studio実測）／未予約在庫94本は既出の別版が多い |
-
-
-## 差し替え版（AIクリップ未使用のREJECT対応、2026-11-22）
-
-- 自作イラスト背景の `solo_thunder_metal` が「AIクリップを使っていない」とREJECTされたときは、元成果物を残したまま別slug（`thunder_metal_fv`）で台本・根拠を共有して作り直す（[`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節）。
-- `scripts/google_ai_review.py` は **システムの Python312**（`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe`）で実行する。プロジェクトの `.venv` には playwright も pip も入っていない。返答が「考えっています」のまま保存されることがあるので、保存文に回答本文があるか確認する。
-
-- YouTube API（アップロード／予約）は **Python312 + `PYTHONPATH=C:/Users/neoen/AppData/Local/Programs/Python/Python311/Lib/site-packages`** で動かす（Python311 は site-packages だけ残っていて python.exe が無い）。`check_slots.py` / `yt_api.py` はこの組み合わせで実動確認済み。
-- オーナーが「お試しにアップロード」と明示した場合は、根拠ゲートを緩めずに `yt_api.py upload` 経路で手動アップし、二次資料のみであることを research に残す（2026-11-22 赤ちゃん2本）。
-
-- **概要欄（説明欄）は視聴者向けだけにする。** レビューの採用／不採用、字幕の改行判断、「動画では使っていないこと」、調査のタイムアウト記録などは内部メモで、`docs/research/` に残す。2026-11-22 に3本の公開ずみ説明欄へ内部メモが混入したため、`gen_solo_*.py` の `notes` を公開用に短縮し、APIで説明欄を差し替えた（予約時刻は維持）。`bg_note=''` を渡すと背景クレジットの重複を省ける（`solo_spec.build()` が空文字を尊重）。
-
-- 2026-11-22: 全377本の説明欄を走査し、内部メモが残っていた57本をAPIで除去（`docs/research/20261122_description_cleanup.md`）。`scripts/solo_spec.py` の `public_notes()` が `build()` 時に内部メモ行を落とすので、generator を再実行すれば清潔な説明欄が作れる。走査は `videos().list(part='snippet,status')` とパターン照合で再現可能。
-
-- スワイプ率は Analytics API に無く Studio 画面のみ。`scripts/studio_swipe.py <video_id>` で CDP 9222 の Studio 分析から「視聴を継続／スワイプして消去」を読める（2026-11-23追加、既存3本で実測一致を確認）。KPI判定は [`kpi_swipe_tracking.md`](kpi_swipe_tracking.md) の閾値と手順に従う。
-
-- YouTube APIのrefresh tokenは失効することがある。`invalid_grant` が出たら `scripts/yt_api.py auth` を実行し、ブラウザで「寄り道ラボ」を選んで承認してもらう（2026-11-23実例）。予約時刻の変更はAPIの `videos().update(part='status', publishAt=...)`、X予約の変更は `scripts/x_reschedule.py <video_id> "YYYY-MM-DD HH:MM"`（CDP 9223）。
-
-- `google_ai_review.py` が「送信ボタンが有効にならない」で止まったときは、ファイル添付済みのタブから続きを送信する `scripts/google_ai_followup.py <slug> [--extra "..."]` を使う（2026-11-23追加、CDP 9222）。レビュー完了後に自分で開いたタブは閉じる。
-
-- 予約済みX投稿のURLだけを差し替えるときは `scripts/x_replace_url.py <old_id> <new_id>`（CDP 9223）。本文のURLを置換し、日時が変わらないことを確認してから保存し、予約一覧で旧ID0件・新ID1件を確認する（2026-11-23実例）。動画差し替えは新IDアップ→旧IDを2027-01-01へ退避→X URL差し替えの順。
-
-- 予約済み動画を即時公開するとき、Studio UI の「公開」ラジオが出ない場合は API で `videos().update(part='status', privacyStatus='public')` に `publishAt` を入れずに送れば予約が消えて公開される（2026-11-23実例）。更新後に `privacyStatus=public` / `publishAt=None` を読み戻して確認し、台帳は `privacy=public`・`publishedAt` を記録して `publishAt` を消す。

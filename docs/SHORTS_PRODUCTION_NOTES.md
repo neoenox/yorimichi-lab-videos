@@ -1,8 +1,69 @@
 # Shorts 制作のノウハウ（実測ベース）
 
-更新日: 2026-11-04。**制作で分かったことは、その都度この文書か `docs/SHORTS_STANDARD_INTEGRATION.md` に追記してコミットする**（AGENTS.md のルール）。推測ではなく、実際に描画・確認して分かったことだけを書く。
+更新日: 2026-11-27。**制作で分かったことは、その都度この文書か `docs/SHORTS_STANDARD_INTEGRATION.md` に追記してコミットする**（AGENTS.md のルール）。推測ではなく、実際に描画・確認して分かったことだけを書く。
 
-## 1. 資料画像（実物）を背景に使う
+## ショーツの主指標は「視聴を継続（Stayed to watch）率」（2026-11-27 決定）
+
+オーナーが YouTube Studio で確認した直近5本の公開後実績（完全な表は [調査レポート](research/20261127_shorts_competitor_survey.md)）。私がStudioへアクセスして取得した値ではない。
+
+| 動画 | 視聴回数 | 継続率 | 平均視聴時間 |
+|---|---:|---:|---:|
+| 赤ちゃんの味覚 | 240 | 20.73% | 25秒 |
+| 雷と金属 | 163 | 18.13% | 25秒 |
+| 冬に息が白くなる | 105 | 14.55% | 4分50秒（ループ、例外扱い） |
+| 1円玉の原価 | 79 | 21.51% | 25秒 |
+| 満月と月食 | 63 | 22.62% | 15秒 |
+
+継続率は14.55〜22.62%、単純平均約19.5%。約8割が冒頭でスワイプして離脱している。平均視聴時間は多くが25秒前後で、48〜60秒の尺の約半分。
+
+**制作に反映する決定事項:**
+
+1. ショーツの成否は長尺のCTRではなく **視聴を継続率** で測る。CTRはスワイプ消費のフィードでは意味が違う（オーナー指示）。
+2. 冒頭0〜3秒のナレーション／字幕で「問い＋結論」を一文で出す。疑問形＋結論の先出し型（1円玉・満月・雷）は18〜23%。**ただし冒頭の結論カード（ドデカフリップ）は画像として禁止**。下の「AIレビューで必ず見る2点」の `hook_card=false` を維持する。カードではなく言葉で出す、という切り分け。両立する根拠は `scripts/make_short2.py` L119-122（`hook_card` はカード描画の切り替えで、字幕には別条件が使われる）。
+3. 25〜30秒時点で図の切り替え／新しい事実を入れる。平均視聴時間25秒で止まっているため。
+4. 投稿後の効果判定は、継続率と視聴回数の2つで行う。暫定基準は次回5本の継続率平均22%以上。サンプル5本だけで結論出さず2週間見る。
+
+`shorts-standard/PROMPT.md` 項目2・3と `docs/VIDEO_CREATION_PRECHECK.md` の「Shorts の成否指標」にも同じ内容を書いた。制作担当はどの入口から入ってもこの決定に当たる。
+
+## 2026-11-28 追記: Ask Studio の戦略を制作ルールへ反映（[戦略文書](CHANNEL_STRATEGY_20261128.md)）
+
+- [Ask Studio インタビュー](research/20261128_ask_studio_interview.md) のうち、制作に直接与えるルールだけを先に反映した。生成・デコード・AI判定は公開可の証明ではないという従来のゲートはそのまま維持する。
+- 採用: 0秒の画面上「結論：〇〇」カードを出さない（ドデカフリップ禁止を維持、言葉の先出しは継続）。末尾の定型アナウンスと登録誘導を入れず、結論を言い切って終わる。「〜で確かめる」型を優先し、「〜で整理」型は避ける。25〜30秒の転換は維持。
+- 実験に回した: 冒頭の言葉の先出し自体の廃止。Ask Studio は0秒の結論提示を離脱要因としたが、オーナーが実測で採用した「問い＋結論の一文」は残す。画面カードの有無を `hook_card=false` のまま別slugで比較する（戦略E1）。
+- 尺: `shorts-standard/` は30〜45秒固定を維持し、solo Short は50〜55秒を維持する。Ask Studio の46〜65秒最良という集計は、standard を緩める根拠には使わない。延長を試すなら実験として別slugで比較する。
+- 投稿枠: 1日2〜3本・11:00/20:00案は未承認。オーナー承認まで既存予約を動かさない。
+- 数値の扱い: この節の継続率は Ask Studio のAI回答（未照合）。オーナーが読んだ直近5本の19.5%とチャンネル平均30.4%は母集団が違うため混ぜない。Studioで読み直して `data/studio_notes.md` に記録してから判定する。
+- 競合の実数調査（[20261128_rising_shorts_same_genre](research/20261128_rising_shorts_same_genre.md)）から採用した: 固有名詞＋具体数字のタイトル、0秒から動く実写／図、史料の引用文を先に置く型（実験）、今月の天文イベント、大河ドラマ連動の歴史題材。素材・タイトルのコピーは禁止で、映画クリップ・番組素材・切り抜きは権利確認が済んでいないため使わない。
+- 未実測のままルール化しない候補: 引用文だけの0秒、誤解→「実は」、22〜32秒短縮。公開時刻とタイトル長だけでは伸びは説明できず、初期CTR・継続率・実フレームは未確認。_API取得値は取得時点の暫定_。
+
+## AIレビューは厳しめに（2026-11-26 オーナー指示）
+
+台本・動画のAIレビューは、AIが「公開可」と出してもそのまま受け取らず、厳しめの基準で確認する。具体的には次を守る。
+
+- **指摘を流さない**: 「重大度が低い」「自信が中程度」と書かれた指摘も、原文と実フレームで照合して採用・不採用を明示する。「公開可」だから修正しない、は理由にならない。
+- **根拠を超えた表現を探す**: 原文に無い限定（「だけ」「必ず」）、原文に無い要因（ちり・水滴、視覚感度など）、極端な断定がないかを actively 探す。AIが指摘しなくても自分で見つけたら直す。
+- **表記揺れ・視認性も対象にする**: 字幕の「むらさき／紫」のような表記揺れ、出典バッジの潰れ、UI被りのリスクは「事実ではない」と捨てず、改善候補として記録する。
+- **複数AIの結果を比較する**: 一方が「公開可」でもう一方が「修正必要」なら、厳しい方の指摘を先に照合する。同じ箇所への指摘が複数AIから出た場合は採用の優先度を上げる。
+- **動画は実フレームで確かめる**: レビュー指摘の時刻へ ffmpeg でフレームを切り出し、目視してから判断する。AIの書き起こしだけを信じない。
+- **投稿可は別ゲート**: レビューが「公開可」でも、連続視聴・実聴・字幕同期・スマホ可読性・史実照合は別で確認する。生成・デコード成功やAIの判定をもって投稿可と宣言しない。
+
+### AIレビューで必ず見る2点（2026-11-26 オーナー指示）
+
+台本・動画のAIレビューを依頼するとき、次の2点を明示的に確認項目に入れる。AIが言及しなくても、こちらから聞く。
+
+1. **冒頭の結論カード（ドデカ結論フリップ）が無いか**。オーナー指示「動画の最初に入れているドデカフリップ（結論を書いてあるもの）は不要」。`solo_spec.py` の `hook_card=False` で消せる。AIの指摘を待たず、冒頭0〜2秒のフレームを目視して確認する。
+2. **締めの挨拶が無いか**。オーナー指示「『寄り道ラボ、また寄り道、続けます。』はサムいからやめてほしい」。根拠は `shorts-standard/PROMPT.md` 項目4「不要な挨拶・登録誘導は禁止」。scriptwriter が「項目7に従う」と書いていたが項目7は公開可否の話で誤りだった。最後のナレーション・字幕・SRT にこの文が残っていないことを確認する。
+
+2026-11-28 に `E:/yt-shorts-kit/ytkit/review/prompt.py` の共通ルール（`RULES`）と動画レビュー文（`VIDEO_QUESTION`）へ、次の2点を個別確認項目として組み込んだ。台本レビュー・動画レビューのどちらから入っても同じ確認をする。
+
+- 冒頭0〜2秒に「結論：〇〇」カード／ドデカ結論フリップが出ていないこと。ナレーションと字幕の言葉の先出しは別物で、禁止はカード。
+- 最後のナレーション・字幕・SRTに「寄り道ラボ、また寄り道、続けます」のような定型挨拶、登録誘導、「詳しくは長い動画で」が無いこと。
+
+共通ルールには、指摘を台本の該当行・元資料・実フレームと照合して採用・不採用を明示すること、原文に無い限定や原因を探すこと、「〜で確かめる」型と25〜30秒の転換を確認することも追加した。AIが「公開可」と出しても、この2点が残っていれば修正として扱う。
+
+## 1. 資料画像（実物）を前景の資料として使う
+
+※2026-11-29 オーナー指示で、背景レイヤーは**AI生成の動画／画像のみ**に変更した。この節の実資料は「前景の資料画像」として使い、背景には使わない。
 
 模式図だけだと説明が続いて退屈になる。**PDM の実資料**を使うと一気に強くなる。今回は国立国会図書館デジタルコレクションの「武州豊嶋郡江戸〔庄〕図」を使った。
 
@@ -52,6 +113,7 @@ url = 'https://dl.ndl.go.jp/api/iiif/1286168/R0000001/full/1600,/0/default.jpg'
 ```
 
 - 同じ背景が続くと単調。**全体 → 部分拡大（詞書・屋敷名）→ 全体へ戻す**の順で変化をつけると飽きない。
+- 2026-11-29 ルール: **同じ背景を1本の動画内で再利用しない**。`art_map.json` はシーン数と同じ長さの別背景にする。同じ画像に Ken Burns をかけるだけでは「別背景」ではない。
 - Ken Burns（ゆっくり拡大）が各シーンに付くので、静止画でも動いて見える。
 - 端に置いた小さなラベルは拡大で切れる。**チップは作らず、上部の注記行に「／部分拡大：詞書」と書く**。
 
@@ -436,6 +498,28 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 字幕 SRT は 11 ブロックで、ナレーションと1対1（`out/short_proto_yoritomo_zo_subtitles.srt`）。
 8時点（2/6/12/16.5/26/28/36/41秒）の静止画で、図・字幕・資料名の重なりを目視確認した。
 
+## 2026-12-02 追記: Windows の Python と出典取得の実測
+
+- PATH 上の `python` は Microsoft Store のスタブ（`C:\Users\neoen\AppData\Local\Microsoft\WindowsApps\python.exe`）で、`--version` が `Python ` を出して終了コード 1 になる。`shorts_standard.py` は PyYAML を必要とするため、このスタブでは動かない。
+- **Python 3.12.10 を明示パスで使う**: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`（PyYAML 6.0.3 確認済み）。PowerShell では `& "C:\...\python.exe" scripts/shorts_standard.py brief-check ...` の形で呼ぶ。`py` コマンドは未インストール。Python311 フォルダには python.exe が無く、Scripts 配下の CLI のみ。
+- 検索バックエンドが無いときの出典取得: `tools.websearch` は HTTP 402、`agent-reach doctor --json` は出力なし、`mcporter` 未検出。Code Mode の `fetch("https://r.jina.ai/<URL>")` なら NHK 記事と企業公式 PDF の本文を Markdown として取得できた（2026-12-02 実測）。PDF も同じ経路で原文照合できる。
+- **画像生成は OpenRouter クレジット依存**: 2026-12-02 に `tools.generate_image` を6並列で呼んだところ、全件が `Insufficient credits. Add more using https://openrouter.ai/settings/credits` で失敗した（モデル `openrouter/microsoft/mai-image-2.7-flash`）。失敗時はファイルが作られないので、成功を前提に `art_map.json` を書かない。再試行はユーザーがクレジットを補充してから。失敗ジョブの再リクエストは不要。
+- **OpenRouter は手順書の指定ではない**: 上のモデルはハーネス側の `tools.generate_image` 既定値で、エージェントがモデルを選んだわけではない（ツールの規則で明示指定は禁止）。リポジトリの画像生成ルートは `docs/KNOWHOW.md` の通り `scripts/gen_image_cdp.py`（Chrome CDP 9222＋ChatGPT ログイン）で、bsk 版は非推奨。2026-12-02 時点で CDP 9222 は停止中、`scripts/freevideo_api.py` / `gen_image_cdp.py` / `codex_art.py` は存在する。**画像生成の前に KNOWHOW.md のルートを確認すること**。
+
+## FreeVideo の「テキストから画像へ」で背景画像を作る（2026-12-02 調査）
+
+- FreeVideo は動画だけでなく **テンプレート内に画像生成** がある。UI（http://127.0.0.1:8188/ ）の「テンプレート」→ 検索 `Z-Image` → **「Z-Image-Turbo Int8: テキストから画像へ」** を選ぶ。`scripts/freevideo_api.py` は動画ノード（`FreeVideoGenerate`）専用で、画像テンプレートはこの API からは実行できない。
+- 初期状態ではモデルが3つ不足していてワークフローが実行できない。Int8 版の要件は合計 **11.33 GB**（非 Int8 版は 19.27 GB）。E ドライブ空き 452 GB を確認済み。
+- エラー画面の「URLをコピー」ボタンで出る URL は HuggingFace の `blob` 形式。ダウンロードには `blob` を `resolve` に替えて curl で取得し、ComfyUI のモデルディレクトリへ置く。2026-12-02 に原文確認した URL:
+  - vae: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors` → `models/vae/`（319.7 MB、取得済み。実ファイル 335,304,388 bytes）
+  - text encoder: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors` → `models/text_encoders/`（5.25 GB）
+  - diffusion model: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors` → `models/diffusion_models/`（5.78 GB）
+- クリップボードの読み取りはブラウザで拒否される。URL を知るには、ボタンを押す前に `navigator.clipboard.writeText` を差し替えて引数を `window` に記録し、押した後に読む方法を使った。
+- GUI の「〇〇をダウンロード」ボタンは押しても進捗が出なかった（要ログインの可能性。未確認）。上の URL 直接取得で代替した。
+- モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
+- **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
+- **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
+
 **資料画像の扱い（重要）**
 
 - Wikimedia Commons `File:Minamoto no Yoritomo.jpg`（1584x1974）を使用。ライセンスは `PD-Art` + `PD-old-100-expired`（deathyear=1205）
@@ -727,6 +811,7 @@ younkaku を置いた）。
 ## 実測：Google AI モードへのレビュー移行（2026-11-20）
 
 - オーナー指示で、動画・台本のレビューを Muse から Google AI モード（https://www.google.com/ai）に変更。
+- **2026-11-28 追記: Muse は使用禁止**。「必須ではない」ではなく、レビュー・確認のために Muse を開かない・動画を添付しない。動画レビューは Google AI モードのみ。
 - 追加指示（同日）: 台本レビューは **Google AI モード＋ChatGPT の併用**。動画レビューは Google AI モードのみ。Gemini は必須ではない。
 - `scripts/google_ai_review.py` を追加。`--mode script` は spec から依頼文を自動生成、`--mode video` は動画を添付。CDP 9222 が無ければ自動起動し、送信ボタンが有効になるまで待つ。
 - 実動確認: `solo_ambulance --mode script` で台本レビューを取得（`out/google_ai_review_solo_ambulance_script.txt`）。消防白書の数値・定義が一致すると判定。
@@ -741,7 +826,7 @@ younkaku を置いた）。
 5. **背景**: FreeVideoは `& "C:\Program Files\Git\bash.exe" scripts/fv_clips.sh <slug>`（約35分）。`solo_spec.fv_prompts()` で台本に合うプロンプトを書き、生成後に各クリップのフレームを目視する。**既存クリップ流用は禁止**（救急車Shortで台風クリップを流用した事故あり）。概要欄と credit に「AI生成のイメージ」と書く。
 6. **ビルド**: PowerShellで `$env:PATH = 'E:\rekishikaisetu-honnoji\tools\ffmpeg\bin;' + $env:PATH` を設定してから `python scripts/solo_ship.py build solo_<slug>`。
 7. **機械検査**: `_kana.txt` 全文、loudnorm（−14 LUFS前後／TP −1.5 dBTP）、`_frames.png` の重なり・見切れ。
-8. **レビュー**: 台本は **Google AI モード＋ChatGPT の併用**（`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画は **Google AI モードのみ**（同スクリプト `--mode video --video out/short_solo_<slug>.mp4`）。Muse・Geminiは必須ではない。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
+8. **レビュー**: 台本は **Google AI モード＋ChatGPT の併用**（`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画は **Google AI モードのみ**（同スクリプト `--mode video --video out/short_solo_<slug>.mp4`）。**Muse は使用禁止**(2026-11-28 オーナー指示)。Gemini は必須ではない。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
 9. **アップ・予約**: `python scripts/solo_schedule.py solo_<slug> "YYYY-MM-DD HH:MM"`。その後 `containsSyntheticMedia=True` をAPI設定、タイトルの `#Shorts` 重複を修正、台帳の `publishAt` をAPI読み戻しで更新。
 10. **X**: `python scripts/x_schedule.py --video <ID> --month M --day D --year YYYY --hour H --min M+5 --question "問い" --ai --tags "#… #寄り道ラボ"`。成功済みは再実行しない（重複防止）。Chromeが休止したら CDP 9223 のプロセスを再起動。
 11. **公開後**: `check_published.py <key>` と Analytics／Ask Studio で効果を確認。台本レビュー・動画レビュー・通し再生・全編実聴・スマホ実機は別ゲートとして記録する。
@@ -824,3 +909,248 @@ younkaku を置いた）。
 - `scripts/google_ai_review.py` の動画モードを厳格化した（2026-11-23）。`VIDEO_QUESTION` で「字幕の表記そのものの違和感」を音声の読みと別に評価させ、時刻と修正候補を要求する。旧版のひらがな字幕をレビューさせて「へえにっひ」の指摘が出ることを確認済み。あわせて、動画モードが既存タブを再利用して別動画をレビューするバグを直し（常に新規タブ＋添付）、CDP ポートは `GOOGLE_AI_CDP_PORT` で指定可能にした（9222 が塞がっていても 9223 を使える）。
 - 発音辞書は値を逆に書きがち（2026-11-24 `baby_taste` で `苦味: クミ / 甘味: カンミ` と登録してしまった）。味覚系の語は `甘味: アマミ / 苦味: ニガミ` が正しい。`--kana` で全文を目で確認し、動画レビューでも「読み間違いなし」と言われるまで確かめること。
 - VOICEVOX はセッションをまたぐと停止していることがある。ビルド前に `http://127.0.0.1:50021/version` を確認し、止まっていれば `E:\rekishikaisetu-honnoji\tools\voicevox\windows-cpu\run.exe` を起動する。
+
+## 既存ShortをFreeVideo背景に作り直す（2026-11-24、lightning_fv）
+
+- 既存の `data/short_<slug>.json` は `art` に自作静止画を指定する古い形式。`scenes[].vid` に `assets/<slug>/fv/clipN.mp4` を入れると、`ytcore/make_short2.py` の `frame_at()` が `vid` を優先して動画背景にする。`art` は残していても描画されないが、混乱を避けるなら削除する。元の JSON は触らず別名の spec にコピーして作り直す。
+- **同じ動画IDの映像は差し替えられない**。YouTube 公式ヘルプ（https://support.google.com/youtube/answer/55770）に明記。bsk で Studio の編集画面を開いても差し替え UI は無い。反映するなら新規IDでアップし、旧IDは残すか退避する。
+- 元 spec に `claims` が無い祖父化データでも、別名の新規 spec は根拠テーブルゲートに通らない。`docs/themes/<theme>/08_fact_check.md` の原文確認結果から `claims[]` を埋め、`needs_research` の各項目に文字列「答えは変わらない」を入れる。
+- `check_short_evidence.py` は `www.weather.gov`（米国立気象局の公式ドメイン）を「公式ドメイン外」として WARN にする。`.go.jp` / `.ac.jp` の誤検知と同じ種類。原文が確認できていれば WARN は内容確認済みとして不採用でよい。
+- FreeVideo のプロンプトは「写したくない物の名前を書く」と逆効果になる。時計塔の文字、街の電線・アンテナ、三輪車のナンバーが実際に出た。**見せたい物だけを書き、文字が出る物は場面ごと別の物に置き換える**のが確実（時計塔→何もない平原の雨雲と稲妻）。1本約10分、作り直し3回で計6本。
+- Studio の「すべて表示」ボタンは表示テキストではなく `aria-label="詳細設定を表示"` で探す。`button[aria-label="詳細設定を表示"]` をクリックすると `tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]` が現れる。`ai_assistant` 設定の読み戻しは `aria-checked` で確認する。
+- bsk のデーモンはこの宿主では detached 起動できず、`bsk daemon start --foreground` を永続ターミナルで起動してから `BSK_AUTO_START=0` でクライアントを使う。Studio 操作はログイン済みの `.chrome-automation` プロファイル（CDP 9222）を使う。未ログインの bsk セッションで開くとチャンネル作成画面に飛ぶ。
+- 予約枠は台帳ではなく `check_slots.py` の API 実測で選ぶ。11/25〜12/02 は 12:00・17:00・19:00 がほぼ毎日埋まっており、原則枠が空くまで待つより、1日6〜8本の上限内で空いている時刻（今回は 11/25 15:00）を使う。
+- 音量の数値を報告するときは、**どの動画の ffprobe/loudnorm 出力か**を必ず添える。この作業で `-14.0 LUFS / -1.4 dBTP` を Short の値として報告したが、`out/codex/lightning_watch.log` の長尺 lightning（166.3秒）の値と同じで、Short 側に記録が無いと指摘された。Short 版を再実測したところ 47.133秒・`-14.0 LUFS / -1.4 dBTP / LRA 2.2 LU` で数値自体は一致した。再実測コマンド: `ffmpeg -i out/short_lightning_fv.mp4 -af loudnorm=print_format=summary -vn -f null -`。
+- 2026-11-25 に Google AI モードの指摘（上部見切れ・表記混在・結論カードの改行）を反映した版を、新規ID `ctOtbHlveVU`（`short_lightning_fv2`）として再アップし、11/25 15:00 JST に予約した。旧 `DvZPhYeA8hQ` は 2027-01-01 00:00 JST に退避。元の `smfBjHIV_zA` は台帳では private だったが API 実測では **public だった**。上台帳の `privacy` は古いことがあるので、差し替え作業の前後では API の `videos().list(part='status')` で実状態を読み直すこと。
+
+## 夕焼けShortのFreeVideo背景（2026-11-26、solo_sunset / asset maker）
+
+- 題材「夕焼けは、なぜ赤いのか？」の `shorts/solo_sunset/result.json` 7シーン（0-3/3-9/9-16/16-24/24-32/32-38/38-45秒）に、夕焼け空・青い昼空・紫→橙のグラデ・もやと太陽光・晴天の青空・低い夕日・深い赤の夕焼けを割り当てた。対応表は `data/solo_sunset_art_map.json`。
+- 生成は指定どおり `& "C:\Program Files\Git\bin\bash.exe" scripts/fv_clips.sh solo_sunset clipN`（clip1〜7 を1本ずつ）。**`clipN` の N は番号だけの `1` ではダメ**（2026-11-19 inou の実測どおり）。1本約10分（ComfyUI起動込み）、7本とも attempt 1 で `success` / `ALL OK`。生成開始前に `curl http://127.0.0.1:8188/` が拒否されたのでサーバーは停止中で、重複ComfyUIは居なかった。RAM 空き 12.1GB で RAM guard 失敗なし。
+- **初回 clip5 に下端へ電柱・電線が写った**（2026-11-24 lightning の「写したくない物の名前を書くと逆効果」と同じ失敗）。最初のプロンプトは「vivid clear blue sky, deep blue overhead fading to pale near the horizon」。修正したプロンプトは **「Close-up of a vivid clear blue sky filling the entire frame… camera aimed straight up at the open sky with no horizon and no ground visible」** で、否定語を足さず構図だけを変えた（これは「no utility pole」より効いた）。旧版は `assets/solo_sunset/fv/old/clip5_with_pole.mp4` へ退避し、削除していない。再生成版は4フレームすべて電柱なし。
+- ほかの軽微な生成物: clip4 の右側に小さな青い点（レンズフレア様）が 2.5/6.5秒で残る。文字・物体ではないため今回は再生成しない。clip3 の 0.5秒の下端に小さな影（遠景）があったが、ほかのフレームはきれいで cover+dim で切れる範囲。
+- 確認した範囲: 7本すべて 544x960 / 24fps / 7.30秒 / h264+aac、`ffprobe` と全フレームデコード（ffmpeg -f null -）でエラーなし、各クリップ 0.5/2.5/4.5/6.5秒の4フレーム目視で人物・文字・建造物・現代物なし。
+- 未確認: 連続再生の動き、最終描画（cover + dim=0.7 + 図・字幕）後の見え方、音声・字幕同期、スマホ表示、投稿可。生成・デコード成功をもって投稿可としていない。自作図は光の通り道・スペクトル・散乱のデータ由来模式図だけ（AI映像に擬似文字を書かせない）。
+
+## 夕焼けShortの成果物判定と修正台本の再描画（2026-11-26、builder2）
+
+- `out/short_solo_sunset.mp4` と `out/short_solo_sunset_fv.mp4` は**SHA256 が完全一致**（`FD45E9E6F97DBE62F7ABC6EE85A59C075E2F627A654D5FA6DD641507013D1739`、ともに 11,872,461 バイト、19:32:48）。`_fv` は別の試作ではなく同一コピーなので、どちらかを「正しい成果物」として選ぶときは元の `short_solo_sunset.mp4` を正として扱う。2つの SRT もハッシュ一致。判定には `Get-FileHash -Algorithm SHA256 -LiteralPath ...` を使う（サイズ・更新時刻だけでは別版と区別できない）。
+- 19:32 生成の mp4 は commit `b987ab5`（20:05）より前の台本で描画されていた。修正台本を反映するには、**元成果物を上書きせず別 slug で描画する**。手順は `scripts/gen_solo_sunset.py` で spec を再生成 → `data/short_solo_sunset_v2.json` にコピー → `scripts/build_solo_sunset_v2.py`（`sys.argv` を `solo_sunset_v2` に差し替え、このプロセス内だけで `base.SPEED = 1.45`）で `out/short_solo_sunset_v2.mp4` を生成。出力名は `make_short2.main()` が `short_<slug>.mp4` から決めるため、**slug を変えないと既存 mp4 を上書きする**。
+- 再描画の実測: 45.5 秒・11,942,355 バイト、1080x1920/30fps/H.264(High)/AAC(LC,48kHz,mono)、全フレームデコード exit 0、-15.3 LUFS / -1.5 dBTP / LRA 1.9 LU、無音は末尾 44.55〜45.49 秒の 0.94 秒のみ。描画時に rawvideo の `Broken pipe` が stderr に出たが、出力の全デコードは通った（既出の 324 行目と同じ症状）。
+- 読み（`out/short_solo_sunset_v2_kana.txt`）と `data/solo_sunset_pron.json` を照合: 夕焼け=ユウヤケ、波長=ハチョウ、散乱=サンラン、紫=ムラサキ、寄り道ラボ=ヨリミチラボ でカタカナ誤読なし。修正前後の kana の差分は意図した2文（「距離だけです」→「距離です」、「短い光は散乱され」→「波長の短い光は散乱され」）だけ。
+- 代表フレーム目視（1/5/13/25/33/39/42/44 秒）で修正後の字幕が焼き込まれていることを確認。末尾 38〜45 秒は `nolong` の仕様で「結論」「出典は・チャンネル登録」「end_q」の3カードが縦に並ぶ（`ytcore/make_short2.py` の `draw_scene()` の `end` + `nolong` 分岐）。**重なりの不具合ではなく設計どおり**。ただし結論カードが長く残るため、見た目の密度はレビューで確認する余地がある。
+- 未確認: 連続再生の動き、全編の実聴、スマホ可読性、Google AI モードの動画レビュー、投稿可。生成・デコード成功をもって投稿可としていない。
+
+## 夕焼けShort v3：冒頭結論カードの削除と締め挨拶の削除（2026-11-26、builder3）
+
+- オーナー指示は2点。(1) 動画の最初の「結論 短い波長が散乱され、赤が多く届くから」カード（いわゆるドデカフリップ）は不要。(2) 締めの「寄り道ラボ、また寄り道、続けます。」はサムいのでやめる。`shorts-standard/PROMPT.md` 項目4は「不要な挨拶・登録誘導は禁止」で、この文に根拠は無い（項目7は公開可否の話なので根拠にならない）。
+- `ytcore/make_short2.py` の `hook_card` は `frame_at()` の `hook_on = bool(spec.get('hook_card', True) and spec.get('answer') and t < 3.2)` を通して効く。**`hook_card=false` にすると冒頭の結論カードだけでなく、カード中の見出し・図の抑制と下部字幕の抑止も外れる**。つまり v2 で 0〜2.7 秒の下部字幕が無かった理由も同じ分岐で、カードを消すと冒頭から字幕が出る（レビューの指摘 V2 も同時に解消）。`answer` 自体は末尾の結論カードと概要欄で使うため消さない。
+- 手順: `scripts/gen_solo_sunset_v3.py` が `data/short_solo_sunset_v2.json` を読み、`hook_card=false` と最終シーンのナレーション（「…寄り道ラボ、また寄り道、続けます。」→「…だから夕焼けは赤い。」）だけを替えて `data/short_solo_sunset_v3.json` を書く。`scripts/build_solo_sunset_v3.py` は slug を `solo_sunset_v3` に差し替え、このプロセス内だけで `base.SPEED = 1.45` を設定して描画する。既存の v1/v2/fv の mp4・spec・スクリプトは上書きしない。
+- 実測: `out/short_solo_sunset_v3.mp4` は 43.17 秒 / 11,226,575 バイト、1080x1920/30fps/H.264/AAC(48kHz mono)、ffprobe で形式確認、全フレームデコード exit 0、`-15.3 LUFS / -1.5 dBTP / LRA 1.9 LU`。描画時に rawvideo の `Broken pipe` が出るが、v2 と同じ症状で出力の全デコードは通る。
+- 冒頭カードの確認は**代表フレーム 0/0.5/1.5/2.5/3.2 秒**で実施。v2 の 0.5 秒には「結論」カードが写っていたが、v3 では 5枚すべて「なぜ夕焼けは赤い？」の見出し・タイムライン図・下部字幕が見え、結論カードは無い。36/40 秒の末尾結論カードは設計どおり残る（消すのは冒頭だけ）。
+- 締め挨拶は `out/short_solo_sunset_v3_kana.txt` の最終ナレーションと SRT の両方で一致を確認。「寄り道ラボ」「また寄り道」「続けます」は SRT・kana に無い（概要欄のチャンネル説明文だけに残る）。
+- この branch には描画前提の `channel.toml` と `data/solo_sunset_pron.json` が無く、git 履歴（`769a9394...` / `7a74fb7e...`）から復元した。`python` は WindowsApps のスタブではなく `C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe` を使う。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機の UI 被り、投稿可。海外レビューの他の指摘（「むらさき／紫」の表記揺れ、出典バッジの視認性、下部 UI 被り）は今回の範囲外で仕様を変えていない。末尾の「チャンネル登録」カードとナレーションの登録誘導も今回の指示対象外のため残している。
+
+## 夕焼けShort v4：登録誘導の削除（2026-11-27、builder4）
+
+- オーナー指示: v3 の末尾に残る「チャンネル登録も、お願いします。」を消す。根拠は `shorts-standard/PROMPT.md` 項目4「不要な挨拶・登録誘導は禁止」。概要欄の「このチャンネルについて」は残してよい。元成果物（v1／_fv／v2／v3）は上書きしない。
+- **ytcore の実際の import 元は `E:\yt-shorts-kit\ytcore`**。Python312 の site-packages にある `__editable__.yt_shorts_kit-0.2.0.pth` から import される。`build_solo_sunset_v3.py` の `sys.path.insert(0, parents[2])` は `E:\` を指すが、`E:\ytcore` は存在しない。**import 元を当てるには `.pth` を見るか、実際に `python -c "import ytcore.make_short2 as m; print(m.__file__)"` で確認する**。
+- 登録誘導は ytcore 側の2か所から出ていた。
+  1. `ytcore/make_short2.py` の `main()` が、`nolong` のとき `texts[-1] = end_q + '出典は、説明欄にまとめています。チャンネル登録も、お願いします。'` に差し替える。spec の `scenes[-1].text` を書き換えても `main()` に上書きされる。
+  2. 同じく `draw_scene()` の `nolong` 分岐が、末尾カードに `チャンネル登録` を描画する。
+- 共通パッケージは直接書き換えず、v4 用スクリプト内だけで次を上書きした。`scripts/gen_solo_sunset_v4.py` は v3 の spec に `end_text_plain`（登録誘導を除いた末尾ナレーション）を1行足すだけ（`data/short_solo_sunset_v4.json` の diff はその1行のみ）。`scripts/build_solo_sunset_v4.py` は `main()` の代わりにローカルの `main_v4()` を使い、`texts[-1] = spec['end_text_plain']` で音声・SRT を作る。末尾カードは `inspect.getsource(ms2.draw_scene)` の該当1行を `pass` に置き換えて `exec` し、`ms2.draw_scene` だけを process 内で差し替える（結論・出典・チャンネル名のカードは残る）。
+- 再描画したスクリプトは次のとおり（ffmpeg は `E:\rekishikaisetu-honnoji\tools\ffmpeg\bin` を PATH に追加、Python は `C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe`）:
+
+```powershell
+$env:PYTHONUTF8='1'
+& $py scripts/gen_solo_sunset_v4.py
+& $py scripts/build_solo_sunset_v4.py   # slug=solo_sunset_v4、話速 1.45 は process 内のみ
+```
+
+- 実測: `out/short_solo_sunset_v4.mp4` は **41.4 秒 / 10,920,978 バイト**、1080x1920 / 30fps / H.264 / AAC(48kHz mono)。`ffprobe` で形式確認、全フレームデコード（`ffmpeg -v error -xerror -i ... -f null -`）は exit 0。音量は **-15.3 LUFS / True Peak -1.5 dBTP / LRA 1.9 LU**。描画時に v2/v3 と同じ rawvideo の `Broken pipe` が出たが、出力の全デコードは通った。
+- 登録誘導の確認: `out/short_solo_sunset_v4_kana.txt` と `out/short_solo_sunset_v4_subtitles.srt`、spec、`out/short_solo_sunset_v4_description.md` の4ファイルで `チャンネル登録|登録も|お願いします|寄り道ラボ、また寄り道` のヒットは **0**。末尾の kana は「夕焼けが赤い理由、どこで聞いた話でしたか？出典は、説明欄にまとめています。」で終わり、SRT の最終ブロックも同じ文（00:00:38,399 --> 00:00:40,447）。概要欄の「このチャンネルについて」は残っている。
+- 冒頭は 0 / 0.5 / 1.5 秒の実フレームで結論カードが無いことを確認（v3 と同じ仕様）。39 / 40 秒の末尾カードは「結論」「出典は、説明欄に」「寄り道ラボ」で、登録誘導の文字は無い。
+- 既存 mp4 の SHA256 は描画前後で不変: v1 と `_fv` が `FD45E9E6...`、v2 `49E25F40...`、v3 `C1B81A17...`。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機表示、Google AI モードの動画レビュー、投稿可。アップ・予約・公開設定には進めていない。
+
+## AI生成画像の模式図の扱い（2026-11-27 オーナー判断で改訂）
+
+従来は「データ由来の模式図のみ自作可。AI映像に擬似文字を書かせない」としていたが、オーナー判断で **AI生成画像の模式図も许可** になった。ただし次を必須ゲートとする。
+
+1. 生成画像の目視（擬似文字、誤ラベル、色順の誤り、光の進行方向の誤り）
+2. 気象庁FAQ原文との照合（「紫が消える」「青だけ残る」など退けた表現が入っていないか）
+3. 問題があれば再生成し、ゲートを通った画像だけを採用する
+
+背景映像には従来どおり文字を書かせない。AI生成画像を使う場合は credit と「AIの使用＝はい」の設定を維持する。
+
+## 夕焼けShort v4：末尾の登録誘導の削除（2026-11-27、builder4 / lead 確認）
+
+- v3 の末尾には「チャンネル登録も、お願いします。」というナレーション・字幕と、画面の「チャンネル登録」カードが残っていた。`shorts-standard/PROMPT.md` 項目4「不要な挨拶・登録誘導は禁止」に抵触するため、オーナー指示で削除した。
+- 共通パッケージの import 元は `E:\yt-shorts-kit\ytcore\make_short2.py`（Python312 site-packages の `__editable__.yt_shorts_kit-0.2.0.pth` 経由）。`build_solo_sunset_v3.py` の `sys.path.insert(0, parents[2])`＝`E:\` は実際には不要で、`E:\ytcore` は存在しない。
+- CTA は2箇所。(1) `make_short2.main()` の nolong 分岐が末尾ナレーション/SRT に定型 CTA を付与。(2) `draw_scene()` の nolong 分岐が画面に「チャンネル登録」カードを描画。共通パッケージは書き換えず、`scripts/build_solo_sunset_v4.py` 内で次の2点をプロセス限定で上書きした。
+  1. spec の `end_text_plain` をそのまま末尾ナレーションに使うローカル `main_v4()`（`main()` の CTA 分岐を通さない）。
+  2. `inspect.getsource(ms2.draw_scene)` を取得し、「チャンネル登録」を描く1行だけを `pass` に置き換えて `exec` で差し替える。対象行が1件見つからない場合は停止する。
+- 成果物: `out/short_solo_sunset_v4.mp4`（41.40秒 / 10,920,978 バイト）。既存 v1/_fv/v2/v3 は SHA256 不変で上書きしていない。
+- lead 確認結果: ffprobe 1080x1920/30fps/H.264/AAC、全フレームデコード exit 0。kana 末尾と SRT 末尾に登録誘導なし（最後は「出典は／説明欄にまとめています」）。冒頭 0.5 秒の代表フレームに結論カードなし、「なぜ夕焼けは赤い？」・タイムライン図・下部字幕が見える。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機の UI 被り、投稿可。動画レビューの他の指摘（「むらさき／紫」の表記揺れ、出典バッジの視認性）は仕様変更せず。冒頭の結論カードを消した分、冒頭のテンポがやや弱い点はレビュー指摘 V2 として記録済み。
+
+## 夕焼けShort v5：Google AI レビューを反映したフォーマット改善（2026-11-27、builder5）
+
+- 対象: 本日（2026-11-27）作成の最新作 `out/short_solo_sunset_v4.mp4`（41.40秒）。Google AI（gemini.google.com/app）に動画を添付し、フォーマット観点の厳しめレビューを依頼した。依頼文と生の回答は `cache/review_sunset_v3/prompt_v4.txt` と `cache/review_sunset_v3/prompt_v4.response.txt`。 v3 のレビューは `prompt.txt` / `prompt.response.txt`。
+- **bsk では Gemini への動画添付ができない**（`upload --mode input` は `set_file_input_failed / Not allowed`、`--mode drop` は `file_drop_failed`、メニュー経由でも `human_intervention` で阻止）。既知のとおり **CDP + Playwright を使う**。実装は `scripts/gemini_review_cdp.py`。`--check` でログイン確認、`input[accept*="video"]` に `set_input_files()` で動画を渡し、プロンプト入力後に送信、`model-response` の文言が2回連続で変化しなくなるまで待つ。CDP は `http://127.0.0.1:9222`、自動化プロファイルに Gemini ログイン済みが必要。
+- Gemini の回答で確認できたのはフレーム・レイアウト・文言・色コントラストのみ。動きの滑らかさ、全編の音声、字幕同期は未確認と明記されていた。回答は v3/v4 でほぼ同じで、v4 の登録誘導削除を反映していない可能性がある（Gemini の回答内に「チャンネル登録もお願いします」が残る）。このため指摘のうち画面上の重複と小文字要素を採用し、登録誘導は v4 の仕様を維持した。
+- 採用した改善（優先度1・2・4）: `scripts/gen_solo_sunset_v5.py` が v4 spec を読み、(1) 各シーンの `sub` と `src` を空にして中央の「〜 / 気象庁FAQ」帯を削除、(2) 吹き出しイベントを3→2に絞り短い語に変更（gap 2.8→3.2）、(3) 冒頭字幕を「夕焼けが赤いのは、光が大気を通る距離が違うから。空が青いのと同じ仕組みです。」に変えて核心を3秒以内に提示。`data/short_solo_sunset_v5.json` にだけ書き出し、v4 以前は上書きしない。
+- `scripts/build_solo_sunset_v5.py` は v4 のローカル `main_v5()` と末尾カード差し替えを stream に引き継ぎ、slug だけ `solo_sunset_v5`。spec の `sub`/`src` が空でない場合は停止するガードを追加。
+- 実測: `out/short_solo_sunset_v5.mp4` は **40.13秒 / 10,677,971バイト**、1080x1920/30fps/H.264/AAC。ffprobe で形式確認、`ffmpeg -v error -i ... -f null -` で全フレームデコード exit 0。描画時に rawvideo の `Broken pipe` が出たが v2/v3/v4 と同じ症状で出力は正常。
+- 代表フレーム 2/13/26 秒で改善を目視確認。2秒では中央帯が消え、下部字幕に「光が大気を通る距離が違うから」が出る。13秒では吹き出しが1枚だけになり小文字行が減少。26秒では吹き出しが「夕方／届く色」の2枚に簡素化され、見出し・吹き出し・字幕の重複が減った。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機表示、公開可。Gemini が確認したのは静止フレームのみで、音声・トランジション・字幕同期は未確認のまま。
+
+## 夕焼けShort v6：Google AI Mode（www.google.com/ai）レビューを反映（2026-11-27）
+
+- スキル `google-ai-video-review-bsk` に従い、`gemini.google.com` ではなく指定どおり **AI Mode（https://www.google.com/ai/ → https://www.google.com/search?udm=50&aep=11）** で v4 のレビューを依頼した。isolated bsk session を使う（`bsk session start --scope <unique> --browser <id> --agent-name <name> --name <task>`）。 human activity で制御が奪われないため重要。
+- bsk の `upload` は input/drop とも `Not allowed` なので使わない。`ファイルとツールを追加し、モデルを選択します` → `ファイルを追加` で開く **accept が空の汎用 file input** に、base64 を24,000文字×607チャンクで `window.__chunks` にステージし、`atob` → `Uint8Array` → `File` → `DataTransfer` で `files` を設定、`change` を dispatch した。GitHub の画像入力（`accept="image/*,video/*"`）は対象外。
+- 文字起こし中は送信ボタンが disabled のままになるが、**プロンプトを入力すると有効化される**。ここで100秒待っても有効にならず停止した既存記録（`docs/research/20261127_sunset_v4_video_review.md`）は、入力前の状態を待っていたためと分かった。
+- 回答は `cache/review_sunset_v3/aimode_v4_response_plain.txt` に保存。外部入力として扱い、実フレーム・台本・spec と照合してから採用した。
+- 新たに採用した指摘（優先度4）: 00:24〜00:31 で「夕方は太陽が地平線に近い」と説明しているのに背景が真っ昼間の青空だった。`scripts/gen_solo_sunset_v6.py` でシーン4の背景を clip5（晴天の青空）→ clip6（地平線に近い夕日）に、シーン5を clip6 → clip7（結論の夕焼け）に差し替えた。`scripts/build_solo_sunset_v6.py` は v5 の slug 差し替え版。
+- 実測: `out/short_solo_sunset_v6.mp4` は 40.13秒 / 11,250,879バイト、1080x1920/30fps/H.264/AAC。ffprobe と全フレームデコードは OK。26秒の代表フレームで背景が夕日になり、見出し・吹き出し・字幕の説明と視覚が一致したことを確認。
+- 未採用の指摘: 大見出しのコントラスト（優先度2）と Shorts UI との下部字幕重なり（優先度5）は ytcore の描画設定をプロセス内で上書きする必要があり、今回の反映範囲外。中央帯廃止（優先度1）と冒頭フック（優先度3）は v5 で対応済み。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機表示、投稿可。AI Mode の回答自体も「確認できた範囲と未確認範囲」を明示していた。
+
+## 夕焼けShort v8：上部3列吹き出しをAI生成プレゼン画像2枚へ置換（2026-11-27、builder8 / team task-18）
+
+- 方針: v7 の7シーン・171文字ナレーション・話速0.95・「晴天時には」条件・`hook_card=false`・末尾定型挨拶なし・登録誘導なし・v6の背景差し替え（シーン4=clip6、シーン5=clip7）をすべて維持したまま、**全シーンの `viz`（timeline の3列吹き出し）を削除**し、採用済みのAI生成画像2枚を重ねる。根拠と却下理由は [`research/20261127_sunset_diagram_review.md`](research/20261127_sunset_diagram_review.md)。
+- 重ね先: シーン2〜4（index 1〜3）に `diagram_presentation_day_v2.png`（(a)(b)(c)）、シーン5〜6（index 4〜5）に `diagram_presentation_compare.png`（(d)）。画像へ文字は描き足さず、説明は既存の見出し・字幕・ナレーションが担う。
+- 既存パッケージ `E:\yt-shorts-kit\ytcore\make_short2.py` は未変更。`scripts/build_solo_sunset_v8.py` が `inspect.getsource(ms2.draw_scene)` を取得し、(1) `def draw_scene(...)` の直後に `_paste_overlay(im, sc, a)` の呼び出しを挿入、(2) nolong 末尾の「チャンネル登録」行を `pass` に置換、`exec(compile(...))` で **この process 内だけ** `ms2.draw_scene` を差し替える（v4/v5 と同じパターン）。音声・SRT は `end_text_plain` をそのまま使うローカル `main_v8()` が作り、`main()` のCTA差し替えを通さない。
+- **cover の端の切り方（実測）**: 画像は 768x1376、出力は 1080x1920。`scale = max(1080/768, 1920/1376) = 1.40625` なので 1080x1935 に拡大し、**上下を合わせて15px（上7px・下8px）だけ中央から切る**。左右は切れない。画像内の文字・署名・透かしは元画像のゲートで既に除外済みで、重ねた代表フレームでも擬似文字なしを確認した。
+- 描画: `PYTHONUTF8=1` を付け、`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe scripts/gen_solo_sunset_v8.py` → `scripts/build_solo_sunset_v8.py`。VOICEVOX は事前に `http://127.0.0.1:50021/version` で起動確認。ffmpeg の rawvideo `Broken pipe` は v2〜v7 と同じ既知の stderr で、出力の全デコードは通る。
+- 実測: `out/short_solo_sunset_v8.mp4` は **43.67秒 / 6,139,350バイト**、1080x1920 / 30fps / H.264 / AAC(48kHz mono)、全フレームデコード exit 0、`-15.0 LUFS / -1.5 dBTP / LRA 2.4 LU`。kana 全7文は v7 と同一（171文字）。
+- 確認した範囲: ffprobe、全フレームデコード、冒頭 0/0.5/1.5秒（結論カードなし、見出し＋問いの字幕のみ）、画像を重ねた 9/13/18/22/26/30/34秒の代表フレーム（画像が見え、画像由来の文字・署名なし、timeline 吹き出しなし）、末尾 38/40/42秒（結論・出典・寄り道ラボの3カード、登録誘導なし）、kana/SRT/description/spec の禁止語ヒット0、既存 v1〜v7 の SHA256 が描画前後で不変。
+- 未確認: 連続再生の動き、全編の実聴、スマホ実機表示、投稿可。status は `needs_review` 相当のまま。`docs/research/20261127_sunset_diagram_review.md` の照合ゲートを通った画像を使っているが、公開判断は別ゲート。アップ・予約・公開設定には進めていない。
+
+## 夕焼けShort v9：BGM（魔王魂「ピアノ41」）を追加（2026-11-27、builder9 / team task-19）
+
+- 方針: v8 の仕様（AI生成プレゼン画像2枚の重ね合わせ、3列吹き出しなし、話速0.95、171文字、`hook_card=false`、「晴天時には」条件、締めの定型挨拶なし、登録誘導なし、v6の背景差し替え）を全部維持し、`bgm: none` → `bgm: "piano41"` だけ変更した。既存 v1〜v8 の mp4 は SHA256 が描画前後で不変（例 v8 `0CD81D71...`）。
+- **曲の選び方**: `scripts/bgm_plan.py` の一般プール（科学・雑学の Short は `general`）から `piano41` を採用。実測で入力ラウドネスがプール中最低の -23 LUFS（他の候補は piano33 -11.3 / piano38 -15.4 / acoustic47 -9.1 / piano37 -10.6 / ethnic31 -8.6）で、`mix()` の固定 `volume=0.30` のもとナレーションの下に自然に収まる。尺は85.1秒あり、44秒の Short でループ継ぎ目が出ない。穏やかなピアノで夕焼けの解説に合う。選定理由は `data/short_solo_sunset_v9.json` の `bgm_reason` にも記録した。
+- **`bgm` の実装上の落とし穴**: `ytcore/make_short.py` の `mix()` は spec の `bgm` が `'none'` でなければ **channel.toml の `[bgm] file`（既定 `maou_bgm_piano12.mp3`）を読む**。spec に曲名を書くだけではその曲は鳴らない。v9 では `scripts/build_solo_sunset_v9.py` がこの process 内だけ `base.BGM['file']` と `base.BGM['credit']` を差し替えて spec の曲名からファイルを選ぶ（channel.toml 自体は書き換えない。v4/v8 と同じプロセス内パッチ方式）。音量0.30・`afade`・`sidechaincompress`・`loudnorm=I=-14:TP=-1.5:LRA=7` は ytcore の既定をそのまま使った。
+- 概要欄のクレジット: `make_short2.description()` が `{BGM['credit']}` を入れるため、`out/short_solo_sunset_v9_description.md` に「・音楽：魔王魂（https://maou.audio/）ピアノ41（作曲：森田交一。音量調整を行っています）」が残ることを確認。
+- 実測: `out/short_solo_sunset_v9.mp4` は **43.67秒 / 6,176,241バイト**、1080x1920 / 30fps / H.264 / AAC(48kHz, stereo)。`ffmpeg -v error -xerror -f null -` は exit 0。音量は **-14.4 LUFS / -1.4 dBTP / LRA 2.8 LU**。`silencedetect=n=-45dB:d=0.6` では無音イベントなし（BGM が文間の空隙も埋める）。
+- **BGM が混ざっていることの機械的証拠**: ナレーション終了後の 42.8〜43.5秒で v8 は RMS 0（デジタル無音）だが v9 は RMS 0.0143（afade 中の BGM）。同窓の v9 音声と `maou_bgm_piano41.mp3` 元音声の正規化相互相関は **0.947**（ナレーション中の10〜11秒は 0.282、20〜21秒は 0.155）。ffmpeg で抽出した音声の帯域比も v8 `[0.09, 0.162, 0.492]` → v9 `[0.103, 0.198, 0.468]` に変化し、低〜中域（ピアノ）が増えた。
+- 代表フレーム13枚（0/0.5/1.5/9/13/18/22/26/30/34/38/40/42.5秒）を目視: 冒頭に結論カードなし、9〜34秒にAI生成画像2枚が重なり3列吹き出しなし、38〜42.5秒の末尾3カードは「結論」「出典は、説明欄に」「寄り道ラボ」で登録誘導なし。kana と SRT の末尾は「夕焼けが赤い理由、どこで聞いた話でしたか？出典は、説明欄にまとめています。」で、定型挨拶・登録誘導の禁止語ヒットなし。
+- 未確認: 連続再生の動き、全編の実聴（BGM とナレーションの聴感バランスは数値と相関で代替していない）、スマホ実機表示、公開可。アップ・予約・公開設定には進めていない。
+
+## 夕焼けShort v10：BGM を channel.toml 既定のピアノ12へ戻す（2026-11-27、builder10 / team task-20）
+
+- オーナー指示「ピアノ12でいい」を受け、v9 の BGM（ピアノ41）を channel.toml の既定 `assets/bgm_maou/maou_bgm_piano12.mp3` に戻した。slug は `solo_sunset_v10`。v9 の他仕様（AI生成プレゼン画像2枚の overlay、3列吹き出しなし、話速0.95、171文字台本、「晴天時には」条件、`hook_card=false`、締め定型挨拶なし、登録誘導なし、v6 の背景差し替え）は全部維持。
+- **`apply_bgm()` を削除するのがポイント**: v9 は `inspect.getsource` → `exec` のプロセス内パッチで `base.BGM['file']` と `base.BGM['credit']` を差し替えて曲名からファイルを選んでいた。v10 では `ytcore/make_short.py` の `mix()` が spec の `bgm` 曲名を見ず、`ROOT / BGM['file']`（channel.toml の `[bgm] file`）を読むことを確認した上で、**差し替えそのものをやめた**。`spec['bgm'] = 'piano12'` は記録用で、`mix()` と `description()` は既定の piano12 設定をそのまま使う。概要欄も `BGM['credit']` により「・音楽：魔王魂（https://maou.audio/）ピアノ12（作曲：森田交一。音量調整を行っています）」になる。`scripts/build_solo_sunset_v10.py` には `apply_bgm()` の定義も呼び出しも無く、代わりに `check_default_bgm()` が `base.BGM['file']` とクレジットが既定であることを検証する。共通パッケージ `E:\yt-shorts-kit\ytcore` は未変更。
+- 手順: `PYTHONUTF8=1` 付きで `scripts/gen_solo_sunset_v10.py`（v9 spec を読み `bgm`/`bgm_reason` のみ変更、`data/short_solo_sunset_v10.json` に出力）→ `scripts/build_solo_sunset_v10.py`。VOICEVOX は `http://127.0.0.1:50021/version` で事前確認（0.25.2）。ffmpeg は `tools/ffmpeg/bin` を PATH に追加。rawvideo の `Broken pipe` は v2〜v9 と同じ既知の stderr で、出力の全デコードは通る。
+- 実測: `out/short_solo_sunset_v10.mp4` は **43.67秒 / 6,190,345バイト**、1080x1920 / 30fps / H.264 / AAC(48kHz, stereo)、全フレームデコード exit 0。音量は **-14.3 LUFS / -1.5 dBTP / LRA 2.3 LU**。`silencedetect=n=-45dB:d=0.6` では無音イベントなし。既存 v1〜v9 と `_fv` の SHA256 は描画前後で不変（例 v9 `FAFA25C7...`、v8 `0CD81D71...`）。
+- **ピアノ12が鳴っている機械的証拠**: 20〜21秒の1秒窓で v10 と `maou_bgm_piano12.mp3` の正規化相互相関は **0.603**、同じ窓の `maou_bgm_piano41.mp3` とは **-0.018**。v9 は同じ窓でピアノ41と 0.154、ピアノ12と -0.011 だった。帯域比（0–300 / 300–2000 / 2000–8000 Hz）も v8 `[0.223, 0.622, 0.155]` → v9 `[0.223, 0.626, 0.151]` → v10 `[0.371, 0.513, 0.116]` に変化し、ピアノ12の低〜中域が増えた。ナレーション後の 42.8〜43.5秒の RMS は v8 が 0（デジタル無音）、v9 0.0150、v10 0.0383（いずれも BGM あり）。相関を取るときは **afade の効いていない窓を選ぶ**（冒頭 t=0 の音源は fade-in でデジタル無音になり相関が nan になる）。
+- 代表フレーム13枚（0/0.5/1.5/9/13/18/22/26/30/34/38/40/42.5秒）を目視: 冒頭に結論カードなし、9〜34秒にAI生成画像2枚が重なり3列吹き出しなし、26〜34秒の背景は v6 の夕日、38〜42.5秒の末尾3カードは「結論」「出典は、説明欄に」「寄り道ラボ」で登録誘導なし。kana/SRT/description の禁止語ヒット0、SRT 末尾は「出典は／説明欄にまとめています」、概要欄のクレジットはピアノ12。
+- 未確認: 連続再生の動き、全編の実聴（BGM とナレーションの聴感バランスは数値と相関で代替していない）、スマホ実機表示、公開可。アップ・予約・公開設定には進めていない。
+
+## Google AI 動画レビューが「送信ボタンが有効にならない」で止まる原因と対策（2026-11-28）
+
+`scripts/script_review_video.py out/short_solo_x.mp4 --slug solo_x` が `TimeoutError: 送信ボタンが有効にならない` で240秒停止した。原因は3つで、いずれも `E:\yt-shorts-kit\ytkit\review\browser.py` 側。
+
+- **入力欄の選び方**: Google の AI モード（`google.com/ai` は `google.com/search?udm=50` へ遷移）は `[aria-label="質問する"]` の要素を隠し要素込みで3つ持つ。`.first` に `fill()` しても本文が入らず、送信ボタンは無効のまま。実際に文字を受け取るのは可視の `textarea`（placeholder が「質問する」）。`_editable()` で textarea / contenteditable を優先して選ぶよう変更した。
+- **添付すると入力欄が作り直される**: 動画を添付した直後に依頼文を入れると、アップロードUIへの切り替えで文字が消える。順序を「添付 → アップロード完了待ち → 入力」に変えた（`_wait_attached()`）。ファイル名は本文で `short_solo_geminids / 2026.mp4` のように分割されるので、照合は英数字だけに正規化する（`_norm_text()`）。
+- **添付ありは処理完了まで送信が無効**: 入力しても送信ボタンはすぐには有効にならない。実測で**入力後46秒**（添付自体は5〜6秒で表示）。`_enter_prompt()` は入力後に送信が有効になるまで待つ（`--upload-timeout`、既定3600秒）。
+
+その他: 動画レビューは既定で別プロファイル `C:\Users\neoen\.chrome-automation-video`（未ログイン）を使う。ログイン済みプロファイルで回すときは `REVIEW_VIDEO_PROFILE='C:\Users\neoen\.chrome-automation'` を付ける。**CDP に Playwright で接続して状態を覗き、スクリプト終了で切断すると Chrome ごと閉じてレビューが `TargetClosedError` で死ぬ**ので、監視は `http://127.0.0.1:<port>/json/list` とログで行う。
+
+実測（ふたご座流星群2026）: 添付5〜6秒で表示、入力後46秒で送信有効、回答2813字が `out/review_google_solo_geminids2026.md` に保存された。
+
+## ふたご座流星群Short v2：字幕の表記揺れと語中折れを直す（2026-11-28）
+
+v1 の Google AI 動画レビューで採用した字幕2点を、`scripts/gen_solo_geminids2026_v2.py`（v1 spec を読み、字幕文だけ差し替えて `data/short_solo_geminids2026_v2.json` に出力）→ `scripts/make_short2.py solo_geminids2026_v2` で直した。v1 の spec・mp4 は上書きしていない。
+
+- **表記揺れ**: 「出現は12月4日から20日ごろで」→「…20日頃で」。本文の他の「21時頃」「2時頃」に合わせた。読みは再合成後も `ハツカゴロ` で変わらない。
+- **39秒の語中折れ**: 字幕は `chunks()`（句読点区切り・15字×2行）→ `wrap()`（60px / 幅880px）で折る。v1 の「明け方は40個から55個の予想です。外で15分、…」は1塊26字になり、1行目が「…の予想で」で切れて「す。外で15分、」が2行目に落ちていた。文末を「予想。」にすると「明け方は40個から55個の予想。／外で15分、空を広く見て、」と文境界で2行に収まる（`display → chunks → wrap` を実フォントで回して候補を比較した）。「、」を足す案は「1時間に40個から55個。外で／15分…」のように別の語中折れが出るため不採用。
+- 実測: `out/short_solo_geminids2026_v2.mp4` は **50.14秒 / 8,566,790バイト**、1080x1920 / 30fps / H.264 / AAC。全編デコード exit 0、**-14.16 LUFS / -1.47 dBTP**。SRT は12ブロックで、block5 が「出現は12月4日から20日頃で、」、block10 が「明け方は40個から55個の予想。外で15分、空を広く見て、」。
+- 目視したフレーム: 18.2秒（「20日頃」）と39.5秒（2行・語中折れなし）。未確認: 全編の実聴、通しの動き、スマホ実機表示、公開可。アップ・予約はしていない。
+
+## 実行スクリプトの置き場所と旧ID照合（2026-11-30）
+
+- `cache/` は `.gitignore` で無視される（`git status --ignored` で `!! cache/`）。runbook が依存する `upload_newlot.py` / `verify_after_replace.py` を `scripts/` へ移して追跡した。fresh clone や cache 削除後も手順が再現できるようにする。
+- `scripts/verify_after_replace.py` は12本を検証する。予約状態・タグ・字幕に加え、台帳の `deleted` / `superseded` の旧IDを `videos().list(part='id', id=...)` で引いて0件を確認する（従来は `deleted` を表示するだけだった）。
+- `freevideo_batch.pyc`（`__tmp_pyc/`）は既存クリップを存在チェックなしで `shutil.copy` 上書きし、失敗しても終了コード0（`FAILED` 表示のみ、`SERVER DOWN` は2）。ラッパーが `$LASTEXITCODE` を見ずに成功表示すると生成失敗を見逃す。作り直しは `fv/old/` へ退避してから1本ずつ実行する。
+
+## 完全失業率2.4%のShort：AI生成動画の背景と、最初のフレームに人物を置く（2026-12-01）
+
+題材は当日発表の労働力調査（2026年10月分）。slug は `shitsugyoritsu_2026_10`。詳細は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。
+
+- **repo の `scripts/make_short2.py` は `vid` を読まない（再発）**。`art` だけで描くため、全場面が同じ静止画になる。最初にこれを踏み、38.9秒ぶんを約1分で無駄に描いた（`cache/_superseded_bg/` へ退避）。正しくは `ytcore.make_short2`（共通パッケージ側）。`scripts/build_shitsugyoritsu_2026_10.py` のように `sys.argv=['make_short2', slug]` で `ms2.main()` を呼ぶ。
+- **`scripts/freevideo_api.py` と `scripts/freevideo_batch.py` が HEAD に無かった**。`git show 2d0dff7:scripts/freevideo_batch.py` で復元して動いた（2.2KB / 4.2KB）。無いと `fv_clips.sh` も `solo_ship.py clips` も即死する。fresh clone では先に存在を確認する。
+- **`freevideo_batch.py` の待ち時間は待ち行列の待ちも含む**。1回の呼び出しで clip2..clip7 をまとめて指定したら、clip1 の生成待ち（約26分）が 1800秒の上限を食い、clip2 が `timeout` → 同じプロンプトを attempt 2 で追加して**二重に積まれた**。対策: **1本ずつ呼ぶ**（1本目が終わってから次を add すれば待ちはほぼゼロ）。積まれた重複は `POST /queue {"delete":["<full prompt_id>"]}` で消す。**8文字の短縮IDでは消えない**（`freevideo_api.py cancel` は短縮IDを渡すと無反応で `{}` を返す）。
+- 実測: clip1 は初回モデル読み込み込みで約26分、clip3〜7 は各5〜10分。544x960 / 24fps / 7.30秒 / 約0.5〜1.5MB。**7本で約60分**。ComfyUI は `nvidia-smi` で 10% 前後・VRAM 7GB。生成中にログの `video.engine.log` を見ると `sampling_progress` が11ステップで進む。
+- **最初のフレームに人物を置くプロンプト**（効いた形）: 人物を「後ろ姿」ではなく**こちらへ歩いてくる**構図にして、「is already in the center of the frame at the very first moment, mid-stride」と明記した。`first_frame_reference` は使っていない。生成後に `ffmpeg -i clip1.mp4 -frames:v 1` で **f00 を出して目視**する（先頭フレームの確認はこれで足りる）。否定語（no people など）は書かず、見せたいものだけを書く原則どおり。
+- 人物入りクリップは背景を `dim=0.7` に落としても人物が残る。看板・標識の疑似文字は遠景なら縮小で判読不能だが、**近景に来る構図は避ける**（clip1 は並木道で標識が小さい）。
+- 「10月分」は VOICEVOX が `ジュウガツワケ` と読む。`pron` に `10月分: ジュウガツブン` を追加して直した（kana で確認）。数字を含む語は `--kana` 相当（ytcore 版の `--kana`）で先に読む。
+- 末尾の定型を足さない設定: `nolong=False` にしないと `make_short2.main()` が最終場面の読み上げに「出典は、説明欄にまとめています。チャンネル登録も、お願いします。」を足す。`nolong=True` は使わない、`cta=False`、エンドカードの場面も作らない。
+- **カタカナで読み辞書に入れるとアクセントが崩れる**（2026-12-01、指摘「労働力が ろうどうりよく に聞こえる」から）。`労働力人口: ロウドウリョクジンコウ` を入れたら VOICEVOX は `ロウドウリヨクジ'ンコオ` を返し、**りよく**に聞こえた。audio_query の kana で3案を実測:
+  - カタカナ `ロウドウリョクジンコウ` → `ロウドウリヨクジ'ンコオ`（小書きのョが落ちる）
+  - ひらがな `ろうどうりょくじんこう` → `ロオドオリョク…` と読むが、前の語とつながって `アワセタ'ロオ/ドオ…`（合わせたろー）になる
+  - **漢字のまま（辞書に入れない）** → `アワセ'タ/ロオドオリョ'ク/ジンコオデ'_ス` で自然
+  - 同じ理由で `失業者: シツギョウシャ` などのカタカナ指定も `シ'ツギョオ/シャ'` とアクセントが割れるため外した。**辞書は「既定の読みが実際に崩れる語」だけに入れる**（この動画では `10月分: ジュウガツブン` の1語だけ残した）。
+  - 確認は `audio_query` の kana（`python -c` で各文を照会）と `out/short_<slug>_kana.txt` の両方で行い、`'`（アクセント核）と `/`（句切れ）の位置まで見る。聞こえの指摘は、この kana と実音の両方で直す。
+
+## ボーナス平均Short：to-specのclaim_ids落ちと画像生成の制限（2026-12-02）
+
+slug は `bonus_heikin_2026`。詳細は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。
+
+- **`scripts/shorts_standard.py to-spec` は result.json の `claim_ids` を spec の scenes へコピーしない**。そのまま `check_short_evidence.py` を走らせると全シーンで「断定があるのに claim_ids が無い」となり、終了コード1で止まる。`scripts/gen_bonus_heikin_2026.py` のように、to-spec の後に spec を読み、`claim_ids` / `hook_card=False` / `cta=False` / `tags` / `credit` / `pron` を設定して書き戻す。**result.json を書き換えて to-spec を再実行しても直らない**（コピーする実装が無いため）。
+- 画面上部のタイトルは `make_short2.py` が `font(56)` で中央に1行描くため、長いと左右が切れる。「ボーナス平均44.9万円、誰の平均？ 厚労省の夏季賞与で確かめる」ではみ出した。「厚労省44.9万円、誰の平均？」に短縮して解消。**固有名詞＋数字を先頭に置くルールを優先し、尺の案内は概要欄へ回す**。
+- 視覚指示に「自作のバーグラフを重ねる」と書いても、repo の `make_short2.py` は大見出し・見出しパネル・字幕しか描かない。台本の visual は実際に描かれる要素に合わせて書く（Mode 図を描くなら `draw_scene` を差し替える必要がある）。
+- `image_generate` は403 / 「all codex image accounts are cooling down」で使えず、`gen_image_cdp.py` も CDP 9222 が無く使えなかった。**bsk なら画像を取得できた**: デーモンは Job Object の都合でクライアントから起動できないため、常設ターミナルで `bsk daemon start --foreground` を走らせ、別呼び出しで `BSK_AUTO_START=0 bsk status --json` を確認する。`bsk open https://chatgpt.com/` → `sync --max-tokens 8000` → 入力欄のRefを正規表現で拾う → `fill` → `press Enter` → blob URL を `evaluate` で canvas 経由の data URL にして保存、という流れ。**`sync --max-tokens` が小さいと textbox が observation から切れて Ref が見つからない**。
+- ChatGPT の画像生成は3枚目で利用制限に達し、「16:00まで待つ」と表示された（フリープラン）。4枚目以降は FreeVideo(N3) の AI映像を1本ずつ `freevideo_api.py add` し、完了後に `fetch` して1秒地点を PNG 化して背景に使った。**1本ずつ追加する**こと（まとめて積むと待ち行列で timeout 扱いになる）。
+- FreeVideo のGUIは `E:\FreeVideo\FreeVideo.exe -a` で起動するが、エンジン（127.0.0.1:8188）はランチャーの「Launch FreeVideo」を押さないと起動しない。コマンド起動後20秒で `/queue` が200を返した。
+- **否定語を入れると写ってしまう（再発）**: `no text` / `no people` と書いたプロンプトで、封筒に紋と文字、手紙に手書き文字が出た。作り直しは「完全に無地の白い封筒」「完全に白紙の紙」のように**見せたい物だけ**を書く。抽出した1秒フレームで毎回目視し、採用前に `old/` へ退避してから再生成する。
+- 実測: 42.83秒 / 1080x1920 / -14.0 LUFS / -1.5 dBTP。全編デコード（`ffmpeg -v error -i ... -f null -`）は終了コード0。背景6枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、公開可。アップ・予約は未実施。
+
+## 議員定数Short：異体字の読みと実尺の調整（2026-12-02）
+
+slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。
+
+- **異体字は VOICEVOX が読めない**: 台本に「歲費」と書いたところ kana は `ワ'/_ツキ`（わづき）となり、「挂ける」は `ケ'ルト` となった。正しい「歳費」「掛ける」に直すと `サイヒ` / `カケル` になった。**漢字は異体字を使わず、kana 全文を毎回読む**。置換は Write/Edit ツールで行い、PowerShell の文字列置換は文字化けに注意する。
+- **形式検査の `duration_sec` と実尺は別**: result.json の `duration_sec` は42でも、VOICEVOX の合成結果は47.3秒になった（ナレーション198字）。標準の30〜45秒を満たすには、事実を落とさずに文言を詰めて183字にしたところ実尺44.5秒。**`make_short2.py` の出力 `narration N s` と `ffprobe` の duration で実尺を確認する**。
+- シーンは最大9秒。7シーン構成にしたところ6場面目が11秒で validate.py に弾かれた（`ERROR Scene 6: duration must be 3-9s`）。最後を2つのシーンに分けて解消。
+- 背景は7枚すべて FreeVideo。議事堂は壁面に穹文字、議場の椅子は問題なし。封筒・文書・電卓・街路は文字や標識が出たため、「完全に白い紙」「白紙とペン」「街灯付きベンチ」のように見せたい物だけを書いて再生成した。待機ジョブは `freevideo_api.py outputs` の**8文字の短縮ID**で照合する（フルIDでは一致しない）。
+- 実測: 44.50秒 / 1080x1920 / -14.2 LUFS / -1.4 dBTP。全編デコードは終了コード0。背景7枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、AIレビュー、公開可。アップ・予約は未実施。
+
+## WSTS半導体Short：ドメインWARNと実尺の事前見積もり（2026-12-02）
+
+- `check_short_evidence.py` は `www.wsts.org` と `wsts.tsia.org.tw` を公式ドメイン一覧に持たない。primary でも `公式ドメイン外。一次資料として妥当か人を確認` の WARN が出るが、プレスリリース原文を確認済みなら警告を消すために検査ルールを緩めない。
+- 描画前に実尺を見積もれる。VOICEVOX の `/audio_query` + `/synthesis`（speaker=四国めたんノーマル、speedScale=0.95、intonationScale=1.08、prePhonemeLength=0.1、postPhonemeLength=0.3、24000Hz）で各シーンの wav 長を測り、`合計 + 0.35×シーン数 + 0.25 + 0.6` を足す。193字・6シーンでは 41.38秒＋2.95秒＝44.33秒で、30〜45秒に収まる前に判断できた。確定値は `make_short2.py` の `narration N s` と ffprobe で読む。
+- この台本では読み辞書が空でも kana は自然だった（半導体=ハンドオタイ、AI=エエアイ、WSTS=ダブリュウエスティイエス）。カタカナ指定でアクセントが崩れる例があるため、既定読みが壊れる語だけ辞書に入れる方針を維持。
+
+## 描画エンジンの挙動差を repo 側へ吸収（2026-12-02）
+
+外部パッケージ `ytcore`（`E:\yt-shorts-kit`）と repo 内 `scripts/make_short2.py` が別々に進化し、動画背景の本だけ ytcore を使い `inspect.getsource → exec` で描画関数を差し替える運用が常態化していた（`build_solo_sunset_v4..v10.py` ほか）。repo 側へ吸収した実測。
+
+- **動画背景**: `background(spec, sc, seg, ratio)` を置き、`sc['vid']` があれば `vid_frame()`（ffprobe で実尺を読んで `setpts` でスロー再生、`minterpolate` で補間、cover で 1080x1920、`dim` で暗くする）、無ければ従来の静止画 cover（`art`）。ffmpeg/ffprobe は `tools/ffmpeg/bin` → 環境変数 → PATH の順に探し、外部パッケージに依存しない。
+- 実測: `vid_frame('assets/shitsugyoritsu_2026_10/fv/clip1.mp4', 0.55, 0, 3.0)` で2フレーム取得 → 1080x1920 RGB。`_close_videos()` で ffmpeg を回収（残プロセス0）。**未確認: 全編描画・音声・字幕の突き合わせ**（2フレームの取り出しのみ確認）。
+- **BGM**: `make_short.py` が `assets/bgm_maou/maou_bgm_piano12.mp3` を直書きし、`spec['bgm']` の曲名を無視していた（`solo_sunset_v9` は実行時に BGM 辞書を差し替えて回避していた）。`bgm_of(spec)` が `channel.toml` の `[bgm] file`（既定曲）/`dir`+`pattern`（曲名 `piano41` など）を読むようにした。存在しない曲名は SystemExit。概要欄の音楽クレジットも同じ値になる。既存 spec 516件すべてが解決できることを確認済み。
+- 回帰テスト: `tests/test_render_source.py`（背景の選択と BGM 解決、6件）。
+- **未実施**: `build_*.py` の ytcore 利用の全廃（`build_shitsugyoritsu_2026_10.py` は公開済みフレームとの同一性を保つため ytcore のまま）、`exec` 差し替えスクリプトの整理、`hook_card` の既定値（repo `False` / ytcore `True`）の統一。
+- **ffmpeg の場所は `make_short.ff()` に一本化**: `tools/ffmpeg/bin` → 環境変数 → PATH の順。従来 `render()` / `mix()` は素の `'ffmpeg'` を呼んでおり、PATH に ffmpeg が無い環境（`build_*.py` が毎回 PATH を足していた理由）では描画が落ちた。実測: PATH に無い状態でも `render()` が mp4 を出力。
+- **描画の例外時に ffmpeg を残さない**: `render()` のループ〜stdin close を `try/finally` で囲み、`finally` で `proc.stdin.close()` → `proc.wait()` → `_close_videos()`。実測: `draw_scene` を例外に差し替えて `render()` を回すと `RuntimeError` が伝播し、残プロセス0。正常系も0.15秒の描画で mp4 を出力し残プロセス0。
+
+## 標準ゲートの効力が fixture の書き換えで消えた件（2026-12-02）
+
+`tests/test_shorts_standard.py` の2件（`test_needs_research_cannot_be_ready` / `test_cli_refuses_needs_review`）が落ちていた。原因は検査側の緩和ではなく、**サンプル `shorts/sample_edo_map_compare/result.json` が作業ツリー上で未コミットのまま `status: ready` に書き換えられ、`needs_research` が空にされていた**こと（コミット履歴にこの変更は無い。ファイルの最終更新時刻は 12-01 15:19。**変更者は特定していない**）。
+
+- ゲート自体は生きていた（実測）: ready + `needs_research` あり → `check` が `ERROR Research incomplete: status must be needs_review`。`status=needs_review` の JSON は `to-spec` が `rc=1` で「中止: status=needs_review」を出して拒否。
+- 壊れたのはテストの前提: どちらも fixture の `status` / `needs_research` を前提にしていたため、fixture を ready にすると**ゲート検証そのものが黙って無効化**された。
+- 対処: fixture を元の `needs_review` + 未確認2件へ戻した根拠は [`SHORTS_STANDARD_INTEGRATION.md`](SHORTS_STANDARD_INTEGRATION.md) 6章（「このため `status` は `needs_review` のまま。`ready` にするには人が原文照合する」）。**原文照合の記録が残っていないのに `ready` へ上げるのは標準違反**。
+- 再発防止: 両テストが自分で `status` / `needs_research` を設定する形に直した（fixture の状態に依存しない）。fixture を差し替えても効力が落ちない。tests 59件すべて PASS。
+- 後始末: ready 状態から変換された未追跡ファイル `shorts/sample_edo_map_compare/short_spec.json` は、原文照合が未了で未使用のため、2026-12-02 のオーナー判断で削除した。
+
+## 背景は動画のみ：標準 v1.2（2026-12-02 オーナー判断）
+
+- 固定ルールを改訂（`shorts-standard/README.md` / `PROMPT.md` 項目8 / `CHANGELOG.md` v1.2）: **背景は動画のみ**。静止画を使ってよいのは**説明のためのフリップ**（前景に重ねる資料・図・模式図）だけ。背景レイヤーに静止画を置かない。2026-11-29 版の「AI生成の動画または画像」から静止画を除外した。
+- **AI生成動画から切り出した1フレームも静止画扱い**。WSTS半導体Short・議員定数Short・ボーナス平均Short の背景（`assets/<slug>/art` のPNG）は該当するため、今後は `scenes[].vid` の動画背景へ移行する。
+- 機械検査を追加: `python scripts/shorts_standard.py bg-check data/short_<slug>.json`。`scenes[].vid` が無い場面を ERROR（`end: true` のエンドカードと `scenes[].flip: true` の説明フリップは対象外）。実測: `data/short_wsts_semiconductor_18t.json` は rc=1（Scene 1..にERROR）、`data/short_solo_shitsugyoritsu_2026_10.json`（`vid` あり）は rc=0。
+- 回帰テスト: `tests/test_render_source.py` に3件追加（動画背景OK／静止画背景ERROR／`flip` は許可）。tests 62件すべて PASS。
+- 既存 spec は祖父扱いで描画・公開を維持し、作り直すときに動画背景へ差し替える。継続率への効果は未実測。
+- **flip は検査と描画の両方で意味を持つ**: `flip: true` の場面は `make_short2.flip_panel()` が静止画を暗い下地の上のカードとして中央に置く（Ken Burns なし、資料は暗くしすぎない）。`bg()`（背景に敷く）は使わない。`vid` も `flip` も無い場面は v1.2 より前の spec として従来どおり背景描画（祖父扱い、`bg-check` は ERROR）。実測: 400x300 の画像を `flip: true` で描くと 1080x1920 のカード、端は下地の (7,24,36)、`bg()` は呼ばれない。

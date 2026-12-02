@@ -38,6 +38,6 @@ notes = ('■ 日本語版Wikipedia「石田三成」(2026年11月8日に原文�
 o = dict(title='石田三成の「三献茶」は、本当にあった？', head='「三献茶」は本当？', pron=f'data/{slug}_pron.json', art='assets/tohoku/bg_one.png',
          hook=scenes[0]['text'], notes=notes, answer='後世の創作とする説がある',
          credit='・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・史実の再現ではありません\n・図・表：自作',
-         suffix='整理', nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
+         suffix='確かめる', hook_card=False, cta=False, nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
 (R / 'data' / f'short_solo_{slug}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
 print('ok')

@@ -8,4 +8,3 @@ pydantic
 pytest
 jsonschema
 pyyaml
-opencv-python-headless

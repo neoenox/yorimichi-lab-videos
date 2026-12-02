@@ -1,0 +1,191 @@
+{
+ "title": "津波と高潮はどう違う？ 原因と測り方",
+ "head": "津波＝高潮？",
+ "pron": "data/tsunami_surge_pron.json",
+ "art": "assets/tohoku/bg_one.png",
+ "hook": "津波と高潮はどう違う？ いいえ。原因も基準も違います。",
+ "notes": "■ 2026-11-30に気象庁の原文を確認して作った整理です。\n・津波: https://www.jma.go.jp/jma/kishou/know/faq/faq26.html\n  「海底下で発生した地震の断層運動に伴い発生することが多い」「海底面の上下の変化は海水全体を動かし波として広がる」。\n・高潮: https://www.jma.go.jp/jma/kishou/know/typhoon/4-1.html 、https://www.data.jma.go.jp/kaiyou/db/tide/knowledge/tide/takashio.html\n  「台風や発達した低気圧が通過するとき潮位が大きく上昇」「気圧が1hPa低いと海面は約1cm上昇」。\n・警報: https://www.jma.go.jp/jma/kishou/know/bosai/warning_kind.html\n  津波と高潮は発表単位・基準が異なる。機器の違いを書かない（両者とも潮位観測を使う）。\n・使わなかったこと: 「津波は地震だけ」「高潮は台風だけ」「高潮は津波の一種」、具体的な被害統計、注意報の数値の断定。\n・背景はFreeVideoによるAI生成のイメージです。実在の人物や実際の災害ではありません。\n・動画内の図(年表・比較)は自作です。背景の映像は FreeVideo(MiniMax H3)によるAI生成で、イメージです。実際の風景・史実の再現ではありません。\n",
+ "answer": "いいえ。原因も基準も違う",
+ "hook_text": null,
+ "hook_label": null,
+ "credit": "・背景映像: FreeVideoによるAI生成のイメージです。実際の海岸や災害ではありません。\n・人物: AI生成のイメージで実在の人物ではありません。\n・図・表: 自作",
+ "suffix": "確かめる",
+ "hook_card": false,
+ "cta": false,
+ "nolong": true,
+ "nolink": true,
+ "long_id": "qzxzekd5j-I",
+ "long_title": "43_bukka",
+ "scenes": [
+  {
+   "text": "津波と高潮はどう違う？ いいえ。原因も基準も違います。",
+   "big": "津波＝高潮？",
+   "sub": "原因も基準も違う",
+   "src": "気象庁",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.6,
+    "events": [
+     [
+      "問い",
+      "同じ？"
+     ],
+     [
+      "答え",
+      "いいえ"
+     ],
+     [
+      "違い",
+      "原因と基準"
+     ]
+    ]
+   },
+   "vid": "assets/tsunami_surge/fv/clip1.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c4"
+   ]
+  },
+  {
+   "text": "気象庁によると、津波は海底下の地震で海水全体が動き、波として広がります。火山現象なども原因になります。津波注意報では、高いところへ上がり海岸から離れるよう呼びかけられます。",
+   "big": "津波は海底の動き",
+   "sub": "地震が多い",
+   "src": "気象庁",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "主な原因",
+      "海底の地震"
+     ],
+     [
+      "ほか",
+      "火山現象も"
+     ],
+     [
+      "動き",
+      "海水全体"
+     ]
+    ]
+   },
+   "vid": "assets/tsunami_surge/fv/clip2.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "高潮は台風や発達した低気圧で潮位が上がる現象。風が沖から海岸へ吹き寄せ、気圧が1ヘクトパスカル低いと海面は約1センチ上がります。風速が2倍になると上昇は4倍になるとも説明されています。",
+   "big": "高潮は風と気圧",
+   "sub": "吹き寄せと気圧",
+   "src": "気象庁",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "風",
+      "吹き寄せ"
+     ],
+     [
+      "気圧",
+      "1hPaで約1cm"
+     ],
+     [
+      "結果",
+      "潮位上昇"
+     ]
+    ]
+   },
+   "vid": "assets/tsunami_surge/fv/clip3.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "text": "高さの基準も違います。津波は平常潮位との差、高潮は天文潮位との差。注意報の出し方も異なり、高潮は市町村ごと、津波は予報区ごとに発表されます。",
+   "big": "基準も違う",
+   "sub": "注意報も別",
+   "src": "気象庁",
+   "viz": {
+    "type": "timeline",
+    "gap": 2.8,
+    "events": [
+     [
+      "津波",
+      "平常潮位との差"
+     ],
+     [
+      "高潮",
+      "天文潮位との差"
+     ],
+     [
+      "注意報",
+      "運用が別"
+     ]
+    ]
+   },
+   "vid": "assets/tsunami_surge/fv/clip4.mp4",
+   "dim": 0.7,
+   "col": "white",
+   "claim_ids": [
+    "c4"
+   ]
+  },
+  {
+   "text": "",
+   "end": true,
+   "vid": "assets/tsunami_surge/fv/clip5.mp4",
+   "dim": 0.7
+  }
+ ],
+ "tags": [
+  "津波",
+  "高潮",
+  "気象庁",
+  "台風",
+  "地震",
+  "防災",
+  "気象",
+  "Shorts"
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "津波は海底下の地震の断層運動に伴い発生することが多く、火山現象などもある",
+   "source_type": "primary",
+   "source_url": "https://www.jma.go.jp/jma/kishou/know/faq/faq26.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  },
+  {
+   "id": "c2",
+   "statement": "高潮は台風や発達した低気圧の通過時に潮位が上昇する現象",
+   "source_type": "primary",
+   "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/4-1.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  },
+  {
+   "id": "c3",
+   "statement": "気圧が1hPa低いと海面は約1cm上昇する",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/kaiyou/db/tide/knowledge/tide/takashio.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  },
+  {
+   "id": "c4",
+   "statement": "津波と高潮は高さの基準や警報の運用が異なる",
+   "source_type": "primary",
+   "source_url": "https://www.jma.go.jp/jma/kishou/know/bosai/warning_kind.html",
+   "evidence_note": "2026-11-30に本文を確認"
+  }
+ ],
+ "needs_research": [
+  "新体系の高潮情報の実発表例、高潮予報海岸の指定一覧は未確認。答えに影響しない: 制度の詳細は台本に出さない。",
+  "両者を同じ尺度で比較した数値例は未確認。答えに影響しない: 原因と基準の違いだけを扱う。"
+ ]
+}
