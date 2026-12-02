@@ -1168,3 +1168,13 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - **隔離 worktree には git 管理外アセットが無い**: `assets/bgm_maou/` は .gitignore 済み。worktree のまま `pytest tests -q` を走らせると `test_render_source.py` の BGM 2件が `SystemExit: BGM が見つかりません` で失敗する。メイン作業ツリーから `Copy-Item -Recurse -Force` でコピーすると63件 PASS。PR 差分には影響しない。
 - **残存問題**: 追加した5文書のローカルリンク約45件が古いファイル名（`CHANNEL_STRATEGY_20261124.md` / `NICHE_AND_100_IDEAS_20261124.md` / `SHORTS_ANALYTICS_20261120.md` / `kpi_swipe_tracking.md` / `hook_patterns.md` / `research/20261120_channel_performance_28d.md`）を指す。main に実在するのは後継の `docs/CHANNEL_STRATEGY_20261128.md` のみ。同じ古いリンクは main の `KNOWHOW.md` にも既に存在し、PR #30 固有ではない。オーナー判断で今回はマージし、別途一括修正する。
 - 結果: PR #30 は `mergeable=MERGEABLE` / `mergeStateStatus=CLEAN` / Doctor 2ジョブ success。マージは未実施（状態確認のみ）。
+
+## オープンPRが既に main に反映済みか見分ける（PR #37、2026-12-03）
+
+PR head が古くて CONFLICTING でも、中身が既に main に取り込まれていることがある。マージ前に実質差分を確認する。
+
+- **確認方法**: `git diff --stat origin/main origin/<head-branch> -- <PR Files の12ファイル>`。PR #37 では11ファイルが main と完全一致し、残る `docs/KNOWHOW.md` / `docs/SHORTS_PRODUCTION_NOTES.md` は **PR 側が古い**（main 側に115行多い）だけだった。実装（根拠ゲート・予約スクリプト・pytest.ini・回帰テスト・runbook）は既に main にあった。
+- マージ作業ツリーで `git diff --stat origin/main -- .` を見ると「コンフリクトを直した差分」が混ざって実際の PR 差分が分かりにくい。**PR head と main を直接比較する**のが確実。
+- **判断**: マージしても内容が変わらない（空マージになる）なら PR を close し、理由をコメントに残す。今回は `gh pr close 37 --comment "..."` でクローズした（doctor CI は success だったが、マージする価値が無い）。
+- **大きな Markdown を git show で読むときの落とし穴**: `tools.shell` の出力は約50KBで切り詰められる。`git show <ref>:<path>` の結果を途中で受け取ってマージすると、知見セクションを消してしまう（実際に PR #37 の8セクションが「無い」と誤判定した）。`git show <ref>:<path> > <file>` で直接ファイルへ書き出してから全文を読む。切り詰めの有無は「main 側の行数 1171 に対して読み取った内容が410行だった」のような不整合で気付ける。
+- 後始末: 一時 worktree は `git merge --abort` → `git worktree remove <dir>` → 我々が作った一時ブランチだけ `git branch -D`。ユーザーの作業ブランチや未追跡ファイルは触らない。
