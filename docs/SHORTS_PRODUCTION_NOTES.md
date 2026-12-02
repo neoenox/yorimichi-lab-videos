@@ -498,6 +498,12 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 字幕 SRT は 11 ブロックで、ナレーションと1対1（`out/short_proto_yoritomo_zo_subtitles.srt`）。
 8時点（2/6/12/16.5/26/28/36/41秒）の静止画で、図・字幕・資料名の重なりを目視確認した。
 
+## 2026-12-02 追記: Windows の Python と出典取得の実測
+
+- PATH 上の `python` は Microsoft Store のスタブ（`C:\Users\neoen\AppData\Local\Microsoft\WindowsApps\python.exe`）で、`--version` が `Python ` を出して終了コード 1 になる。`shorts_standard.py` は PyYAML を必要とするため、このスタブでは動かない。
+- **Python 3.12.10 を明示パスで使う**: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`（PyYAML 6.0.3 確認済み）。PowerShell では `& "C:\...\python.exe" scripts/shorts_standard.py brief-check ...` の形で呼ぶ。`py` コマンドは未インストール。Python311 フォルダには python.exe が無く、Scripts 配下の CLI のみ。
+- 検索バックエンドが無いときの出典取得: `tools.websearch` は HTTP 402、`agent-reach doctor --json` は出力なし、`mcporter` 未検出。Code Mode の `fetch("https://r.jina.ai/<URL>")` なら NHK 記事と企業公式 PDF の本文を Markdown として取得できた（2026-12-02 実測）。PDF も同じ経路で原文照合できる。
+
 **資料画像の扱い（重要）**
 
 - Wikimedia Commons `File:Minamoto no Yoritomo.jpg`（1584x1974）を使用。ライセンスは `PD-Art` + `PD-old-100-expired`（deathyear=1205）
@@ -1095,3 +1101,9 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - シーンは最大9秒。7シーン構成にしたところ6場面目が11秒で validate.py に弾かれた（`ERROR Scene 6: duration must be 3-9s`）。最後を2つのシーンに分けて解消。
 - 背景は7枚すべて FreeVideo。議事堂は壁面に穹文字、議場の椅子は問題なし。封筒・文書・電卓・街路は文字や標識が出たため、「完全に白い紙」「白紙とペン」「街灯付きベンチ」のように見せたい物だけを書いて再生成した。待機ジョブは `freevideo_api.py outputs` の**8文字の短縮ID**で照合する（フルIDでは一致しない）。
 - 実測: 44.50秒 / 1080x1920 / -14.2 LUFS / -1.4 dBTP。全編デコードは終了コード0。背景7枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、AIレビュー、公開可。アップ・予約は未実施。
+
+## WSTS半導体Short：ドメインWARNと実尺の事前見積もり（2026-12-02）
+
+- `check_short_evidence.py` は `www.wsts.org` と `wsts.tsia.org.tw` を公式ドメイン一覧に持たない。primary でも `公式ドメイン外。一次資料として妥当か人を確認` の WARN が出るが、プレスリリース原文を確認済みなら警告を消すために検査ルールを緩めない。
+- 描画前に実尺を見積もれる。VOICEVOX の `/audio_query` + `/synthesis`（speaker=四国めたんノーマル、speedScale=0.95、intonationScale=1.08、prePhonemeLength=0.1、postPhonemeLength=0.3、24000Hz）で各シーンの wav 長を測り、`合計 + 0.35×シーン数 + 0.25 + 0.6` を足す。193字・6シーンでは 41.38秒＋2.95秒＝44.33秒で、30〜45秒に収まる前に判断できた。確定値は `make_short2.py` の `narration N s` と ffprobe で読む。
+- この台本では読み辞書が空でも kana は自然だった（半導体=ハンドオタイ、AI=エエアイ、WSTS=ダブリュウエスティイエス）。カタカナ指定でアクセントが崩れる例があるため、既定読みが壊れる語だけ辞書に入れる方針を維持。
