@@ -1072,3 +1072,16 @@ v1 の Google AI 動画レビューで採用した字幕2点を、`scripts/gen_s
   - **漢字のまま（辞書に入れない）** → `アワセ'タ/ロオドオリョ'ク/ジンコオデ'_ス` で自然
   - 同じ理由で `失業者: シツギョウシャ` などのカタカナ指定も `シ'ツギョオ/シャ'` とアクセントが割れるため外した。**辞書は「既定の読みが実際に崩れる語」だけに入れる**（この動画では `10月分: ジュウガツブン` の1語だけ残した）。
   - 確認は `audio_query` の kana（`python -c` で各文を照会）と `out/short_<slug>_kana.txt` の両方で行い、`'`（アクセント核）と `/`（句切れ）の位置まで見る。聞こえの指摘は、この kana と実音の両方で直す。
+
+## ボーナス平均Short：to-specのclaim_ids落ちと画像生成の制限（2026-12-02）
+
+slug は `bonus_heikin_2026`。詳細は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。
+
+- **`scripts/shorts_standard.py to-spec` は result.json の `claim_ids` を spec の scenes へコピーしない**。そのまま `check_short_evidence.py` を走らせると全シーンで「断定があるのに claim_ids が無い」となり、終了コード1で止まる。`scripts/gen_bonus_heikin_2026.py` のように、to-spec の後に spec を読み、`claim_ids` / `hook_card=False` / `cta=False` / `tags` / `credit` / `pron` を設定して書き戻す。**result.json を書き換えて to-spec を再実行しても直らない**（コピーする実装が無いため）。
+- 画面上部のタイトルは `make_short2.py` が `font(56)` で中央に1行描くため、長いと左右が切れる。「ボーナス平均44.9万円、誰の平均？ 厚労省の夏季賞与で確かめる」ではみ出した。「厚労省44.9万円、誰の平均？」に短縮して解消。**固有名詞＋数字を先頭に置くルールを優先し、尺の案内は概要欄へ回す**。
+- 視覚指示に「自作のバーグラフを重ねる」と書いても、repo の `make_short2.py` は大見出し・見出しパネル・字幕しか描かない。台本の visual は実際に描かれる要素に合わせて書く（Mode 図を描くなら `draw_scene` を差し替える必要がある）。
+- `image_generate` は403 / 「all codex image accounts are cooling down」で使えず、`gen_image_cdp.py` も CDP 9222 が無く使えなかった。**bsk なら画像を取得できた**: デーモンは Job Object の都合でクライアントから起動できないため、常設ターミナルで `bsk daemon start --foreground` を走らせ、別呼び出しで `BSK_AUTO_START=0 bsk status --json` を確認する。`bsk open https://chatgpt.com/` → `sync --max-tokens 8000` → 入力欄のRefを正規表現で拾う → `fill` → `press Enter` → blob URL を `evaluate` で canvas 経由の data URL にして保存、という流れ。**`sync --max-tokens` が小さいと textbox が observation から切れて Ref が見つからない**。
+- ChatGPT の画像生成は3枚目で利用制限に達し、「16:00まで待つ」と表示された（フリープラン）。4枚目以降は FreeVideo(N3) の AI映像を1本ずつ `freevideo_api.py add` し、完了後に `fetch` して1秒地点を PNG 化して背景に使った。**1本ずつ追加する**こと（まとめて積むと待ち行列で timeout 扱いになる）。
+- FreeVideo のGUIは `E:\FreeVideo\FreeVideo.exe -a` で起動するが、エンジン（127.0.0.1:8188）はランチャーの「Launch FreeVideo」を押さないと起動しない。コマンド起動後20秒で `/queue` が200を返した。
+- **否定語を入れると写ってしまう（再発）**: `no text` / `no people` と書いたプロンプトで、封筒に紋と文字、手紙に手書き文字が出た。作り直しは「完全に無地の白い封筒」「完全に白紙の紙」のように**見せたい物だけ**を書く。抽出した1秒フレームで毎回目視し、採用前に `old/` へ退避してから再生成する。
+- 実測: 42.83秒 / 1080x1920 / -14.0 LUFS / -1.5 dBTP。背景6枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、公開可。アップ・予約は未実施。
