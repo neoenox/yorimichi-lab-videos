@@ -521,6 +521,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
 - **buffett_96 の動画背景（2026-12-02 実測）**: `scripts/freevideo_batch.py` で6本を1本ずつ生成（プロンプト `shorts/buffett_96/freevideo_video_prompts.json`、出力 `assets/buffett_96/video/clip1..6.mp4`）。ffprobe（bundled `tools/ffmpeg/bin/ffprobe.exe`）で全6本が 544x960 / 6.58秒 / h264+aac を確認、MD5 は6本すべて異なる。`scripts/gen_buffett_spec.py` で `data/short_buffett_96.json` を作り、`scenes[].vid` と `claim_ids` を設定、`bg-check` は exit 0。未確認: 連続再生、全編の音声聴取、字幕同期、スマホ可読性、公開可。
 - **buffett_96 の描画と QC（2026-12-02 実測）**: 初回はナレーション 45.4 秒で標準上限超过。事実を落とさず文言を10字短縮（212字→202字）し、43.85秒に収めた。VOICEVOX kana で `CEO` が不自然に読めたため `pron.json` に `CEO: シーイーオー` を追加。上部タイトルが左右に切れたため「バフェット氏が選んだ言葉は『教師』」へ短縮。最終 mp4 は 1080x1920/30fps/43.85秒、全編デコード exit 0、I=-14.2 LUFS、True Peak=-1.5 dBFS。代表5フレーム（0.5/2/12/28/40秒）を目視し、結論カードが無いこと・字幕が2行以内であることを確認。**未確認**: 連続再生、全編の実聴、スマホ実機、公開可。
+- **説明欄の出典URLは自動生成されない**: `make_short2.py` が出す `out/short_<slug>_description.md` は claims の statement とクレジットだけを書き、source_url を書かない。ニュース題材では共通規範 §1.1-7 の日時明示と合わせて、出典URL一覧と「情報はYYYY年M月D日時点」を手で追記する（buffett_96 で実施）。
 
 **資料画像の扱い（重要）**
 
