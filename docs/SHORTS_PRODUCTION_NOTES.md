@@ -1143,3 +1143,11 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - 対処: fixture を元の `needs_review` + 未確認2件へ戻した根拠は [`SHORTS_STANDARD_INTEGRATION.md`](SHORTS_STANDARD_INTEGRATION.md) 6章（「このため `status` は `needs_review` のまま。`ready` にするには人が原文照合する」）。**原文照合の記録が残っていないのに `ready` へ上げるのは標準違反**。
 - 再発防止: 両テストが自分で `status` / `needs_research` を設定する形に直した（fixture の状態に依存しない）。fixture を差し替えても効力が落ちない。tests 59件すべて PASS。
 - 後始末: ready 状態から変換された未追跡ファイル `shorts/sample_edo_map_compare/short_spec.json` は、原文照合が未了で未使用のため、2026-12-02 のオーナー判断で削除した。
+
+## 背景は動画のみ：標準 v1.2（2026-12-02 オーナー判断）
+
+- 固定ルールを改訂（`shorts-standard/README.md` / `PROMPT.md` 項目8 / `CHANGELOG.md` v1.2）: **背景は動画のみ**。静止画を使ってよいのは**説明のためのフリップ**（前景に重ねる資料・図・模式図）だけ。背景レイヤーに静止画を置かない。2026-11-29 版の「AI生成の動画または画像」から静止画を除外した。
+- **AI生成動画から切り出した1フレームも静止画扱い**。WSTS半導体Short・議員定数Short・ボーナス平均Short の背景（`assets/<slug>/art` のPNG）は該当するため、今後は `scenes[].vid` の動画背景へ移行する。
+- 機械検査を追加: `python scripts/shorts_standard.py bg-check data/short_<slug>.json`。`scenes[].vid` が無い場面を ERROR（`end: true` のエンドカードと `scenes[].flip: true` の説明フリップは対象外）。実測: `data/short_wsts_semiconductor_18t.json` は rc=1（Scene 1..にERROR）、`data/short_solo_shitsugyoritsu_2026_10.json`（`vid` あり）は rc=0。
+- 回帰テスト: `tests/test_render_source.py` に3件追加（動画背景OK／静止画背景ERROR／`flip` は許可）。tests 62件すべて PASS。
+- 既存 spec は祖父扱いで描画・公開を維持し、作り直すときに動画背景へ差し替える。継続率への効果は未実測。

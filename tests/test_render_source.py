@@ -1,4 +1,5 @@
 """Short の背景と BGM の選択。外部パッケージ(ytcore)との挙動差を出さないための回帰テスト。"""
+import json
 import sys
 from pathlib import Path
 import pytest
@@ -51,3 +52,31 @@ def test_bgm_none_has_no_track():
 def test_bgm_unknown_name_stops():
     with pytest.raises(SystemExit):
         M.bgm_of({'bgm': 'piano999'})
+
+
+@pytest.fixture
+def spec_file(tmp_path):
+    """レンダラ用 spec を一時ファイルに書く。"""
+    def write(scenes):
+        p = tmp_path / 'short_unit.json'
+        p.write_text(json.dumps({'scenes': scenes}, ensure_ascii=False), encoding='utf-8')
+        return p
+    return write
+
+
+def test_bg_check_accepts_video_background(spec_file):
+    import shorts_standard as S
+    issues = S.bg_check(spec_file([{'vid': 'assets/x/fv/clip1.mp4'}, {'end': True}]))
+    assert [m for lv, m in issues if lv == 'ERROR'] == []
+
+
+def test_bg_check_rejects_still_background(spec_file):
+    import shorts_standard as S
+    issues = S.bg_check(spec_file([{'art': 'assets/x/art/bg.png'}]))
+    assert any('vid' in m for lv, m in issues if lv == 'ERROR')
+
+
+def test_bg_check_allows_explanatory_flip(spec_file):
+    import shorts_standard as S
+    issues = S.bg_check(spec_file([{'art': 'assets/x/art/fig.png', 'flip': True}, {'end': True}]))
+    assert [m for lv, m in issues if lv == 'ERROR'] == []
