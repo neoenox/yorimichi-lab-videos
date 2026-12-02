@@ -517,6 +517,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - クリップボードの読み取りはブラウザで拒否される。URL を知るには、ボタンを押す前に `navigator.clipboard.writeText` を差し替えて引数を `window` に記録し、押した後に読む方法を使った。
 - GUI の「〇〇をダウンロード」ボタンは押しても進捗が出なかった（要ログインの可能性。未確認）。上の URL 直接取得で代替した。
 - モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
+- **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
 
 **資料画像の扱い（重要）**
 
