@@ -116,6 +116,7 @@ class CheckTests(unittest.TestCase):
     def test_needs_research_cannot_be_ready(self):
         data = sample()
         data['status'] = 'ready'
+        data['needs_research'] = ['この検査用の未確認項目（原文照合は未実施）']
         ok, issues = S.check_data(data)
         self.assertTrue(any('Research incomplete' in m for m in errors(issues)))
 
@@ -156,7 +157,14 @@ class BriefTests(unittest.TestCase):
 
 class ToSpecTests(unittest.TestCase):
     def test_cli_refuses_needs_review(self):
-        p = run_cli('to-spec', str(SAMPLE))
+        # サンプルの status に依存しない（fixture が ready に書き換わっても効力を失わない）
+        data = sample()
+        data['status'] = 'needs_review'
+        data['needs_research'] = ['この検査用の未確認項目（原文照合は未実施）']
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'pending.json'
+            src.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+            p = run_cli('to-spec', str(src), '--slug', 'unit_test', '--out', str(Path(tmp) / 'spec.json'))
         self.assertNotEqual(p.returncode, 0)
         self.assertIn('needs_review', p.stdout + p.stderr)
 

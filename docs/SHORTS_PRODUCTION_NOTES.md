@@ -1131,3 +1131,15 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - **BGM**: `make_short.py` が `assets/bgm_maou/maou_bgm_piano12.mp3` を直書きし、`spec['bgm']` の曲名を無視していた（`solo_sunset_v9` は実行時に BGM 辞書を差し替えて回避していた）。`bgm_of(spec)` が `channel.toml` の `[bgm] file`（既定曲）/`dir`+`pattern`（曲名 `piano41` など）を読むようにした。存在しない曲名は SystemExit。概要欄の音楽クレジットも同じ値になる。既存 spec 516件すべてが解決できることを確認済み。
 - 回帰テスト: `tests/test_render_source.py`（背景の選択と BGM 解決、6件）。
 - **未実施**: `build_*.py` の ytcore 利用の全廃（`build_shitsugyoritsu_2026_10.py` は公開済みフレームとの同一性を保つため ytcore のまま）、`exec` 差し替えスクリプトの整理、`hook_card` の既定値（repo `False` / ytcore `True`）の統一。
+- **ffmpeg の場所は `make_short.ff()` に一本化**: `tools/ffmpeg/bin` → 環境変数 → PATH の順。従来 `render()` / `mix()` は素の `'ffmpeg'` を呼んでおり、PATH に ffmpeg が無い環境（`build_*.py` が毎回 PATH を足していた理由）では描画が落ちた。実測: PATH に無い状態でも `render()` が mp4 を出力。
+- **描画の例外時に ffmpeg を残さない**: `render()` のループ〜stdin close を `try/finally` で囲み、`finally` で `proc.stdin.close()` → `proc.wait()` → `_close_videos()`。実測: `draw_scene` を例外に差し替えて `render()` を回すと `RuntimeError` が伝播し、残プロセス0。正常系も0.15秒の描画で mp4 を出力し残プロセス0。
+
+## 標準ゲートの効力が fixture の書き換えで消えた件（2026-12-02）
+
+`tests/test_shorts_standard.py` の2件（`test_needs_research_cannot_be_ready` / `test_cli_refuses_needs_review`）が落ちていた。原因は検査側の緩和ではなく、**サンプル `shorts/sample_edo_map_compare/result.json` が `status: ready` に書き換えられ、`needs_research` が空にされていた**こと（12-01 15:19 の変更）。
+
+- ゲート自体は生きていた（実測）: ready + `needs_research` あり → `check` が `ERROR Research incomplete: status must be needs_review`。`status=needs_review` の JSON は `to-spec` が `rc=1` で「中止: status=needs_review」を出して拒否。
+- 壊れたのはテストの前提: どちらも fixture の `status` / `needs_research` を前提にしていたため、fixture を ready にすると**ゲート検証そのものが黙って無効化**された。
+- 対処: fixture を元の `needs_review` + 未確認2件へ戻した根拠は [`SHORTS_STANDARD_INTEGRATION.md`](SHORTS_STANDARD_INTEGRATION.md) 6章（「このため `status` は `needs_review` のまま。`ready` にするには人が原文照合する」）。**原文照合の記録が残っていないのに `ready` へ上げるのは標準違反**。
+- 再発防止: 両テストが自分で `status` / `needs_research` を設定する形に直した（fixture の状態に依存しない）。fixture を差し替えても効力が落ちない。tests 59件すべて PASS。
+- 取り残し: 12-02 16:40 に作られた `shorts/sample_edo_map_compare/short_spec.json`（ready 状態から変換された未追跡ファイル）が残っている。未使用なら削除、使うなら先に原文照合の記録を残す。

@@ -17,7 +17,7 @@
 2026-12-02のボーナス平均Short（`bonus_heikin_2026`）の出典・制作・確認範囲は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。`to-spec` が `claim_ids` を写さないこと、ChatGPT画像生成の利用制限とbskでの画像取得、FreeVideoの文字混入時の作り直しは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 2026-12-02の議員定数Short（`giin_teisu_31`）の出典・制作・確認範囲は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。異体字の読み間違い、実尺が45秒を超えた時の詰め方は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 2026-12-02の当日ニュースからショーツ候補4件（半導体市場1.8兆ドル／消費者態度指数34.5／エゾシカ100万頭超／最高裁の記録提供命令）を選定。一次資料の確認状況・既出除外・未確認事項は [`research/20261202_news_topic_candidates.md`](research/20261202_news_topic_candidates.md)。エゾシカと最高裁は一次資料未確認のため制作前にもう一度照合する。
-描画エンジン `scripts/make_short2.py` と外部 `ytcore` の挙動差（`vid` の動画背景・BGM曲名）は 2026-12-02 に repo 側へ吸収した。実測と残る差分は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+描画エンジン `scripts/make_short2.py` と外部 `ytcore` の挙動差（`vid` の動画背景・BGM曲名）は 2026-12-02 に repo 側へ吸収した。同日、標準ゲートが fixture の書き換え（`needs_research` を空にして `ready` 化）で黙って無効化されていた件も修復。**`ready` に上げる前に原文照合の記録を残す**。実測・未実施範囲は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名2節。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 

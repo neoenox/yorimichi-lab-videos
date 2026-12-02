@@ -2,12 +2,12 @@
 usage: python scripts/make_short2.py <slug>     # data/short_<slug>.json から out/short_<slug>.mp4, _subtitles.srt, _description.md
 spec: title, long_id, long_title, pron(JSON), hook, notes, art, bgm, scenes[{text,big,sub,src,art,vid,col}]。最後の場面は end:true（本動画のタイトルと誘導を出す）。
 ナレーションの数字・限定は長尺の台本（docs/themes/*/09_script_v2.md）と一致させる。VOICEVOXが 127.0.0.1:50021 で動いていること。"""
-import json, os, shutil, subprocess, sys
+import json, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_short as M
-from make_short import ROOT, W, H, FPS, GOLD, WHITE, DIM, font, wrap, panel, synth, display, chunks, mix, bgm_of
+from make_short import ROOT, W, H, FPS, GOLD, WHITE, DIM, font, wrap, panel, synth, display, chunks, mix, bgm_of, ff
 import rich_text as rich
 
 COLS = M.COL
@@ -33,14 +33,6 @@ def bg(path, zoom, dim=0.55, fit=1.12):
 _VID = {}
 
 
-def _ff(name):
-    """ffmpeg / ffprobe の場所。同梱の tools/ffmpeg/bin → 環境変数 → PATH の順に探す（外部パッケージに依存しない）。"""
-    bundled = ROOT / 'tools' / 'ffmpeg' / 'bin' / (name + ('.exe' if sys.platform == 'win32' else ''))
-    if bundled.is_file():
-        return str(bundled)
-    return os.environ.get(name.upper()) or shutil.which(name) or name
-
-
 def _close_videos():
     """動画背景の ffmpeg を全部回収する（場面ごとに1本起動している）。"""
     for p in _VID.values():
@@ -62,13 +54,13 @@ def vid_frame(path, dim, key, dur):
     k = (path, key)
     if k not in _VID:
         src = ROOT / path
-        L = float(subprocess.check_output([_ff('ffprobe'), '-v', 'error', '-select_streams', 'v:0',
+        L = float(subprocess.check_output([ff('ffprobe'), '-v', 'error', '-select_streams', 'v:0',
                                            '-show_entries', 'stream=duration', '-of', 'csv=p=0', str(src)]).decode().split()[0])
         f = max(1.0, (dur + 0.1) / L)   # 少し長めに伸ばし、最後のフレームは tpad で保持（足りなくならないように）
         vf = (f'setpts={f:.4f}*PTS,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,tpad=stop_mode=clone:stop_duration=2,'
               f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},'
               f'lutrgb=r=val*{dim}:g=val*{dim}:b=val*{dim}')
-        _VID[k] = subprocess.Popen([_ff('ffmpeg'), '-v', 'error', '-i', str(src), '-an', '-vf', vf,
+        _VID[k] = subprocess.Popen([ff('ffmpeg'), '-v', 'error', '-i', str(src), '-an', '-vf', vf,
                                     '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], stdout=subprocess.PIPE)
     buf = _VID[k].stdout.read(W * H * 3)
     if len(buf) != W * H * 3:
@@ -166,32 +158,38 @@ def render(spec, segs, total, out_mp4, slug):
             cks.append((t0, t0 + dur * w / tot, c)); t0 += dur * w / tot
     st = lambda t: (lambda ms: f'{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}')(round(t * 1000))
     (ROOT / 'out' / f'short_{slug}_subtitles.srt').write_text('\n\n'.join(f'{i + 1}\n{st(a)} --> {st(b)}\n{c}' for i, (a, b, c) in enumerate(cks)) + '\n', encoding='utf8')
-    proc = subprocess.Popen(['ffmpeg', '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
+    proc = subprocess.Popen([ff(), '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', str(out_mp4)], stdin=subprocess.PIPE)
-    for fi in range(n):
-        t = fi / FPS
-        seg = next((s for s in segs if s['start'] - 0.2 <= t < s['end'] + 0.35), segs[-1] if t >= segs[-1]['end'] else segs[0])
-        sc = spec['scenes'][seg['i']]
-        k = t - (seg['start'] - 0.2); a = min(1.0, max(0.0, k / 0.35))
-        ratio = min(1.0, k / max(1.0, seg['end'] - seg['start']))
-        im = background(spec, sc, seg, ratio)
-        draw_scene(im, sc, spec, a)
-        if spec.get('hook_card', False):
-            draw_hook(im, spec, t)
-        ck = next((c for c in cks if c[0] <= t < c[1]), None)
-        if ck and not (spec.get('hook_card', False) and spec.get('answer') and t < 1.75):   # 結論カードと字幕が同じことを二重に言わないようにする
-            d = ImageDraw.Draw(im, 'RGBA')
-            lns = wrap(d, ck[2], font(60), 880)
-            nh = len(lns) * 84
-            h = nh + 46
-            y0 = 1540 - h
-            d.rounded_rectangle((50, y0, 960, 1540), 16, fill=(7, 24, 36, 225))
-            y = y0 + (h - nh) // 2 + 42
-            for ln in lns:
-                rich.draw_center(d, 505, y - 42, ln, font(60), (255, 252, 239, 255), (255, 208, 122)); y += 84
-        proc.stdin.write(im.convert('RGB').tobytes())
-    proc.stdin.close(); proc.wait()
-    _close_videos()
+    try:
+        for fi in range(n):
+            t = fi / FPS
+            seg = next((s for s in segs if s['start'] - 0.2 <= t < s['end'] + 0.35), segs[-1] if t >= segs[-1]['end'] else segs[0])
+            sc = spec['scenes'][seg['i']]
+            k = t - (seg['start'] - 0.2); a = min(1.0, max(0.0, k / 0.35))
+            ratio = min(1.0, k / max(1.0, seg['end'] - seg['start']))
+            im = background(spec, sc, seg, ratio)
+            draw_scene(im, sc, spec, a)
+            if spec.get('hook_card', False):
+                draw_hook(im, spec, t)
+            ck = next((c for c in cks if c[0] <= t < c[1]), None)
+            if ck and not (spec.get('hook_card', False) and spec.get('answer') and t < 1.75):   # 結論カードと字幕が同じことを二重に言わないようにする
+                d = ImageDraw.Draw(im, 'RGBA')
+                lns = wrap(d, ck[2], font(60), 880)
+                nh = len(lns) * 84
+                h = nh + 46
+                y0 = 1540 - h
+                d.rounded_rectangle((50, y0, 960, 1540), 16, fill=(7, 24, 36, 225))
+                y = y0 + (h - nh) // 2 + 42
+                for ln in lns:
+                    rich.draw_center(d, 505, y - 42, ln, font(60), (255, 252, 239, 255), (255, 208, 122)); y += 84
+            proc.stdin.write(im.convert('RGB').tobytes())
+    finally:
+        try:
+            proc.stdin.close()   # 例外で止まっても ffmpeg と mp4 を作る過程を残さない
+        except OSError:
+            pass
+        proc.wait()
+        _close_videos()
 
 
 def description(spec):

@@ -2,7 +2,7 @@
 usage: python scripts/make_short.py drain      # 音声→画面→mp4 -> out/short_drain.mp4, _subtitles.srt, _description.md
 台本・画面は SHORTS['drain'] に書く。ナレーションの数字・限定は、長尺の台本（docs/themes/20261017_drain/09_script_v2.md）と一致させる。
 VOICEVOX(四国めたん)が 127.0.0.1:50021 で動いていること。"""
-import json, math, re, subprocess, sys, wave
+import json, math, os, re, shutil, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -17,6 +17,14 @@ ORG = (255, 150, 90); BLUE = (120, 190, 255); EDGE = (176, 153, 100)
 COL = dict(gold=GOLD, white=WHITE, dim=DIM, org=ORG, blue=BLUE)
 
 _CFG = None
+
+
+def ff(name='ffmpeg'):
+    """ffmpeg / ffprobe の場所。同梱の tools/ffmpeg/bin → 環境変数 → PATH の順に探す。"""
+    bundled = ROOT / 'tools' / 'ffmpeg' / 'bin' / (name + ('.exe' if sys.platform == 'win32' else ''))
+    if bundled.is_file():
+        return str(bundled)
+    return os.environ.get(name.upper()) or shutil.which(name) or name
 
 
 def channel_cfg():
@@ -301,7 +309,7 @@ def render(spec, segs, total, work, out_mp4):
     for i, (a, b, c, _) in enumerate(cks):
         srt.append(f'{i + 1}\n{st(a)} --> {st(b)}\n{c}')
     (ROOT / 'out' / 'short_drain_subtitles.srt').write_text('\n\n'.join(srt) + '\n', encoding='utf8')
-    proc = subprocess.Popen(['ffmpeg', '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
+    proc = subprocess.Popen([ff(), '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
                              '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(out_mp4)], stdin=subprocess.PIPE)
     for fi in range(n):
         t = fi / FPS
@@ -333,14 +341,14 @@ def mix(spec, work, total, out_mp4, final):
     bgm, _credit = bgm_of(spec)
     if bgm is None:
         # BGMなし（TikTok用）。ナレーションだけを -14 LUFS にそろえる。
-        subprocess.run(['ffmpeg', '-y', '-v', 'warning', '-i', str(out_mp4), '-i', narration,
+        subprocess.run([ff(), '-y', '-v', 'warning', '-i', str(out_mp4), '-i', narration,
                         '-filter_complex', '[1:a]aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=7[a]',
                         '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(final)], check=True)
         return
     fc = ('[1:a]aresample=48000,volume=0.30,afade=t=in:d=1,afade=t=out:st=%.2f:d=1.5[b];[2:a]aresample=48000,asplit=2[n1][n2];'
           '[b][n1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[bd];[bd][n2]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7[a]') % (total - 1.5)
-    subprocess.run(['ffmpeg', '-y', '-v', 'warning', '-i', str(out_mp4), '-stream_loop', '-1', '-i', str(bgm), '-i', narration,
+    subprocess.run([ff(), '-y', '-v', 'warning', '-i', str(out_mp4), '-stream_loop', '-1', '-i', str(bgm), '-i', narration,
                     '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(final)], check=True)
 
 
