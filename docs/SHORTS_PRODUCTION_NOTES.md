@@ -519,6 +519,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
 - **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
 - **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
+- **buffett_96 の動画背景（2026-12-02 実測）**: `scripts/freevideo_batch.py` で6本を1本ずつ生成（プロンプト `shorts/buffett_96/freevideo_video_prompts.json`、出力 `assets/buffett_96/video/clip1..6.mp4`）。ffprobe（bundled `tools/ffmpeg/bin/ffprobe.exe`）で全6本が 544x960 / 6.58秒 / h264+aac を確認、MD5 は6本すべて異なる。`scripts/gen_buffett_spec.py` で `data/short_buffett_96.json` を作り、`scenes[].vid` と `claim_ids` を設定、`bg-check` は exit 0。未確認: 連続再生、全編の音声聴取、字幕同期、スマホ可読性、公開可。
 
 **資料画像の扱い（重要）**
 
