@@ -1136,10 +1136,10 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 
 ## 標準ゲートの効力が fixture の書き換えで消えた件（2026-12-02）
 
-`tests/test_shorts_standard.py` の2件（`test_needs_research_cannot_be_ready` / `test_cli_refuses_needs_review`）が落ちていた。原因は検査側の緩和ではなく、**サンプル `shorts/sample_edo_map_compare/result.json` が `status: ready` に書き換えられ、`needs_research` が空にされていた**こと（12-01 15:19 の変更）。
+`tests/test_shorts_standard.py` の2件（`test_needs_research_cannot_be_ready` / `test_cli_refuses_needs_review`）が落ちていた。原因は検査側の緩和ではなく、**サンプル `shorts/sample_edo_map_compare/result.json` が作業ツリー上で未コミットのまま `status: ready` に書き換えられ、`needs_research` が空にされていた**こと（コミット履歴にこの変更は無い。ファイルの最終更新時刻は 12-01 15:19。**変更者は特定していない**）。
 
 - ゲート自体は生きていた（実測）: ready + `needs_research` あり → `check` が `ERROR Research incomplete: status must be needs_review`。`status=needs_review` の JSON は `to-spec` が `rc=1` で「中止: status=needs_review」を出して拒否。
 - 壊れたのはテストの前提: どちらも fixture の `status` / `needs_research` を前提にしていたため、fixture を ready にすると**ゲート検証そのものが黙って無効化**された。
 - 対処: fixture を元の `needs_review` + 未確認2件へ戻した根拠は [`SHORTS_STANDARD_INTEGRATION.md`](SHORTS_STANDARD_INTEGRATION.md) 6章（「このため `status` は `needs_review` のまま。`ready` にするには人が原文照合する」）。**原文照合の記録が残っていないのに `ready` へ上げるのは標準違反**。
 - 再発防止: 両テストが自分で `status` / `needs_research` を設定する形に直した（fixture の状態に依存しない）。fixture を差し替えても効力が落ちない。tests 59件すべて PASS。
-- 取り残し: 12-02 16:40 に作られた `shorts/sample_edo_map_compare/short_spec.json`（ready 状態から変換された未追跡ファイル）が残っている。未使用なら削除、使うなら先に原文照合の記録を残す。
+- 後始末: ready 状態から変換された未追跡ファイル `shorts/sample_edo_map_compare/short_spec.json` は、原文照合が未了で未使用のため、2026-12-02 のオーナー判断で削除した。
