@@ -1,7 +1,8 @@
 # ノウハウの入口（まずこれを読む）
 
-更新日: 2026-12-03。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+更新日: 2026-12-03（追記あり）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
+オープンPRが既に main に反映済みか見分ける方法と、git show の出力切り詰めで知見を消しかけた件（2026-12-03、PR #37）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 古い PR ブランチを force push なしで修復した手順と、CI の paths 触发・pre-commit の誤検知・worktree の git 管理外アセット（2026-12-03、PR #30）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「古い PR ブランチの修復」節。
 2026-11-28の4本（冬至の日の出／江戸の年越しそば／日本一高い山と低い山／風邪と入浴）: 一次資料の確認記録は [`research/20261128_solo_winter_sunrise_sources.md`](research/20261128_solo_winter_sunrise_sources.md)、[`...edo_soba_sources.md`](research/20261128_solo_edo_soba_sources.md)、[`...mountain_extremes_sources.md`](research/20261128_solo_mountain_extremes_sources.md)、[`...cold_bath_sources.md`](research/20261128_solo_cold_bath_sources.md)。いずれも冒頭クリップにAI生成の女性を配置。
 4本の採否・尺・動画ID・予約枠・未確認の範囲は [`research/20261128_four_shorts_production.md`](research/20261128_four_shorts_production.md)。
