@@ -518,6 +518,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - GUI の「〇〇をダウンロード」ボタンは押しても進捗が出なかった（要ログインの可能性。未確認）。上の URL 直接取得で代替した。
 - モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
 - **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
+- **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
 
 **資料画像の扱い（重要）**
 
