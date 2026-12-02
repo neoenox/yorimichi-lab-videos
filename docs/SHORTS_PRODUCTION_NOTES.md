@@ -504,6 +504,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - **Python 3.12.10 を明示パスで使う**: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`（PyYAML 6.0.3 確認済み）。PowerShell では `& "C:\...\python.exe" scripts/shorts_standard.py brief-check ...` の形で呼ぶ。`py` コマンドは未インストール。Python311 フォルダには python.exe が無く、Scripts 配下の CLI のみ。
 - 検索バックエンドが無いときの出典取得: `tools.websearch` は HTTP 402、`agent-reach doctor --json` は出力なし、`mcporter` 未検出。Code Mode の `fetch("https://r.jina.ai/<URL>")` なら NHK 記事と企業公式 PDF の本文を Markdown として取得できた（2026-12-02 実測）。PDF も同じ経路で原文照合できる。
 - **画像生成は OpenRouter クレジット依存**: 2026-12-02 に `tools.generate_image` を6並列で呼んだところ、全件が `Insufficient credits. Add more using https://openrouter.ai/settings/credits` で失敗した（モデル `openrouter/microsoft/mai-image-2.7-flash`）。失敗時はファイルが作られないので、成功を前提に `art_map.json` を書かない。再試行はユーザーがクレジットを補充してから。失敗ジョブの再リクエストは不要。
+- **OpenRouter は手順書の指定ではない**: 上のモデルはハーネス側の `tools.generate_image` 既定値で、エージェントがモデルを選んだわけではない（ツールの規則で明示指定は禁止）。リポジトリの画像生成ルートは `docs/KNOWHOW.md` の通り `scripts/gen_image_cdp.py`（Chrome CDP 9222＋ChatGPT ログイン）で、bsk 版は非推奨。2026-12-02 時点で CDP 9222 は停止中、`scripts/freevideo_api.py` / `gen_image_cdp.py` / `codex_art.py` は存在する。**画像生成の前に KNOWHOW.md のルートを確認すること**。
 
 **資料画像の扱い（重要）**
 
