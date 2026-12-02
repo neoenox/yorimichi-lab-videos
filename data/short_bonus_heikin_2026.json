@@ -1,0 +1,110 @@
+{
+ "title": "厚労省44.9万円、誰の平均？",
+ "hook": "ボーナス平均44.9万円。でも、この数字は賞与を出した会社だけの平均です。",
+ "notes": "・厚生労働省が2026年11月6日に公表した毎月勤労統計調査2026年9月分結果速報の特別集計で、2026年夏季賞与の賞与支給事業所における労働者一人平均は448,765円、前年比5.3%増（2025年は426,337円）。\n・同じ集計で、賞与を支給した事業所の割合(B)は74%、支給事業所に雇われる労働者の割合(C)は85.1%。全事業所における労働者一人平均賞与額は381,899円で、(A)より低い。\n・同じ集計で、事業所規模30人以上の(A)は522,724円、支給事業所割合(B)は91.3%。産業別(A)は電気・ガス業973,325円、飲食サービス業等81,647円。",
+ "refs": [
+  "厚生労働省が2026年11月6日に公表した毎月勤労統計調査2026年9月分結果速報の特別集計で、2026年夏季賞与の賞与支給事業所における労働者一人平均は448,765円、前年比5.3%増（2025年は426,337円）。 — https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/2609p.html",
+  "同じ集計で、賞与を支給した事業所の割合(B)は74%、支給事業所に雇われる労働者の割合(C)は85.1%。全事業所における労働者一人平均賞与額は381,899円で、(A)より低い。 — https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/xls/2026kakishoyo.xlsx",
+  "同じ集計で、事業所規模30人以上の(A)は522,724円、支給事業所割合(B)は91.3%。産業別(A)は電気・ガス業973,325円、飲食サービス業等81,647円。 — https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/xls/2026kakishoyo.xlsx"
+ ],
+ "pron": "shorts/bonus_heikin_2026/pron.json",
+ "art": "assets/bonus_heikin_2026/art.png",
+ "scenes": [
+  {
+   "text": "平均44.9万円、誰の平均？",
+   "big": "平均44.9万円",
+   "sub": "誰の平均？",
+   "art": "assets/bonus_heikin_2026/art/clip1.png",
+   "claim_ids": [
+    "c_avg"
+   ]
+  },
+  {
+   "text": "答えは、賞与を出した会社に雇われた人の平均です。",
+   "big": "出した会社の",
+   "sub": "人の平均",
+   "art": "assets/bonus_heikin_2026/art/clip2.png",
+   "claim_ids": [
+    "c_avg",
+    "c_coverage"
+   ]
+  },
+  {
+   "text": "厚生労働省が2026年11月6日に公表した夏季賞与の集計です。",
+   "big": "2026年11月6日公表",
+   "sub": "夏季賞与の集計",
+   "art": "assets/bonus_heikin_2026/art/clip3.png",
+   "claim_ids": [
+    "c_avg"
+   ]
+  },
+  {
+   "text": "賞与を出した事業所は全体の74%。全事業所の労働者で割り直すと、一人38.2万円になります。",
+   "big": "支給は74%",
+   "sub": "全社平均38.2万",
+   "art": "assets/bonus_heikin_2026/art/clip4.png",
+   "claim_ids": [
+    "c_coverage"
+   ]
+  },
+  {
+   "text": "会社の規模でも差が出ます。30人以上の事業所は52.3万円でした。",
+   "big": "30人以上は",
+   "sub": "52.3万円",
+   "art": "assets/bonus_heikin_2026/art/clip5.png",
+   "claim_ids": [
+    "c_size"
+   ]
+  },
+  {
+   "text": "44.9万円は、賞与を出した会社に雇われた人の平均です。全員の平均ではありません。",
+   "big": "出した会社の平均",
+   "sub": "全員の平均ではない",
+   "art": "assets/bonus_heikin_2026/art/clip6.png",
+   "claim_ids": [
+    "c_avg",
+    "c_coverage"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_avg",
+   "statement": "厚生労働省が2026年11月6日に公表した毎月勤労統計調査2026年9月分結果速報の特別集計で、2026年夏季賞与の賞与支給事業所における労働者一人平均は448,765円、前年比5.3%増（2025年は426,337円）。",
+   "source_type": "primary",
+   "source_url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/2609p.html",
+   "evidence_note": "2026年12月1日に厚労省の結果速報ページを開き、公表日2026年11月6日と特別集計『2026年夏季賞与（一人平均）』のExcelリンクを確認。Excelの『賞与２』シート調査産業計(A)448765・前年比5.3、(A)の定義注釈（賞与を支給した事業所の全常用労働者の一人平均）を確認した。"
+  },
+  {
+   "id": "c_coverage",
+   "statement": "同じ集計で、賞与を支給した事業所の割合(B)は74%、支給事業所に雇われる労働者の割合(C)は85.1%。全事業所における労働者一人平均賞与額は381,899円で、(A)より低い。",
+   "source_type": "primary",
+   "source_url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/xls/2026kakishoyo.xlsx",
+   "evidence_note": "同Excel『賞与２』シートの(B)74・(C)85.1、参考列(A)×(C)381899とその注釈（全事業所における労働者一人平均賞与額）を2026年12月1日に確認。38.2万円への丸めは画面のみで使用。"
+  },
+  {
+   "id": "c_size",
+   "statement": "同じ集計で、事業所規模30人以上の(A)は522,724円、支給事業所割合(B)は91.3%。産業別(A)は電気・ガス業973,325円、飲食サービス業等81,647円。",
+   "source_type": "primary",
+   "source_url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2609p/xls/2026kakishoyo.xlsx",
+   "evidence_note": "同Excel『賞与２』シートの事業所規模30人以上行(A)522724・(B)91.3、電気・ガス業973325、飲食サービス業等81647を2026年12月1日に確認。52.3万円への丸めは画面のみで使用。"
+  }
+ ],
+ "needs_research": [],
+ "hook_card": false,
+ "nolong": false,
+ "nolink": true,
+ "tags": [
+  "ボーナス",
+  "夏季賞与",
+  "厚生労働省",
+  "毎月勤労統計",
+  "平均値",
+  "統計",
+  "雑学",
+  "Shorts"
+ ],
+ "credit": "・背景画像：ChatGPT(OpenAI)によるAI生成画像。イメージです。実際の風景・人物の写真ではありません\n・人物はAI生成のイメージで実在の人物ではない\n・図・表：自作（厚生労働省の公表値に基づく）"
+}

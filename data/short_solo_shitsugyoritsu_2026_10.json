@@ -1,0 +1,163 @@
+{
+ "title": "完全失業率2.4%、数えていない人がいます",
+ "head": "失業率2.4%の数え方",
+ "hook": "失業率2.4%の「失業者」。その中に、仕事を探していない人は入りません。",
+ "answer": "仕事を探すのをやめた人は、失業者に入りません",
+ "pron": "data/shitsugyoritsu_2026_10_pron.json",
+ "art": "assets/tohoku/bg_one.png",
+ "notes": "■ 2026年12月1日に総務省・統計局のページを取得して原文を確認した整理です。\n・労働力調査（基本集計）2026年（令和8年）10月分（2026年12月1日公表）: https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html\n   就業者数6900万人（前年同月比35万人増）、完全失業者数169万人（同14万人減）、完全失業率（季節調整値）2.4%（前月と同じ）。\n・総務省 報道発表（令和8年12月1日）: https://www.soumu.go.jp/menu_news/s-news/01toukei04_01000309.html\n・統計局 統計FAQ 16A-Q01「完全失業者数及び完全失業率」: https://www.stat.go.jp/library/faq/faq16/faq16a01.html\n   完全失業者＝仕事に就くことが可能で、ハローワークに申し込むなど積極的に仕事を探していた者。完全失業率＝労働力人口（15歳以上の就業者および完全失業者）に占める完全失業者の割合。季節調整値と原数値がある。\n・言い過ぎを避けた点: 率は季節調整値であることを画面に出した。失業率の高低は評価していない。\n・扱わなかった点: 非労働力人口の人数・内訳、求職をやめた理由、有効求人倍率（厚生労働省の別調査）。\n・未確認: 労働力調査は標本調査による推計で誤差がある。個々の値の誤差幅は本動画では示していない。\n",
+ "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・人物の映像ではありません\n・人物はAI生成のイメージで実在の人物ではない\n・図・表：自作",
+ "hook_card": false,
+ "cta": false,
+ "nolong": false,
+ "nolink": true,
+ "tags": [
+  "完全失業率",
+  "労働力調査",
+  "総務省",
+  "統計",
+  "雇用",
+  "雑学",
+  "Shorts"
+ ],
+ "claims": [
+  {
+   "id": "c_rate",
+   "statement": "2026年12月1日に公表された労働力調査（2026年10月分）で、完全失業率（季節調整値）は2.4%で前月と同じ。完全失業者数は169万人（前年同月比14万人減）、就業者数は6900万人（同35万人増）。",
+   "source_type": "primary",
+   "source_url": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+   "evidence_note": "2026年12月1日に統計局「労働力調査（基本集計）2026年10月分結果」を取得し、ポイント欄の3数値と公表日を確認。率は同日のNHK報道とも一致。"
+  },
+  {
+   "id": "c_def",
+   "statement": "完全失業者とは、調査期間中に収入を伴う仕事を少しもしなかった15歳以上の者のうち、仕事に就くことが可能で、かつ、ハローワークに申し込むなどして積極的に仕事を探していた者。",
+   "source_type": "primary",
+   "source_url": "https://www.stat.go.jp/library/faq/faq16/faq16a01.html",
+   "evidence_note": "統計局 統計FAQ 16A-Q01（最終更新 令和8年7月31日）を2026年12月1日に取得し、定義を確認。JILPTの3要件とも一致。"
+  },
+  {
+   "id": "c_denominator",
+   "statement": "完全失業率は労働力人口に占める完全失業者の割合で、労働力人口は15歳以上の就業者および完全失業者。季節調整値と原数値がある。",
+   "source_type": "primary",
+   "source_url": "https://www.stat.go.jp/library/faq/faq16/faq16a01.html",
+   "evidence_note": "同FAQの「完全失業率とは、労働力人口（15歳以上の就業者及び完全失業者）に占める完全失業者の割合」を確認。分母の構成はこの記述の範囲で扱う。"
+  },
+  {
+   "id": "c_excluded",
+   "statement": "仕事を探していない人は就業者にも完全失業者にも当たらないため、労働力人口（率の分母）に含まれない。",
+   "source_type": "primary",
+   "source_url": "https://www.stat.go.jp/library/faq/faq16/faq16a01.html",
+   "evidence_note": "同FAQの労働力人口の定義（就業者＋完全失業者）と完全失業者の要件から直接読み取れる範囲。非労働力人口の人数は扱わない。"
+  }
+ ],
+ "needs_research": [
+  "労働力調査は標本調査による推計で誤差がある。個々の値の誤差幅は示していない。答えに影響しない: 率も人数も「推計値」として出典どおりに示し、断定を強めていない。",
+  "非労働力人口の人数・内訳と、求職をやめた理由は未取得。答えに影響しない: 動画は定義と分母の範囲だけを述べ、件数や理由には触れていない。",
+  "季節調整値と原数値で値が異なる点は、原数値を画面に出していない。答えに影響しない: 字幕に「季節調整値」と明記し、原数値と混同させていない。"
+ ],
+ "scenes": [
+  {
+   "text": "失業率2.4%、数えたのはだれ？",
+   "big": "失業率2.4%",
+   "sub": "数えたのは？",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip1.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_rate"
+   ]
+  },
+  {
+   "text": "仕事を探すのをやめた人は、失業者に入りません。",
+   "big": "探すのをやめた人は",
+   "sub": "失業者に入らない",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip2.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_def",
+    "c_excluded"
+   ],
+   "src": "統計局 統計FAQ",
+   "col": "white"
+  },
+  {
+   "text": "きょう発表された10月分、完全失業率は2.4%です。",
+   "big": "10月分を発表",
+   "sub": "季節調整値2.4%",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip3.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_rate"
+   ],
+   "src": "総務省統計局 労働力調査",
+   "col": "white"
+  },
+  {
+   "text": "失業者と数えるのは、すぐ働けて、仕事を探している人です。",
+   "big": "すぐ働けて",
+   "sub": "探している人",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip4.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_def"
+   ],
+   "src": "統計局 統計FAQ",
+   "viz": {
+    "type": "timeline",
+    "gap": 1.0,
+    "events": [
+     [
+      "条件1",
+      "仕事がなく、少しもしていない"
+     ],
+     [
+      "条件2",
+      "すぐに働くことができる"
+     ],
+     [
+      "条件3",
+      "仕事を探す活動をしていた"
+     ]
+    ]
+   },
+   "col": "white"
+  },
+  {
+   "text": "率の分母は、就業者と失業者を合わせた労働力人口です。",
+   "big": "分母は労働力人口",
+   "sub": "就業者＋失業者",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip5.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_denominator"
+   ],
+   "src": "統計局 統計FAQ",
+   "col": "white"
+  },
+  {
+   "text": "探すのをやめた人は、分子にも分母にも入りません。",
+   "big": "分子にも分母にも",
+   "sub": "入りません",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip6.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_denominator",
+    "c_excluded"
+   ],
+   "src": "統計局 統計FAQ",
+   "col": "white"
+  },
+  {
+   "text": "2.4%は、探し続けた人の割合。働けない人の数ではありません。",
+   "big": "2.4%は",
+   "sub": "探し続けた人の割合",
+   "vid": "assets/shitsugyoritsu_2026_10/fv/clip7.mp4",
+   "dim": 0.7,
+   "claim_ids": [
+    "c_def",
+    "c_denominator"
+   ],
+   "src": "統計局 統計FAQ",
+   "col": "white"
+  }
+ ]
+}

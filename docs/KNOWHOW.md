@@ -9,9 +9,16 @@
 同一クリップ再利用の解消（2026-11-28〜30、14本の新規背景と2日分割の差し替え計画）は [`research/20261128_clip_reuse_fix.md`](research/20261128_clip_reuse_fix.md)。
 新規3本（2026-11-29: 日の入り／秋分の日／台風の進路）の一次資料・台本・進捗は [`research/20261129_three_shorts_production.md`](research/20261129_three_shorts_production.md)、重複チェックは [`research/20261129_three_topics_checklist.md`](research/20261129_three_topics_checklist.md)。
 クォータ回復後の差し替え・新規3本アップロードの実行手順と再実行安全なスクリプトは [`research/20261129_quota_execution_runbook.md`](research/20261129_quota_execution_runbook.md)。
+- 実行手順が依存するスクリプトは `scripts/` に置いて追跡する。`cache/` は `.gitignore` 済みで fresh clone には無い（2026-11-30 確認）。新ロットアップは `scripts/upload_newlot.py`、予約確認は `scripts/verify_after_replace.py`（12本・旧IDのAPI照合つき）。
 2026-11-30の新ロット3本（一番早い日の出／台風の目／津波と高潮）の出典・制作・予定は [`research/20261130_three_shorts_production.md`](research/20261130_three_shorts_production.md)、重複チェックは [`research/20261130_three_topics_checklist.md`](research/20261130_three_topics_checklist.md)。
 動画のAIレビューはGoogle AIへアップロードせず、このチャット内のフレーム・kana・specで行う（オーナー指示）。スマホ実機のUI確認も不要。
 12本量産の振り返り（失敗原因・再発防止チェックリスト・未完了）は [`research/20261130_retrospective.md`](research/20261130_retrospective.md)。
+2026-12-01の当日ニュースShort（完全失業率2.4%＝`shitsugyoritsu_2026_10`）の出典・AI生成動画の背景・確認範囲は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。**最初のクリップの先頭フレームに人物を置くプロンプト**、`freevideo_batch.py` が待ち行列の待ち時間も上限に数えて重複を積む件、`freevideo_api.py`/`freevideo_batch.py` が HEAD に無く commit 2d0dff7 から復元した件は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02のボーナス平均Short（`bonus_heikin_2026`）の出典・制作・確認範囲は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。`to-spec` が `claim_ids` を写さないこと、ChatGPT画像生成の利用制限とbskでの画像取得、FreeVideoの文字混入時の作り直しは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02の議員定数Short（`giin_teisu_31`）の出典・制作・確認範囲は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。異体字の読み間違い、実尺が45秒を超えた時の詰め方は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02の当日ニュースからショーツ候補4件（半導体市場1.8兆ドル／消費者態度指数34.5／エゾシカ100万頭超／最高裁の記録提供命令）を選定。一次資料の確認状況・既出除外・未確認事項は [`research/20261202_news_topic_candidates.md`](research/20261202_news_topic_candidates.md)。エゾシカと最高裁は一次資料未確認のため制作前にもう一度照合する。
+描画エンジン `scripts/make_short2.py` と外部 `ytcore` の挙動差（`vid` の動画背景・BGM曲名）は 2026-12-02 に repo 側へ吸収した。同日、標準ゲートが fixture の書き換え（`needs_research` を空にして `ready` 化）で黙って無効化されていた件も修復。**`ready` に上げる前に原文照合の記録を残す**。実測・未実施範囲は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名2節。
+2026-12-02 オーナー判断で制作標準 **v1.2**: **背景は動画のみ**（静止画の背景は禁止）。静止画は説明のためのフリップ＝前景の資料・図・模式図だけ許可。Shorts は `python scripts/shorts_standard.py bg-check data/short_<slug>.json` で検査（`end: true` / `flip: true` は対象外）。AI生成動画から切り出したframeを背景にしていた既存specは祖父扱い。実測・影響は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 
@@ -54,6 +61,7 @@
 **「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
 
 2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
+画像生成の道具は 2026-12-02 に再確認: FreeVideo のテンプレート「**Z-Image-Turbo Int8: テキストから画像へ**」で背景の静止画を作れる（モデル 11.33 GB の初回配置が必要）。モデル URL と配置先、GUI の操作手順は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「FreeVideo の『テキストから画像へ』で背景画像を作る」節。
 h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
@@ -91,11 +99,13 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 
 ### 制作
 - Shorts は **brief → result.json → check → to-spec → 描画**。`needs_review` のままでは `to-spec` が通らない
-- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）
+- 日々の Short（solo／ペア共通）は `data/short_*.json` に `claims[]` / `needs_research[]` と各シーンの `scenes[].claim_ids` を書き、`python scripts/check_short_evidence.py <spec>` を通す。**`end: true` のエンドカードは対象外とし、それ以外のシーンの `claim_ids` を検査する**。答えを変えない未確認は理由を添えて `needs_research` に残す（[`SHORT_EVIDENCE_GATE_20261120.md`](SHORT_EVIDENCE_GATE_20261120.md)）。
 - **`python` は Windows Store のスタブでゲートが実行できない**（2026-11-26、夕焼けShortで実測）。`python scripts/check_short_evidence.py ...` は `[exit code: 1]` で stderr に `Python` だけ出る。`C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe` を明示すると実行でき、出力は文字化けするが終了コードと「OK／ERROR」は読める。
+- 素の `pytest` は `pytest.ini` の `testpaths = tests` により `tests/` のみを収集する。`out/` と `tools/` は生成物・同梱ツールのテストを拾わないための除外（2026-12-01 実測）。
 - 画面の安全領域: タイトル y≈200（**全角18文字まで**）／大テロップ y≈520／字幕 1470–1540／注記は 1556 以降
 - 背景は **シーンごとに変える**（`art_map.json`）。同じ絵が続くと単調
 - 明るい画像の上に字幕を置くときは、**下半分に暗幕**を入れる（入れないと読めない）
+- 描画は repo 内の `scripts/make_short2.py` で足りる。`scenes[].vid`（動画背景）と `spec['bgm']` の曲名指定（`channel.toml` の `[bgm] dir`+`pattern` で引く）に対応済み（2026-12-02）
 
 ### 根拠
 - claims は `source_type: primary`（一次資料URL必須）か `ai_assistant`（AI回答可・WARN が出る）
@@ -128,5 +138,5 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 ## 5. 未対応・残課題
 
 - 画像は API（`OPENAI_API_KEY`）にできれば最も安定（ブラウザは UI 変更に弱い）
-- 既存の `data/short_*.json`（旧形式）の標準形式への移行
+- 既存の `data/short_*.json`（旧形式）の標準形式への移行：`scripts/migrate_short_to_standard.py` で機械移行（status=needs_review、claims は空、needs_research に未確認項目を列挙）。人が出典を照合して claims を埋め status=ready に上げてから to-spec で変換する。
 - 長尺と Shorts の自動ペアリング（現在は手動）

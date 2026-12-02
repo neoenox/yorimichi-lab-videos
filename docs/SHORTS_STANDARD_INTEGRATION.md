@@ -76,7 +76,8 @@ python scripts/shorts_standard.py list
 2. `scripts/shorts_standard.py` の追加規則
    - ERROR: caption 14文字超・空行、`status=ready` なのに claims が空、claim の URL が http(s) でない、`evidence_note` が空、claim id の重複、`visual` が「関連画像を表示」等の禁止表現
    - WARN: 4〜5.5文字/秒の目安から外れる、0〜3秒に疑問が無い、8秒以内に根拠付きシーンが無い、映像種別（模式図/イメージ/資料）の明記漏れ、claim_ids の無いシーン
-3. 人 — 出典の原文照合、読み、スマホ可読性、映像の誤認
+3. `scripts/check_short_evidence.py` — 既存 Short spec の独立した根拠ゲート。**`end: true` のエンドカードを除き**、断定シーンの `claim_ids` 欠落・未知ID・primary 以外の参照を ERROR にする
+4. 人 — 出典の原文照合、読み、スマホ可読性、映像の誤認
 
 ## 6. サンプル企画の実行結果（`shorts/sample_edo_map_compare`）
 

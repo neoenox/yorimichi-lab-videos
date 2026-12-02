@@ -2,7 +2,7 @@
 usage: python scripts/make_short.py drain      # 音声→画面→mp4 -> out/short_drain.mp4, _subtitles.srt, _description.md
 台本・画面は SHORTS['drain'] に書く。ナレーションの数字・限定は、長尺の台本（docs/themes/20261017_drain/09_script_v2.md）と一致させる。
 VOICEVOX(四国めたん)が 127.0.0.1:50021 で動いていること。"""
-import json, math, re, subprocess, sys, wave
+import json, math, os, re, shutil, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +15,57 @@ W, H, FPS = 1080, 1920, 30
 NAVY = (9, 22, 34); GOLD = (239, 201, 118); WHITE = (245, 243, 232); DIM = (190, 205, 208)
 ORG = (255, 150, 90); BLUE = (120, 190, 255); EDGE = (176, 153, 100)
 COL = dict(gold=GOLD, white=WHITE, dim=DIM, org=ORG, blue=BLUE)
+
+_CFG = None
+
+
+def ff(name='ffmpeg'):
+    """ffmpeg / ffprobe の場所。同梱の tools/ffmpeg/bin → 環境変数 → PATH の順に探す。"""
+    bundled = ROOT / 'tools' / 'ffmpeg' / 'bin' / (name + ('.exe' if sys.platform == 'win32' else ''))
+    if bundled.is_file():
+        return str(bundled)
+    return os.environ.get(name.upper()) or shutil.which(name) or name
+
+
+def channel_cfg():
+    """チャンネル設定（ROOT/channel.toml）。名前・声・BGM・フォントはコードに直書せずここに置く。"""
+    global _CFG
+    if _CFG is None:
+        import tomllib
+        p = ROOT / 'channel.toml'
+        if not p.is_file():
+            raise SystemExit('channel.toml がありません: %s' % p)
+        _CFG = tomllib.loads(p.read_text(encoding='utf8'))
+    return _CFG
+
+
+_BGM_JP = {'piano': 'ピアノ', 'acoustic': 'アコースティック', 'ethnic': '民族', 'orchestra': 'オーケストラ'}
+
+
+def bgm_of(spec):
+    """spec['bgm'] と channel.toml から (BGMのファイル, 概要欄のクレジット行) を引く。
+    - 'none'（TikTok向け）: (None, '')
+    - 曲名（piano36 など）: [bgm] dir/pattern でファイルを引く。曲名だけで決めない
+    - 指定なし: [bgm] file の既定曲"""
+    cfg = channel_cfg().get('bgm') or {}
+    name = spec.get('bgm')
+    if not isinstance(name, str):   # 長尺(vp.py)の複数曲指定は Short では使わない。従来どおり既定曲
+        name = ''
+    if name == 'none':
+        return None, ''
+    if name:
+        f = ROOT / (cfg.get('dir') or 'assets/bgm_maou') / (cfg.get('pattern') or 'maou_bgm_{name}.mp3').format(name=name)
+        if not f.is_file():
+            raise SystemExit('BGM が見つかりません: %s' % f)
+        pre = ''.join(c for c in name if c.isalpha())
+        num = name[len(pre):]
+        jp = (cfg.get('names') or _BGM_JP).get(pre)
+        if jp and num:
+            return f, '・音楽：魔王魂（https://maou.audio/）%s%s（作曲：森田交一。音量調整を行っています）' % (jp, num)
+        return f, (cfg.get('credit') or '')
+    return ROOT / (cfg.get('file') or 'assets/bgm_maou/maou_bgm_piano12.mp3'), (cfg.get('credit') or '')
+
+
 _FC = {}
 
 
@@ -258,7 +309,7 @@ def render(spec, segs, total, work, out_mp4):
     for i, (a, b, c, _) in enumerate(cks):
         srt.append(f'{i + 1}\n{st(a)} --> {st(b)}\n{c}')
     (ROOT / 'out' / 'short_drain_subtitles.srt').write_text('\n\n'.join(srt) + '\n', encoding='utf8')
-    proc = subprocess.Popen(['ffmpeg', '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
+    proc = subprocess.Popen([ff(), '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0',
                              '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', str(out_mp4)], stdin=subprocess.PIPE)
     for fi in range(n):
         t = fi / FPS
@@ -287,17 +338,17 @@ def render(spec, segs, total, work, out_mp4):
 
 def mix(spec, work, total, out_mp4, final):
     narration = str(work / 'narration.wav')
-    if spec.get('bgm') == 'none':
+    bgm, _credit = bgm_of(spec)
+    if bgm is None:
         # BGMなし（TikTok用）。ナレーションだけを -14 LUFS にそろえる。
-        subprocess.run(['ffmpeg', '-y', '-v', 'warning', '-i', str(out_mp4), '-i', narration,
+        subprocess.run([ff(), '-y', '-v', 'warning', '-i', str(out_mp4), '-i', narration,
                         '-filter_complex', '[1:a]aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=7[a]',
                         '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(final)], check=True)
         return
-    bgm = ROOT / 'assets' / 'bgm_maou' / 'maou_bgm_piano12.mp3'
     fc = ('[1:a]aresample=48000,volume=0.30,afade=t=in:d=1,afade=t=out:st=%.2f:d=1.5[b];[2:a]aresample=48000,asplit=2[n1][n2];'
           '[b][n1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[bd];[bd][n2]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7[a]') % (total - 1.5)
-    subprocess.run(['ffmpeg', '-y', '-v', 'warning', '-i', str(out_mp4), '-stream_loop', '-1', '-i', str(bgm), '-i', narration,
+    subprocess.run([ff(), '-y', '-v', 'warning', '-i', str(out_mp4), '-stream_loop', '-1', '-i', str(bgm), '-i', narration,
                     '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(final)], check=True)
 
 

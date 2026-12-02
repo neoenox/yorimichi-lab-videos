@@ -44,7 +44,7 @@ CDPアップロードで先の3本をLarge Uploadクォータなしで差し替�
   - `winter_sunrise`: `DcnTyCM8KMk` → `_o2Y13lUPKY`（12/4 20:00）
   - `edo_soba`: `Awcs4EE0NzY` → `UPQevZo32RY`（12/5 20:00）
   - `mountain_extremes`: `eFBN1EDGa78` → `j3Mdsn_NzI4`（12/8 20:00）
-  - 9本すべて `private` / `publishAt` 台帳一致 / タグ8件以上 / 字幕ja / 旧ID削除を `cache/verify_after_replace.py` で確認。`check_slots.py --days 14` で同時刻重複なし。
+  - 9本すべて `private` / `publishAt` 台帳一致 / タグ8件以上 / 字幕ja / 旧ID削除を `scripts/verify_after_replace.py` で確認。`check_slots.py --days 14` で同時刻重複なし。
   - 最後の3本（`_o2Y13lUPKY` / `UPQevZo32RY` / `j3Mdsn_NzI4`）は `videos().update(part='status')` のレスポンスで `containsSyntheticMedia=true` を確認済み（`videos().list` は当該フィールドを返さないため更新レスポンスを使用）。
 - [x] 台帳・記録の更新とコミット
 

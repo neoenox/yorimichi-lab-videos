@@ -1,5 +1,7 @@
 # エージェント共通指示
 
+動画制作の共通規範は `E:\yt-shorts-kit\docs\VIDEO_PRODUCTION_STANDARD.md` を正本とする。このプロジェクトの固有ルール（この文書・`docs/VIDEO_CREATION_PRECHECK.md`・`shorts-standard/`）を優先する。
+
 ## 動画制作の事前確認は必須
 
 動画を新規作成・作り直し・編集・合成・レンダリングする場合、または動画用のシーン、素材、台本同期、字幕、音声を制作する場合は、**作業を始める前に** `docs/VIDEO_CREATION_PRECHECK.md` を全文読んでください。全文を読めない場合は動画制作に着手せず、その理由を報告してください。動画専用の作業を別エージェントへ委任するときは、そのエージェント自身にも同じ文書を作業開始前に読ませてください。親エージェントが読んだだけでは代わりになりません。
@@ -13,6 +15,7 @@
 YouTube Shorts を新規作成・改訂するときは、作業前に `shorts-standard/README.md` と `shorts-standard/PROMPT.md` を全文読んでください。`shorts-standard/output.schema.json` が納品形式、`shorts-standard/validate.py` が形式検査です。**この標準のルールを勝手に緩めないでください。** 緩和が必要だと判断したら、変更せずに理由を報告してユーザーの判断を仰ぎます。
 
 > 2026-11-04 のオーナー判断で **v1.1** に改訂済み: `claims.source_type` に `ai_assistant` を許す（AI アシスタントの回答を根拠にしてよい）。詳細は `shorts-standard/CHANGELOG.md`。`primary` は従来どおり一次資料の URL が必要。
+> 2026-12-02 のオーナー判断で **v1.2** に改訂済み: **背景は動画のみ**（静止画の背景は禁止）。静止画を使ってよいのは説明のためのフリップ（前景の資料・図・模式図）だけ。レンダラ用 spec は `python scripts/shorts_standard.py bg-check data/short_<slug>.json` で検査する（`end: true` と `flip: true` は対象外）。詳細は `shorts-standard/CHANGELOG.md`。
 
 手順:
 

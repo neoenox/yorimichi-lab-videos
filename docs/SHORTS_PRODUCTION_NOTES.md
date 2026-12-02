@@ -498,6 +498,28 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 字幕 SRT は 11 ブロックで、ナレーションと1対1（`out/short_proto_yoritomo_zo_subtitles.srt`）。
 8時点（2/6/12/16.5/26/28/36/41秒）の静止画で、図・字幕・資料名の重なりを目視確認した。
 
+## 2026-12-02 追記: Windows の Python と出典取得の実測
+
+- PATH 上の `python` は Microsoft Store のスタブ（`C:\Users\neoen\AppData\Local\Microsoft\WindowsApps\python.exe`）で、`--version` が `Python ` を出して終了コード 1 になる。`shorts_standard.py` は PyYAML を必要とするため、このスタブでは動かない。
+- **Python 3.12.10 を明示パスで使う**: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`（PyYAML 6.0.3 確認済み）。PowerShell では `& "C:\...\python.exe" scripts/shorts_standard.py brief-check ...` の形で呼ぶ。`py` コマンドは未インストール。Python311 フォルダには python.exe が無く、Scripts 配下の CLI のみ。
+- 検索バックエンドが無いときの出典取得: `tools.websearch` は HTTP 402、`agent-reach doctor --json` は出力なし、`mcporter` 未検出。Code Mode の `fetch("https://r.jina.ai/<URL>")` なら NHK 記事と企業公式 PDF の本文を Markdown として取得できた（2026-12-02 実測）。PDF も同じ経路で原文照合できる。
+- **画像生成は OpenRouter クレジット依存**: 2026-12-02 に `tools.generate_image` を6並列で呼んだところ、全件が `Insufficient credits. Add more using https://openrouter.ai/settings/credits` で失敗した（モデル `openrouter/microsoft/mai-image-2.7-flash`）。失敗時はファイルが作られないので、成功を前提に `art_map.json` を書かない。再試行はユーザーがクレジットを補充してから。失敗ジョブの再リクエストは不要。
+- **OpenRouter は手順書の指定ではない**: 上のモデルはハーネス側の `tools.generate_image` 既定値で、エージェントがモデルを選んだわけではない（ツールの規則で明示指定は禁止）。リポジトリの画像生成ルートは `docs/KNOWHOW.md` の通り `scripts/gen_image_cdp.py`（Chrome CDP 9222＋ChatGPT ログイン）で、bsk 版は非推奨。2026-12-02 時点で CDP 9222 は停止中、`scripts/freevideo_api.py` / `gen_image_cdp.py` / `codex_art.py` は存在する。**画像生成の前に KNOWHOW.md のルートを確認すること**。
+
+## FreeVideo の「テキストから画像へ」で背景画像を作る（2026-12-02 調査）
+
+- FreeVideo は動画だけでなく **テンプレート内に画像生成** がある。UI（http://127.0.0.1:8188/ ）の「テンプレート」→ 検索 `Z-Image` → **「Z-Image-Turbo Int8: テキストから画像へ」** を選ぶ。`scripts/freevideo_api.py` は動画ノード（`FreeVideoGenerate`）専用で、画像テンプレートはこの API からは実行できない。
+- 初期状態ではモデルが3つ不足していてワークフローが実行できない。Int8 版の要件は合計 **11.33 GB**（非 Int8 版は 19.27 GB）。E ドライブ空き 452 GB を確認済み。
+- エラー画面の「URLをコピー」ボタンで出る URL は HuggingFace の `blob` 形式。ダウンロードには `blob` を `resolve` に替えて curl で取得し、ComfyUI のモデルディレクトリへ置く。2026-12-02 に原文確認した URL:
+  - vae: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors` → `models/vae/`（319.7 MB、取得済み。実ファイル 335,304,388 bytes）
+  - text encoder: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors` → `models/text_encoders/`（5.25 GB）
+  - diffusion model: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors` → `models/diffusion_models/`（5.78 GB）
+- クリップボードの読み取りはブラウザで拒否される。URL を知るには、ボタンを押す前に `navigator.clipboard.writeText` を差し替えて引数を `window` に記録し、押した後に読む方法を使った。
+- GUI の「〇〇をダウンロード」ボタンは押しても進捗が出なかった（要ログインの可能性。未確認）。上の URL 直接取得で代替した。
+- モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
+- **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
+- **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
+
 **資料画像の扱い（重要）**
 
 - Wikimedia Commons `File:Minamoto no Yoritomo.jpg`（1584x1974）を使用。ライセンスは `PD-Art` + `PD-old-100-expired`（deathyear=1205）
@@ -1047,3 +1069,88 @@ v1 の Google AI 動画レビューで採用した字幕2点を、`scripts/gen_s
 - **39秒の語中折れ**: 字幕は `chunks()`（句読点区切り・15字×2行）→ `wrap()`（60px / 幅880px）で折る。v1 の「明け方は40個から55個の予想です。外で15分、…」は1塊26字になり、1行目が「…の予想で」で切れて「す。外で15分、」が2行目に落ちていた。文末を「予想。」にすると「明け方は40個から55個の予想。／外で15分、空を広く見て、」と文境界で2行に収まる（`display → chunks → wrap` を実フォントで回して候補を比較した）。「、」を足す案は「1時間に40個から55個。外で／15分…」のように別の語中折れが出るため不採用。
 - 実測: `out/short_solo_geminids2026_v2.mp4` は **50.14秒 / 8,566,790バイト**、1080x1920 / 30fps / H.264 / AAC。全編デコード exit 0、**-14.16 LUFS / -1.47 dBTP**。SRT は12ブロックで、block5 が「出現は12月4日から20日頃で、」、block10 が「明け方は40個から55個の予想。外で15分、空を広く見て、」。
 - 目視したフレーム: 18.2秒（「20日頃」）と39.5秒（2行・語中折れなし）。未確認: 全編の実聴、通しの動き、スマホ実機表示、公開可。アップ・予約はしていない。
+
+## 実行スクリプトの置き場所と旧ID照合（2026-11-30）
+
+- `cache/` は `.gitignore` で無視される（`git status --ignored` で `!! cache/`）。runbook が依存する `upload_newlot.py` / `verify_after_replace.py` を `scripts/` へ移して追跡した。fresh clone や cache 削除後も手順が再現できるようにする。
+- `scripts/verify_after_replace.py` は12本を検証する。予約状態・タグ・字幕に加え、台帳の `deleted` / `superseded` の旧IDを `videos().list(part='id', id=...)` で引いて0件を確認する（従来は `deleted` を表示するだけだった）。
+- `freevideo_batch.pyc`（`__tmp_pyc/`）は既存クリップを存在チェックなしで `shutil.copy` 上書きし、失敗しても終了コード0（`FAILED` 表示のみ、`SERVER DOWN` は2）。ラッパーが `$LASTEXITCODE` を見ずに成功表示すると生成失敗を見逃す。作り直しは `fv/old/` へ退避してから1本ずつ実行する。
+
+## 完全失業率2.4%のShort：AI生成動画の背景と、最初のフレームに人物を置く（2026-12-01）
+
+題材は当日発表の労働力調査（2026年10月分）。slug は `shitsugyoritsu_2026_10`。詳細は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。
+
+- **repo の `scripts/make_short2.py` は `vid` を読まない（再発）**。`art` だけで描くため、全場面が同じ静止画になる。最初にこれを踏み、38.9秒ぶんを約1分で無駄に描いた（`cache/_superseded_bg/` へ退避）。正しくは `ytcore.make_short2`（共通パッケージ側）。`scripts/build_shitsugyoritsu_2026_10.py` のように `sys.argv=['make_short2', slug]` で `ms2.main()` を呼ぶ。
+- **`scripts/freevideo_api.py` と `scripts/freevideo_batch.py` が HEAD に無かった**。`git show 2d0dff7:scripts/freevideo_batch.py` で復元して動いた（2.2KB / 4.2KB）。無いと `fv_clips.sh` も `solo_ship.py clips` も即死する。fresh clone では先に存在を確認する。
+- **`freevideo_batch.py` の待ち時間は待ち行列の待ちも含む**。1回の呼び出しで clip2..clip7 をまとめて指定したら、clip1 の生成待ち（約26分）が 1800秒の上限を食い、clip2 が `timeout` → 同じプロンプトを attempt 2 で追加して**二重に積まれた**。対策: **1本ずつ呼ぶ**（1本目が終わってから次を add すれば待ちはほぼゼロ）。積まれた重複は `POST /queue {"delete":["<full prompt_id>"]}` で消す。**8文字の短縮IDでは消えない**（`freevideo_api.py cancel` は短縮IDを渡すと無反応で `{}` を返す）。
+- 実測: clip1 は初回モデル読み込み込みで約26分、clip3〜7 は各5〜10分。544x960 / 24fps / 7.30秒 / 約0.5〜1.5MB。**7本で約60分**。ComfyUI は `nvidia-smi` で 10% 前後・VRAM 7GB。生成中にログの `video.engine.log` を見ると `sampling_progress` が11ステップで進む。
+- **最初のフレームに人物を置くプロンプト**（効いた形）: 人物を「後ろ姿」ではなく**こちらへ歩いてくる**構図にして、「is already in the center of the frame at the very first moment, mid-stride」と明記した。`first_frame_reference` は使っていない。生成後に `ffmpeg -i clip1.mp4 -frames:v 1` で **f00 を出して目視**する（先頭フレームの確認はこれで足りる）。否定語（no people など）は書かず、見せたいものだけを書く原則どおり。
+- 人物入りクリップは背景を `dim=0.7` に落としても人物が残る。看板・標識の疑似文字は遠景なら縮小で判読不能だが、**近景に来る構図は避ける**（clip1 は並木道で標識が小さい）。
+- 「10月分」は VOICEVOX が `ジュウガツワケ` と読む。`pron` に `10月分: ジュウガツブン` を追加して直した（kana で確認）。数字を含む語は `--kana` 相当（ytcore 版の `--kana`）で先に読む。
+- 末尾の定型を足さない設定: `nolong=False` にしないと `make_short2.main()` が最終場面の読み上げに「出典は、説明欄にまとめています。チャンネル登録も、お願いします。」を足す。`nolong=True` は使わない、`cta=False`、エンドカードの場面も作らない。
+- **カタカナで読み辞書に入れるとアクセントが崩れる**（2026-12-01、指摘「労働力が ろうどうりよく に聞こえる」から）。`労働力人口: ロウドウリョクジンコウ` を入れたら VOICEVOX は `ロウドウリヨクジ'ンコオ` を返し、**りよく**に聞こえた。audio_query の kana で3案を実測:
+  - カタカナ `ロウドウリョクジンコウ` → `ロウドウリヨクジ'ンコオ`（小書きのョが落ちる）
+  - ひらがな `ろうどうりょくじんこう` → `ロオドオリョク…` と読むが、前の語とつながって `アワセタ'ロオ/ドオ…`（合わせたろー）になる
+  - **漢字のまま（辞書に入れない）** → `アワセ'タ/ロオドオリョ'ク/ジンコオデ'_ス` で自然
+  - 同じ理由で `失業者: シツギョウシャ` などのカタカナ指定も `シ'ツギョオ/シャ'` とアクセントが割れるため外した。**辞書は「既定の読みが実際に崩れる語」だけに入れる**（この動画では `10月分: ジュウガツブン` の1語だけ残した）。
+  - 確認は `audio_query` の kana（`python -c` で各文を照会）と `out/short_<slug>_kana.txt` の両方で行い、`'`（アクセント核）と `/`（句切れ）の位置まで見る。聞こえの指摘は、この kana と実音の両方で直す。
+
+## ボーナス平均Short：to-specのclaim_ids落ちと画像生成の制限（2026-12-02）
+
+slug は `bonus_heikin_2026`。詳細は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。
+
+- **`scripts/shorts_standard.py to-spec` は result.json の `claim_ids` を spec の scenes へコピーしない**。そのまま `check_short_evidence.py` を走らせると全シーンで「断定があるのに claim_ids が無い」となり、終了コード1で止まる。`scripts/gen_bonus_heikin_2026.py` のように、to-spec の後に spec を読み、`claim_ids` / `hook_card=False` / `cta=False` / `tags` / `credit` / `pron` を設定して書き戻す。**result.json を書き換えて to-spec を再実行しても直らない**（コピーする実装が無いため）。
+- 画面上部のタイトルは `make_short2.py` が `font(56)` で中央に1行描くため、長いと左右が切れる。「ボーナス平均44.9万円、誰の平均？ 厚労省の夏季賞与で確かめる」ではみ出した。「厚労省44.9万円、誰の平均？」に短縮して解消。**固有名詞＋数字を先頭に置くルールを優先し、尺の案内は概要欄へ回す**。
+- 視覚指示に「自作のバーグラフを重ねる」と書いても、repo の `make_short2.py` は大見出し・見出しパネル・字幕しか描かない。台本の visual は実際に描かれる要素に合わせて書く（Mode 図を描くなら `draw_scene` を差し替える必要がある）。
+- `image_generate` は403 / 「all codex image accounts are cooling down」で使えず、`gen_image_cdp.py` も CDP 9222 が無く使えなかった。**bsk なら画像を取得できた**: デーモンは Job Object の都合でクライアントから起動できないため、常設ターミナルで `bsk daemon start --foreground` を走らせ、別呼び出しで `BSK_AUTO_START=0 bsk status --json` を確認する。`bsk open https://chatgpt.com/` → `sync --max-tokens 8000` → 入力欄のRefを正規表現で拾う → `fill` → `press Enter` → blob URL を `evaluate` で canvas 経由の data URL にして保存、という流れ。**`sync --max-tokens` が小さいと textbox が observation から切れて Ref が見つからない**。
+- ChatGPT の画像生成は3枚目で利用制限に達し、「16:00まで待つ」と表示された（フリープラン）。4枚目以降は FreeVideo(N3) の AI映像を1本ずつ `freevideo_api.py add` し、完了後に `fetch` して1秒地点を PNG 化して背景に使った。**1本ずつ追加する**こと（まとめて積むと待ち行列で timeout 扱いになる）。
+- FreeVideo のGUIは `E:\FreeVideo\FreeVideo.exe -a` で起動するが、エンジン（127.0.0.1:8188）はランチャーの「Launch FreeVideo」を押さないと起動しない。コマンド起動後20秒で `/queue` が200を返した。
+- **否定語を入れると写ってしまう（再発）**: `no text` / `no people` と書いたプロンプトで、封筒に紋と文字、手紙に手書き文字が出た。作り直しは「完全に無地の白い封筒」「完全に白紙の紙」のように**見せたい物だけ**を書く。抽出した1秒フレームで毎回目視し、採用前に `old/` へ退避してから再生成する。
+- 実測: 42.83秒 / 1080x1920 / -14.0 LUFS / -1.5 dBTP。全編デコード（`ffmpeg -v error -i ... -f null -`）は終了コード0。背景6枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、公開可。アップ・予約は未実施。
+
+## 議員定数Short：異体字の読みと実尺の調整（2026-12-02）
+
+slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。
+
+- **異体字は VOICEVOX が読めない**: 台本に「歲費」と書いたところ kana は `ワ'/_ツキ`（わづき）となり、「挂ける」は `ケ'ルト` となった。正しい「歳費」「掛ける」に直すと `サイヒ` / `カケル` になった。**漢字は異体字を使わず、kana 全文を毎回読む**。置換は Write/Edit ツールで行い、PowerShell の文字列置換は文字化けに注意する。
+- **形式検査の `duration_sec` と実尺は別**: result.json の `duration_sec` は42でも、VOICEVOX の合成結果は47.3秒になった（ナレーション198字）。標準の30〜45秒を満たすには、事実を落とさずに文言を詰めて183字にしたところ実尺44.5秒。**`make_short2.py` の出力 `narration N s` と `ffprobe` の duration で実尺を確認する**。
+- シーンは最大9秒。7シーン構成にしたところ6場面目が11秒で validate.py に弾かれた（`ERROR Scene 6: duration must be 3-9s`）。最後を2つのシーンに分けて解消。
+- 背景は7枚すべて FreeVideo。議事堂は壁面に穹文字、議場の椅子は問題なし。封筒・文書・電卓・街路は文字や標識が出たため、「完全に白い紙」「白紙とペン」「街灯付きベンチ」のように見せたい物だけを書いて再生成した。待機ジョブは `freevideo_api.py outputs` の**8文字の短縮ID**で照合する（フルIDでは一致しない）。
+- 実測: 44.50秒 / 1080x1920 / -14.2 LUFS / -1.4 dBTP。全編デコードは終了コード0。背景7枚のMD5はすべて異なる。未確認: 全編の実聴、連続再生、スマホ実機、AIレビュー、公開可。アップ・予約は未実施。
+
+## WSTS半導体Short：ドメインWARNと実尺の事前見積もり（2026-12-02）
+
+- `check_short_evidence.py` は `www.wsts.org` と `wsts.tsia.org.tw` を公式ドメイン一覧に持たない。primary でも `公式ドメイン外。一次資料として妥当か人を確認` の WARN が出るが、プレスリリース原文を確認済みなら警告を消すために検査ルールを緩めない。
+- 描画前に実尺を見積もれる。VOICEVOX の `/audio_query` + `/synthesis`（speaker=四国めたんノーマル、speedScale=0.95、intonationScale=1.08、prePhonemeLength=0.1、postPhonemeLength=0.3、24000Hz）で各シーンの wav 長を測り、`合計 + 0.35×シーン数 + 0.25 + 0.6` を足す。193字・6シーンでは 41.38秒＋2.95秒＝44.33秒で、30〜45秒に収まる前に判断できた。確定値は `make_short2.py` の `narration N s` と ffprobe で読む。
+- この台本では読み辞書が空でも kana は自然だった（半導体=ハンドオタイ、AI=エエアイ、WSTS=ダブリュウエスティイエス）。カタカナ指定でアクセントが崩れる例があるため、既定読みが壊れる語だけ辞書に入れる方針を維持。
+
+## 描画エンジンの挙動差を repo 側へ吸収（2026-12-02）
+
+外部パッケージ `ytcore`（`E:\yt-shorts-kit`）と repo 内 `scripts/make_short2.py` が別々に進化し、動画背景の本だけ ytcore を使い `inspect.getsource → exec` で描画関数を差し替える運用が常態化していた（`build_solo_sunset_v4..v10.py` ほか）。repo 側へ吸収した実測。
+
+- **動画背景**: `background(spec, sc, seg, ratio)` を置き、`sc['vid']` があれば `vid_frame()`（ffprobe で実尺を読んで `setpts` でスロー再生、`minterpolate` で補間、cover で 1080x1920、`dim` で暗くする）、無ければ従来の静止画 cover（`art`）。ffmpeg/ffprobe は `tools/ffmpeg/bin` → 環境変数 → PATH の順に探し、外部パッケージに依存しない。
+- 実測: `vid_frame('assets/shitsugyoritsu_2026_10/fv/clip1.mp4', 0.55, 0, 3.0)` で2フレーム取得 → 1080x1920 RGB。`_close_videos()` で ffmpeg を回収（残プロセス0）。**未確認: 全編描画・音声・字幕の突き合わせ**（2フレームの取り出しのみ確認）。
+- **BGM**: `make_short.py` が `assets/bgm_maou/maou_bgm_piano12.mp3` を直書きし、`spec['bgm']` の曲名を無視していた（`solo_sunset_v9` は実行時に BGM 辞書を差し替えて回避していた）。`bgm_of(spec)` が `channel.toml` の `[bgm] file`（既定曲）/`dir`+`pattern`（曲名 `piano41` など）を読むようにした。存在しない曲名は SystemExit。概要欄の音楽クレジットも同じ値になる。既存 spec 516件すべてが解決できることを確認済み。
+- 回帰テスト: `tests/test_render_source.py`（背景の選択と BGM 解決、6件）。
+- **未実施**: `build_*.py` の ytcore 利用の全廃（`build_shitsugyoritsu_2026_10.py` は公開済みフレームとの同一性を保つため ytcore のまま）、`exec` 差し替えスクリプトの整理、`hook_card` の既定値（repo `False` / ytcore `True`）の統一。
+- **ffmpeg の場所は `make_short.ff()` に一本化**: `tools/ffmpeg/bin` → 環境変数 → PATH の順。従来 `render()` / `mix()` は素の `'ffmpeg'` を呼んでおり、PATH に ffmpeg が無い環境（`build_*.py` が毎回 PATH を足していた理由）では描画が落ちた。実測: PATH に無い状態でも `render()` が mp4 を出力。
+- **描画の例外時に ffmpeg を残さない**: `render()` のループ〜stdin close を `try/finally` で囲み、`finally` で `proc.stdin.close()` → `proc.wait()` → `_close_videos()`。実測: `draw_scene` を例外に差し替えて `render()` を回すと `RuntimeError` が伝播し、残プロセス0。正常系も0.15秒の描画で mp4 を出力し残プロセス0。
+
+## 標準ゲートの効力が fixture の書き換えで消えた件（2026-12-02）
+
+`tests/test_shorts_standard.py` の2件（`test_needs_research_cannot_be_ready` / `test_cli_refuses_needs_review`）が落ちていた。原因は検査側の緩和ではなく、**サンプル `shorts/sample_edo_map_compare/result.json` が作業ツリー上で未コミットのまま `status: ready` に書き換えられ、`needs_research` が空にされていた**こと（コミット履歴にこの変更は無い。ファイルの最終更新時刻は 12-01 15:19。**変更者は特定していない**）。
+
+- ゲート自体は生きていた（実測）: ready + `needs_research` あり → `check` が `ERROR Research incomplete: status must be needs_review`。`status=needs_review` の JSON は `to-spec` が `rc=1` で「中止: status=needs_review」を出して拒否。
+- 壊れたのはテストの前提: どちらも fixture の `status` / `needs_research` を前提にしていたため、fixture を ready にすると**ゲート検証そのものが黙って無効化**された。
+- 対処: fixture を元の `needs_review` + 未確認2件へ戻した根拠は [`SHORTS_STANDARD_INTEGRATION.md`](SHORTS_STANDARD_INTEGRATION.md) 6章（「このため `status` は `needs_review` のまま。`ready` にするには人が原文照合する」）。**原文照合の記録が残っていないのに `ready` へ上げるのは標準違反**。
+- 再発防止: 両テストが自分で `status` / `needs_research` を設定する形に直した（fixture の状態に依存しない）。fixture を差し替えても効力が落ちない。tests 59件すべて PASS。
+- 後始末: ready 状態から変換された未追跡ファイル `shorts/sample_edo_map_compare/short_spec.json` は、原文照合が未了で未使用のため、2026-12-02 のオーナー判断で削除した。
+
+## 背景は動画のみ：標準 v1.2（2026-12-02 オーナー判断）
+
+- 固定ルールを改訂（`shorts-standard/README.md` / `PROMPT.md` 項目8 / `CHANGELOG.md` v1.2）: **背景は動画のみ**。静止画を使ってよいのは**説明のためのフリップ**（前景に重ねる資料・図・模式図）だけ。背景レイヤーに静止画を置かない。2026-11-29 版の「AI生成の動画または画像」から静止画を除外した。
+- **AI生成動画から切り出した1フレームも静止画扱い**。WSTS半導体Short・議員定数Short・ボーナス平均Short の背景（`assets/<slug>/art` のPNG）は該当するため、今後は `scenes[].vid` の動画背景へ移行する。
+- 機械検査を追加: `python scripts/shorts_standard.py bg-check data/short_<slug>.json`。`scenes[].vid` が無い場面を ERROR（`end: true` のエンドカードと `scenes[].flip: true` の説明フリップは対象外）。実測: `data/short_wsts_semiconductor_18t.json` は rc=1（Scene 1..にERROR）、`data/short_solo_shitsugyoritsu_2026_10.json`（`vid` あり）は rc=0。
+- 回帰テスト: `tests/test_render_source.py` に3件追加（動画背景OK／静止画背景ERROR／`flip` は許可）。tests 62件すべて PASS。
+- 既存 spec は祖父扱いで描画・公開を維持し、作り直すときに動画背景へ差し替える。継続率への効果は未実測。
+- **flip は検査と描画の両方で意味を持つ**: `flip: true` の場面は `make_short2.flip_panel()` が静止画を暗い下地の上のカードとして中央に置く（Ken Burns なし、資料は暗くしすぎない）。`bg()`（背景に敷く）は使わない。`vid` も `flip` も無い場面は v1.2 より前の spec として従来どおり背景描画（祖父扱い、`bg-check` は ERROR）。実測: 400x300 の画像を `flip: true` で描くと 1080x1920 のカード、端は下地の (7,24,36)、`bg()` は呼ばれない。

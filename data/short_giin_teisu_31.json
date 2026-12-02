@@ -1,0 +1,118 @@
+{
+ "title": "議員31人減 歳費6.2億円",
+ "hook": "議員31人減、税金はいくら減る？ 答えは歳費だけで年6.2億円。",
+ "notes": "・衆議院に提出された『現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案要綱』（第222回国会 衆法3）では、比例代表選出議員の定数を176人から31人削減して145人とし、衆議院議員の定数を434人とする。\n・衆議院の令和8年度予算概算要求では、議員歳費は月額1,294,000円、期末手当は3.4か月。調査研究広報滞在費は月額100万円、立法事務費は月額65万円。議員関係経費の要求額は20,489百万円。\n・歳費1,294,000円に12か月分と期末手当3.4か月分を掛けると一人あたり年19,927,600円。31人分は617,755,600円で、約6.18億円（画面では約6.2億円）。",
+ "refs": [
+  "衆議院に提出された『現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案要綱』（第222回国会 衆法3）では、比例代表選出議員の定数を176人から31人削減して145人とし、衆議院議員の定数を434人とする。 — https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22205003.htm",
+  "衆議院の令和8年度予算概算要求では、議員歳費は月額1,294,000円、期末手当は3.4か月。調査研究広報滞在費は月額100万円、立法事務費は月額65万円。議員関係経費の要求額は20,489百万円。 — https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/osirase/kaikei-gaiyou8.pdf/$File/kaikei-gaiyou8.pdf",
+  "歳費1,294,000円に12か月分と期末手当3.4か月分を掛けると一人あたり年19,927,600円。31人分は617,755,600円で、約6.18億円（画面では約6.2億円）。 — https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/osirase/kaikei-gaiyou8.pdf/$File/kaikei-gaiyou8.pdf"
+ ],
+ "pron": "shorts/giin_teisu_31/pron.json",
+ "art": "assets/giin_teisu_31/art.png",
+ "scenes": [
+  {
+   "text": "議員31人減、税金はいくら減る？",
+   "big": "議員31人減",
+   "sub": "税金はいくら減る？",
+   "art": "assets/giin_teisu/art/clip1.png",
+   "claim_ids": [
+    "c_bill"
+   ]
+  },
+  {
+   "text": "答えは、歳費だけで年6.2億円。給与だけの試算です。",
+   "big": "歳費だけで",
+   "sub": "年6.2億円",
+   "art": "assets/giin_teisu/art/clip2.png",
+   "claim_ids": [
+    "c_salary",
+    "c_calc"
+   ]
+  },
+  {
+   "text": "法案要綱では比例176人を145人へ。総数434人です。",
+   "big": "比例176人を145人へ",
+   "sub": "総数434人",
+   "art": "assets/giin_teisu/art/clip3.png",
+   "claim_ids": [
+    "c_bill"
+   ]
+  },
+  {
+   "text": "歳費は月129.4万円。手当3.4か月で年1992.8万円。",
+   "big": "月129.4万円",
+   "sub": "年1992.8万円",
+   "art": "assets/giin_teisu/art/clip4.png",
+   "claim_ids": [
+    "c_salary"
+   ]
+  },
+  {
+   "text": "31人分を掛けると、年6.18億円。これが議員の歳費だけの削減額です。",
+   "big": "31人分6.18億円",
+   "sub": "歳費だけの削減",
+   "art": "assets/giin_teisu/art/clip5.png",
+   "claim_ids": [
+    "c_calc"
+   ]
+  },
+  {
+   "text": "ただし秘書費や議員会館は、人数で割れるとは限りません",
+   "big": "秘書費・議員会館",
+   "sub": "割れるとは限らない",
+   "art": "assets/giin_teisu/art/clip6.png",
+   "claim_ids": [
+    "c_salary"
+   ]
+  },
+  {
+   "text": "税金が6.2億円そのまま減るとは限りません。",
+   "big": "6.2億円が減るとは",
+   "sub": "限りません",
+   "art": "assets/giin_teisu/art/clip7.png",
+   "claim_ids": [
+    "c_calc"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_bill",
+   "statement": "衆議院に提出された『現行の衆議院選挙制度の見直しのための公職選挙法の一部を改正する等の法律案要綱』（第222回国会 衆法3）では、比例代表選出議員の定数を176人から31人削減して145人とし、衆議院議員の定数を434人とする。",
+   "source_type": "primary",
+   "source_url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22205003.htm",
+   "evidence_note": "2026年12月2日に衆議院の議案要綱ページを取得し、『176人から31人削減して145人』『定数を434人とする』『令和8年10月5日の協議会報告の現行制度の見直し』の記述を確認した。第219回国会 衆法11（465人を420人以下・1割削減を目標）とは別の法案。"
+  },
+  {
+   "id": "c_salary",
+   "statement": "衆議院の令和8年度予算概算要求では、議員歳費は月額1,294,000円、期末手当は3.4か月。調査研究広報滞在費は月額100万円、立法事務費は月額65万円。議員関係経費の要求額は20,489百万円。",
+   "source_type": "primary",
+   "source_url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/osirase/kaikei-gaiyou8.pdf/$File/kaikei-gaiyou8.pdf",
+   "evidence_note": "2026年12月2日に衆議院『令和8年度予算概算要求 経費概要』のPDFを取得し、歳費月額1,294,000円・期末手当3.4月・調査研究広報滞在費月100万円・立法事務費月65万円・議員関係経費20,489百万円を確認した。"
+  },
+  {
+   "id": "c_calc",
+   "statement": "歳費1,294,000円に12か月分と期末手当3.4か月分を掛けると一人あたり年19,927,600円。31人分は617,755,600円で、約6.18億円（画面では約6.2億円）。",
+   "source_type": "primary",
+   "source_url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/osirase/kaikei-gaiyou8.pdf/$File/kaikei-gaiyou8.pdf",
+   "evidence_note": "上の一次資料の1,294,000円と3.4か月を使った自作の掛け算。1,294,000×(12+3.4)=19,927,600、×31=617,755,600。端数の丸めは画面とナレーションのみで使用し、元の数値は説明欄に載せる。"
+  }
+ ],
+ "needs_research": [],
+ "hook_card": false,
+ "nolong": false,
+ "nolink": true,
+ "tags": [
+  "議員定数",
+  "比例代表",
+  "衆議院",
+  "歳費",
+  "予算",
+  "政治制度",
+  "雑学",
+  "Shorts"
+ ],
+ "credit": "・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の議事堂・議場の映像ではありません\n・図・表：自作（衆議院の法案要綱・令和8年度予算概算要求の数値に基づく）"
+}

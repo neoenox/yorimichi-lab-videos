@@ -207,6 +207,36 @@ def brief_check(path):
     return issues
 
 
+def bg_check(path):
+    """レンダラ用 spec の背景が標準 v1.2（背景は動画のみ）に従うか検査する。
+    - scenes[].vid（動画背景）が無い場面は静止画背景になる → ERROR
+    - 説明のためのフリップ（scenes[].flip: true）とエンドカード（end: true）は対象外
+    """
+    data = load_json(path)
+    scenes = data.get('scenes') or []
+    issues = []
+    if not scenes:
+        issues.append(err('scenes が空'))
+        return issues
+    for i, s in enumerate(scenes, 1):
+        if s.get('end'):
+            continue
+        if s.get('flip'):
+            continue
+        if not (s.get('vid') or '').strip():
+            issues.append(err('Scene %d: 動画背景（vid）が無い。標準 v1.2 で背景は動画のみ（静止画は説明用フリップの前景だけ許可）' % i))
+    return issues
+
+
+def cmd_bg_check(args):
+    issues = bg_check(args.spec)
+    print_issues(issues)
+    if [m for lv, m in issues if lv == 'ERROR']:
+        print('ERROR あり: 背景を動画（vid）に差し替えるか、説明用フリップなら scenes[].flip: true を付ける')
+        return 1
+    return 0
+
+
 def to_spec(data, slug, art=None, pron=None, out=None, long_id=None, long_title=None, credit=None, art_map=None):
     """標準 JSON → 既存レンダラ（scripts/make_short2.py）の spec。"""
     if art_map is None:
@@ -366,6 +396,10 @@ def main():
     p.add_argument('--credit', help='概要欄のクレジット行（素材の実態に合わせる）')
     p.add_argument('--art-map', help='シーン別の背景リスト（JSON配列。シーン数と同じ長さ）')
     p.set_defaults(func=cmd_to_spec)
+
+    p = sub.add_parser('bg-check', help='レンダラ用 spec の背景が v1.2（動画のみ）に従うか検査')
+    p.add_argument('spec')
+    p.set_defaults(func=cmd_bg_check)
 
     p = sub.add_parser('list', help='shorts/ の制作状況')
     p.set_defaults(func=cmd_list)
