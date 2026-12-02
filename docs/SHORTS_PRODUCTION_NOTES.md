@@ -506,6 +506,18 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - **画像生成は OpenRouter クレジット依存**: 2026-12-02 に `tools.generate_image` を6並列で呼んだところ、全件が `Insufficient credits. Add more using https://openrouter.ai/settings/credits` で失敗した（モデル `openrouter/microsoft/mai-image-2.7-flash`）。失敗時はファイルが作られないので、成功を前提に `art_map.json` を書かない。再試行はユーザーがクレジットを補充してから。失敗ジョブの再リクエストは不要。
 - **OpenRouter は手順書の指定ではない**: 上のモデルはハーネス側の `tools.generate_image` 既定値で、エージェントがモデルを選んだわけではない（ツールの規則で明示指定は禁止）。リポジトリの画像生成ルートは `docs/KNOWHOW.md` の通り `scripts/gen_image_cdp.py`（Chrome CDP 9222＋ChatGPT ログイン）で、bsk 版は非推奨。2026-12-02 時点で CDP 9222 は停止中、`scripts/freevideo_api.py` / `gen_image_cdp.py` / `codex_art.py` は存在する。**画像生成の前に KNOWHOW.md のルートを確認すること**。
 
+## FreeVideo の「テキストから画像へ」で背景画像を作る（2026-12-02 調査）
+
+- FreeVideo は動画だけでなく **テンプレート内に画像生成** がある。UI（http://127.0.0.1:8188/ ）の「テンプレート」→ 検索 `Z-Image` → **「Z-Image-Turbo Int8: テキストから画像へ」** を選ぶ。`scripts/freevideo_api.py` は動画ノード（`FreeVideoGenerate`）専用で、画像テンプレートはこの API からは実行できない。
+- 初期状態ではモデルが3つ不足していてワークフローが実行できない。Int8 版の要件は合計 **11.33 GB**（非 Int8 版は 19.27 GB）。E ドライブ空き 452 GB を確認済み。
+- エラー画面の「URLをコピー」ボタンで出る URL は HuggingFace の `blob` 形式。ダウンロードには `blob` を `resolve` に替えて curl で取得し、ComfyUI のモデルディレクトリへ置く。2026-12-02 に原文確認した URL:
+  - vae: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors` → `models/vae/`（319.7 MB、取得済み。実ファイル 335,304,388 bytes）
+  - text encoder: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors` → `models/text_encoders/`（5.25 GB）
+  - diffusion model: `https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors` → `models/diffusion_models/`（5.78 GB）
+- クリップボードの読み取りはブラウザで拒否される。URL を知るには、ボタンを押す前に `navigator.clipboard.writeText` を差し替えて引数を `window` に記録し、押した後に読む方法を使った。
+- GUI の「〇〇をダウンロード」ボタンは押しても進捗が出なかった（要ログインの可能性。未確認）。上の URL 直接取得で代替した。
+- モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
+
 **資料画像の扱い（重要）**
 
 - Wikimedia Commons `File:Minamoto no Yoritomo.jpg`（1584x1974）を使用。ライセンスは `PD-Art` + `PD-old-100-expired`（deathyear=1205）
