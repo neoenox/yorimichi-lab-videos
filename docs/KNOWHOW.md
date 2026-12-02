@@ -16,6 +16,7 @@
 2026-12-01の当日ニュースShort（完全失業率2.4%＝`shitsugyoritsu_2026_10`）の出典・AI生成動画の背景・確認範囲は [`research/20261201_shitsugyoritsu_short.md`](research/20261201_shitsugyoritsu_short.md)。**最初のクリップの先頭フレームに人物を置くプロンプト**、`freevideo_batch.py` が待ち行列の待ち時間も上限に数えて重複を積む件、`freevideo_api.py`/`freevideo_batch.py` が HEAD に無く commit 2d0dff7 から復元した件は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 2026-12-02のボーナス平均Short（`bonus_heikin_2026`）の出典・制作・確認範囲は [`research/20261202_bonus_heikin_short.md`](research/20261202_bonus_heikin_short.md)。`to-spec` が `claim_ids` を写さないこと、ChatGPT画像生成の利用制限とbskでの画像取得、FreeVideoの文字混入時の作り直しは [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 2026-12-02の議員定数Short（`giin_teisu_31`）の出典・制作・確認範囲は [`research/20261202_giin_teisu_short.md`](research/20261202_giin_teisu_short.md)。異体字の読み間違い、実尺が45秒を超えた時の詰め方は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
+2026-12-02の当日ニュースからショーツ候補4件（半導体市場1.8兆ドル／消費者態度指数34.5／エゾシカ100万頭超／最高裁の記録提供命令）を選定。一次資料の確認状況・既出除外・未確認事項は [`research/20261202_news_topic_candidates.md`](research/20261202_news_topic_candidates.md)。エゾシカと最高裁は一次資料未確認のため制作前にもう一度照合する。
 人物あり／なし比較Shorts（2026-11-27）: 描画ではローカル `make_short2.py` が `vid` を無視する落とし穴、末尾カードのCTA、ytcore用 `channel.toml` の復元は [`research/20261127_person_experiment_build.md`](research/20261127_person_experiment_build.md)。台本・動画レビューの採否（AI総評に依存せず原文照合で判断）は [`research/20261127_person_experiment_reviews.md`](research/20261127_person_experiment_reviews.md)。
 夕焼けShort v10（ピアノ41 → channel.toml 既定のピアノ12へ戻す、v9 の `apply_bgm()` を削除）の手順・BGM混入の相関による確認実測は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「夕焼けShort v10」節。slug は `solo_sunset_v10`。
 
@@ -58,6 +59,7 @@
 **「冒頭に人の姿を出すと継続率が上がるか」は検証待ちの仮説**（2026-11-27 オーナーの気づき）。ショーツにはサムネイルが無いので、冒頭1〜2秒の映像に人物を出すかどうかをテスト変数として扱う。**まだ制作ルールには入っていない**。実測で確認できてから反映する。詳細は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md) の「検証待ちの仮説」節。
 
 2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
+画像生成の道具は 2026-12-02 に再確認: FreeVideo のテンプレート「**Z-Image-Turbo Int8: テキストから画像へ**」で背景の静止画を作れる（モデル 11.33 GB の初回配置が必要）。モデル URL と配置先、GUI の操作手順は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「FreeVideo の『テキストから画像へ』で背景画像を作る」節。
 h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
