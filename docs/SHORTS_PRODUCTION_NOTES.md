@@ -1121,3 +1121,13 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - `check_short_evidence.py` は `www.wsts.org` と `wsts.tsia.org.tw` を公式ドメイン一覧に持たない。primary でも `公式ドメイン外。一次資料として妥当か人を確認` の WARN が出るが、プレスリリース原文を確認済みなら警告を消すために検査ルールを緩めない。
 - 描画前に実尺を見積もれる。VOICEVOX の `/audio_query` + `/synthesis`（speaker=四国めたんノーマル、speedScale=0.95、intonationScale=1.08、prePhonemeLength=0.1、postPhonemeLength=0.3、24000Hz）で各シーンの wav 長を測り、`合計 + 0.35×シーン数 + 0.25 + 0.6` を足す。193字・6シーンでは 41.38秒＋2.95秒＝44.33秒で、30〜45秒に収まる前に判断できた。確定値は `make_short2.py` の `narration N s` と ffprobe で読む。
 - この台本では読み辞書が空でも kana は自然だった（半導体=ハンドオタイ、AI=エエアイ、WSTS=ダブリュウエスティイエス）。カタカナ指定でアクセントが崩れる例があるため、既定読みが壊れる語だけ辞書に入れる方針を維持。
+
+## 描画エンジンの挙動差を repo 側へ吸収（2026-12-02）
+
+外部パッケージ `ytcore`（`E:\yt-shorts-kit`）と repo 内 `scripts/make_short2.py` が別々に進化し、動画背景の本だけ ytcore を使い `inspect.getsource → exec` で描画関数を差し替える運用が常態化していた（`build_solo_sunset_v4..v10.py` ほか）。repo 側へ吸収した実測。
+
+- **動画背景**: `background(spec, sc, seg, ratio)` を置き、`sc['vid']` があれば `vid_frame()`（ffprobe で実尺を読んで `setpts` でスロー再生、`minterpolate` で補間、cover で 1080x1920、`dim` で暗くする）、無ければ従来の静止画 cover（`art`）。ffmpeg/ffprobe は `tools/ffmpeg/bin` → 環境変数 → PATH の順に探し、外部パッケージに依存しない。
+- 実測: `vid_frame('assets/shitsugyoritsu_2026_10/fv/clip1.mp4', 0.55, 0, 3.0)` で2フレーム取得 → 1080x1920 RGB。`_close_videos()` で ffmpeg を回収（残プロセス0）。**未確認: 全編描画・音声・字幕の突き合わせ**（2フレームの取り出しのみ確認）。
+- **BGM**: `make_short.py` が `assets/bgm_maou/maou_bgm_piano12.mp3` を直書きし、`spec['bgm']` の曲名を無視していた（`solo_sunset_v9` は実行時に BGM 辞書を差し替えて回避していた）。`bgm_of(spec)` が `channel.toml` の `[bgm] file`（既定曲）/`dir`+`pattern`（曲名 `piano41` など）を読むようにした。存在しない曲名は SystemExit。概要欄の音楽クレジットも同じ値になる。既存 spec 516件すべてが解決できることを確認済み。
+- 回帰テスト: `tests/test_render_source.py`（背景の選択と BGM 解決、6件）。
+- **未実施**: `build_*.py` の ytcore 利用の全廃（`build_shitsugyoritsu_2026_10.py` は公開済みフレームとの同一性を保つため ytcore のまま）、`exec` 差し替えスクリプトの整理、`hook_card` の既定値（repo `False` / ytcore `True`）の統一。

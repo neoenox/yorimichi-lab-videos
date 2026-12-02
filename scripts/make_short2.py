@@ -1,13 +1,13 @@
 """汎用の縦型Short（1080x1920）。長尺のイラストを背景に、見出し→要点→最後に本動画への誘導。
 usage: python scripts/make_short2.py <slug>     # data/short_<slug>.json から out/short_<slug>.mp4, _subtitles.srt, _description.md
-spec: title, long_id, long_title, pron(JSON), hook, notes, art, scenes[{text,big,sub,src,art,col}]。最後の場面は end:true（本動画のタイトルと誘導を出す）。
+spec: title, long_id, long_title, pron(JSON), hook, notes, art, bgm, scenes[{text,big,sub,src,art,vid,col}]。最後の場面は end:true（本動画のタイトルと誘導を出す）。
 ナレーションの数字・限定は長尺の台本（docs/themes/*/09_script_v2.md）と一致させる。VOICEVOXが 127.0.0.1:50021 で動いていること。"""
-import json, subprocess, sys
+import json, os, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_short as M
-from make_short import ROOT, W, H, FPS, GOLD, WHITE, DIM, font, wrap, panel, synth, display, chunks, mix
+from make_short import ROOT, W, H, FPS, GOLD, WHITE, DIM, font, wrap, panel, synth, display, chunks, mix, bgm_of
 import rich_text as rich
 
 COLS = M.COL
@@ -28,6 +28,66 @@ def bg(path, zoom, dim=0.55, fit=1.12):
     cw, ch = W / z, H / z
     cx, cy = im.width / 2, im.height / 2
     return im.crop((round(cx - cw / 2), round(cy - ch / 2), round(cx + cw / 2), round(cy + ch / 2))).resize((W, H), Image.BILINEAR)
+
+
+_VID = {}
+
+
+def _ff(name):
+    """ffmpeg / ffprobe の場所。同梱の tools/ffmpeg/bin → 環境変数 → PATH の順に探す（外部パッケージに依存しない）。"""
+    bundled = ROOT / 'tools' / 'ffmpeg' / 'bin' / (name + ('.exe' if sys.platform == 'win32' else ''))
+    if bundled.is_file():
+        return str(bundled)
+    return os.environ.get(name.upper()) or shutil.which(name) or name
+
+
+def _close_videos():
+    """動画背景の ffmpeg を全部回収する（場面ごとに1本起動している）。"""
+    for p in _VID.values():
+        try:
+            p.stdout.close()
+        except OSError:
+            pass
+        try:
+            p.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            p.kill(); p.wait()
+    _VID.clear()
+
+
+def vid_frame(path, dim, key, dur):
+    """動画背景（AI生成クリップ）。ループも逆再生もせず、クリップ全体を場面の長さ dur 秒へ伸ばして再生する（スロー）。
+    間は minterpolate で補間し、cover で 1080x1920 に切り出し、dim で暗くして、1フレームずつ読む。
+    場面の開始から終了まで時刻順に呼ばれる前提（render が時刻順に回す）。"""
+    k = (path, key)
+    if k not in _VID:
+        src = ROOT / path
+        L = float(subprocess.check_output([_ff('ffprobe'), '-v', 'error', '-select_streams', 'v:0',
+                                           '-show_entries', 'stream=duration', '-of', 'csv=p=0', str(src)]).decode().split()[0])
+        f = max(1.0, (dur + 0.1) / L)   # 少し長めに伸ばし、最後のフレームは tpad で保持（足りなくならないように）
+        vf = (f'setpts={f:.4f}*PTS,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1,tpad=stop_mode=clone:stop_duration=2,'
+              f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},'
+              f'lutrgb=r=val*{dim}:g=val*{dim}:b=val*{dim}')
+        _VID[k] = subprocess.Popen([_ff('ffmpeg'), '-v', 'error', '-i', str(src), '-an', '-vf', vf,
+                                    '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], stdout=subprocess.PIPE)
+    buf = _VID[k].stdout.read(W * H * 3)
+    if len(buf) != W * H * 3:
+        p = _VID.pop(k)
+        try:
+            p.stdout.close()
+        except OSError:
+            pass
+        p.wait()
+        raise RuntimeError('動画背景クリップを読み切れませんでした: %s (ffmpeg=%s)' % (path, p.returncode))
+    return Image.frombytes('RGB', (W, H), buf)
+
+
+def background(spec, sc, seg, ratio):
+    """場面の背景。sc['vid']（AI生成の動画）があればそれを使い、無ければ静止画を cover で切り出す。"""
+    dim = sc.get('dim', 0.55)
+    if sc.get('vid'):
+        return vid_frame(sc['vid'], dim, seg['i'], seg['end'] - seg['start'] + 0.55).convert('RGBA')
+    return bg(sc.get('art') or spec['art'], ratio, dim, spec.get('bg_fit', 1.12)).convert('RGBA')
 
 
 def draw_tiktok_end(d, spec, A):
@@ -114,7 +174,7 @@ def render(spec, segs, total, out_mp4, slug):
         sc = spec['scenes'][seg['i']]
         k = t - (seg['start'] - 0.2); a = min(1.0, max(0.0, k / 0.35))
         ratio = min(1.0, k / max(1.0, seg['end'] - seg['start']))
-        im = bg(sc.get('art') or spec['art'], ratio, sc.get('dim', 0.55), spec.get('bg_fit', 1.12)).convert('RGBA')
+        im = background(spec, sc, seg, ratio)
         draw_scene(im, sc, spec, a)
         if spec.get('hook_card', False):
             draw_hook(im, spec, t)
@@ -131,6 +191,7 @@ def render(spec, segs, total, out_mp4, slug):
                 rich.draw_center(d, 505, y - 42, ln, font(60), (255, 252, 239, 255), (255, 208, 122)); y += 84
         proc.stdin.write(im.convert('RGB').tobytes())
     proc.stdin.close(); proc.wait()
+    _close_videos()
 
 
 def description(spec):
@@ -148,7 +209,7 @@ def description(spec):
 ■ 出典・クレジット
 {spec.get('credit') or '・イラスト：ChatGPT(OpenAI)による生成イラスト（イメージです。実在の資料の複製ではありません）'}
 ・音声：VOICEVOX:四国めたん
-・音楽：魔王魂（https://maou.audio/）ピアノ12（作曲：森田交一。音量調整を行っています）
+{bgm_of(spec)[1] or '・音楽：魔王魂（https://maou.audio/）ピアノ12（作曲：森田交一。音量調整を行っています）'}
 
 ■ このチャンネルについて
 寄り道ラボは、ふと気になったことを、資料やデータで調べる解説チャンネルです。
