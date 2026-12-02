@@ -73,11 +73,19 @@
 - NHK 2026-12-02 14:24: https://news.web.nhk/newsweb/na/nd-20261202de84957 （「関係者への取材でわかりました」）
 - 未確認: 国際会議の決定文書（水産庁／ICCAT）。一次資料が取れるまで `needs_research`。
 
-### 追加候補C: ウォーレン・バフェット氏の死去（96歳）
+### 追加候補C（一次資料確認済み・ユーザー希望）: ウォーレン・バフェット氏の死去（96歳）
 
 - slug 案: `buffett_96`
-- NHK 2026-12-02 08:25（14:43 更新）: https://news.web.nhk/newsweb/na/nd-20261202de84773
-- 未確認: バークシャー・ハサウェイ公式の発表原文。一次資料が取れるまで `needs_research`。
+- 問い案: 「『投資の神様』と呼ばれたバフェット氏、本人はどう呼ばれたかった？」
+- 結論の方向性: 追悼文でグレッグ・アーベルは「how he wished to be remembered」の問いに、バフェットが父と同じ言葉 **teacher（教師）** を選んだと書いている。世間の「投資の神様」に対して、本人は教える人でありたかった。
+- 一次資料（2026-12-02 に原文確認）:
+  - バークシャー公式発表 2026-12-01「Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus」: 96歳で死去、Chairman Emeritus だった。https://www.berkshirehathaway.com/dec0126.pdf
+  - 同発表に添付されたアーベルの追悼文 "Warren Buffett, The Great American": "Asked once how he wished to be remembered, Warren chose the same word he used for his father: teacher."／「知識を抱え込まずに与え続けた」／1965年に業績不振のニューイングランド系繊維工場を引き継いだ（創業ではない）。
+  - 2026-11-16 サンクスギビング・メッセージ: 6,150 A株を B株9,225,000株に転換して4財団へ寄付。「親切は無償で貴重、しかも Charlie と私が買ったどの資産より複利で増える」と書いている。https://www.berkshirehathaway.com/news/nov1626.pdf
+  - 2026-09-18 発表: Chairman Emeritus 就任（取締役は留任）、ハワード・バフェットが会長就任、アーベルがCEO。「Father Time always wins」。https://www.berkshirehathaway.com/news/sep1826.pdf
+  - ニュース一覧: https://www.berkshirehathaway.com/news/2026news.html
+- 二次資料: NHK 2026-12-02 08:25（14:43 更新）https://news.web.nhk/newsweb/na/nd-20261202de84773 （「投資の神様」と呼称）
+- 注意: 「teacher」はアーベルが追悼文で伝えた逸話であり、本人の肉声・録音ではないと明記する。資産額・投資成績・「一度も損をしたことがない」等の未確認数字は書かない。
 
 ### 既出チェック
 
