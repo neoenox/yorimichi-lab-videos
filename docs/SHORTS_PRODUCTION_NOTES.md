@@ -503,6 +503,7 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - PATH 上の `python` は Microsoft Store のスタブ（`C:\Users\neoen\AppData\Local\Microsoft\WindowsApps\python.exe`）で、`--version` が `Python ` を出して終了コード 1 になる。`shorts_standard.py` は PyYAML を必要とするため、このスタブでは動かない。
 - **Python 3.12.10 を明示パスで使う**: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`（PyYAML 6.0.3 確認済み）。PowerShell では `& "C:\...\python.exe" scripts/shorts_standard.py brief-check ...` の形で呼ぶ。`py` コマンドは未インストール。Python311 フォルダには python.exe が無く、Scripts 配下の CLI のみ。
 - 検索バックエンドが無いときの出典取得: `tools.websearch` は HTTP 402、`agent-reach doctor --json` は出力なし、`mcporter` 未検出。Code Mode の `fetch("https://r.jina.ai/<URL>")` なら NHK 記事と企業公式 PDF の本文を Markdown として取得できた（2026-12-02 実測）。PDF も同じ経路で原文照合できる。
+- **画像生成は OpenRouter クレジット依存**: 2026-12-02 に `tools.generate_image` を6並列で呼んだところ、全件が `Insufficient credits. Add more using https://openrouter.ai/settings/credits` で失敗した（モデル `openrouter/microsoft/mai-image-2.7-flash`）。失敗時はファイルが作られないので、成功を前提に `art_map.json` を書かない。再試行はユーザーがクレジットを補充してから。失敗ジョブの再リクエストは不要。
 
 **資料画像の扱い（重要）**
 
