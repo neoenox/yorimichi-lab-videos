@@ -74,11 +74,33 @@ def vid_frame(path, dim, key, dur):
     return Image.frombytes('RGB', (W, H), buf)
 
 
+_FLIP = {}
+
+
+def flip_panel(path, dim=0.55):
+    """説明のためのフリップ（標準 v1.2 で許可された静止画の使い方）。
+    背景として敷かず、暗い下地の上にカードとして中央に置く（Ken Burns なし、資料は暗くしすぎない）。"""
+    key = (path, round(dim, 2))
+    if key not in _FLIP:
+        im = Image.open(ROOT / path).convert('RGB')
+        s = min(W / im.width, H / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        _FLIP[key] = ImageEnhance.Brightness(im).enhance(min(1.0, dim + 0.45))
+    im = _FLIP[key]
+    canvas = Image.new('RGB', (W, H), (7, 24, 36))
+    canvas.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
+    return canvas
+
+
 def background(spec, sc, seg, ratio):
-    """場面の背景。sc['vid']（AI生成の動画）があればそれを使い、無ければ静止画を cover で切り出す。"""
+    """場面の背景。sc['vid']（AI生成の動画）を最優先する（標準 v1.2: 背景は動画のみ）。
+    vid が無く `flip: true` なら、静止画を説明用のフリップ（前景のカード）として置く。
+    vid も flip も無い場面は祖父扱い（v1.2 より前に作った spec）で、従来どおり art を背景に敷く。"""
     dim = sc.get('dim', 0.55)
     if sc.get('vid'):
         return vid_frame(sc['vid'], dim, seg['i'], seg['end'] - seg['start'] + 0.55).convert('RGBA')
+    if sc.get('flip'):
+        return flip_panel(sc.get('art') or spec['art'], dim).convert('RGBA')
     return bg(sc.get('art') or spec['art'], ratio, dim, spec.get('bg_fit', 1.12)).convert('RGBA')
 
 

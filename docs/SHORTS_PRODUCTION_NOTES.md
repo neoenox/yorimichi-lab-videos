@@ -1151,3 +1151,4 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - 機械検査を追加: `python scripts/shorts_standard.py bg-check data/short_<slug>.json`。`scenes[].vid` が無い場面を ERROR（`end: true` のエンドカードと `scenes[].flip: true` の説明フリップは対象外）。実測: `data/short_wsts_semiconductor_18t.json` は rc=1（Scene 1..にERROR）、`data/short_solo_shitsugyoritsu_2026_10.json`（`vid` あり）は rc=0。
 - 回帰テスト: `tests/test_render_source.py` に3件追加（動画背景OK／静止画背景ERROR／`flip` は許可）。tests 62件すべて PASS。
 - 既存 spec は祖父扱いで描画・公開を維持し、作り直すときに動画背景へ差し替える。継続率への効果は未実測。
+- **flip は検査と描画の両方で意味を持つ**: `flip: true` の場面は `make_short2.flip_panel()` が静止画を暗い下地の上のカードとして中央に置く（Ken Burns なし、資料は暗くしすぎない）。`bg()`（背景に敷く）は使わない。`vid` も `flip` も無い場面は v1.2 より前の spec として従来どおり背景描画（祖父扱い、`bg-check` は ERROR）。実測: 400x300 の画像を `flip: true` で描くと 1080x1920 のカード、端は下地の (7,24,36)、`bg()` は呼ばれない。

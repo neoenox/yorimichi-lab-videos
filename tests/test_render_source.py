@@ -80,3 +80,21 @@ def test_bg_check_allows_explanatory_flip(spec_file):
     import shorts_standard as S
     issues = S.bg_check(spec_file([{'art': 'assets/x/art/fig.png', 'flip': True}, {'end': True}]))
     assert [m for lv, m in issues if lv == 'ERROR'] == []
+
+
+def test_background_draws_flip_as_panel_not_background(called, tmp_path):
+    """flip: true の静止画は背景ではなく説明用フリップ（カード）として置く。"""
+    art = tmp_path / 'fig.png'
+    art.write_bytes(b'')  # 中身は使わない（Image.open を差し替える）
+    img = ms2.Image.new('RGB', (400, 300), (200, 200, 200))
+    monkeypatch = pytest.MonkeyPatch()
+    try:
+        monkeypatch.setattr(ms2.Image, 'open', lambda p: img)
+        im = ms2.background({'art': 'unused'}, {'art': str(art), 'flip': True},
+                            {'i': 0, 'start': 0.0, 'end': 3.0}, 0.5)
+    finally:
+        monkeypatch.undo()
+    assert im.size == (1080, 1920)
+    assert im.mode == 'RGBA'
+    assert called == []          # bg() には渡っていない＝背景として敷いていない
+    assert im.getpixel((5, 5))[:3] == (7, 24, 36)   # 下端は暗い下地のまま
