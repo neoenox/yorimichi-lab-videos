@@ -47,7 +47,6 @@
   "via": "api",
   "superseded": [],
   "deleted": [
-   "sssShJbmsfM",
    "sssShJbmsfM"
   ]
  },
@@ -189,7 +188,6 @@
   "via": "browser",
   "superseded": [],
   "deleted": [
-   "BptkrZKjZKA",
    "BptkrZKjZKA"
   ],
   "finished": true
@@ -302,17 +300,18 @@
   ]
  },
  "short_moon": {
-  "video_id": "mQwLsy6OqsY",
+  "video_id": "4z1hrhlukfo",
   "privacy": "private",
-  "via": "browser",
+  "via": "api",
   "superseded": [],
   "deleted": [
-   "dvzkMUS_i14"
+   "dvzkMUS_i14",
+   "mQwLsy6OqsY"
   ],
   "finished": true
  },
  "short_islands": {
-  "video_id": "JWfCtCq1Zjg",
+  "video_id": "GiWfFDi9MFY",
   "privacy": "private",
   "via": "api",
   "superseded": [],
@@ -327,7 +326,6 @@
   "via": "api",
   "superseded": [],
   "deleted": [
-   "71aUPEXqklE",
    "71aUPEXqklE"
   ]
  },
@@ -346,7 +344,6 @@
   "via": "api",
   "superseded": [],
   "deleted": [
-   "bnpUMtqVNe4",
    "bnpUMtqVNe4"
   ]
  },
@@ -384,7 +381,6 @@
   "via": "api",
   "superseded": [],
   "deleted": [
-   "dBs6pF-Qz2w",
    "dBs6pF-Qz2w"
   ]
  },
@@ -507,12 +503,13 @@
   "superseded": []
  },
  "short_lightning": {
-  "video_id": "smfBjHIV_zA",
+  "video_id": "ctOtbHlveVU",
   "privacy": "private",
   "via": "api",
   "superseded": [],
   "deleted": [
-   "247MDXfVJlM"
+   "247MDXfVJlM",
+   "smfBjHIV_zA"
   ]
  },
  "short_worldmap": {
