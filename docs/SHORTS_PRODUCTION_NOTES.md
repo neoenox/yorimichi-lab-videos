@@ -1204,3 +1204,11 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - ffmpeg の rawvideo `Broken pipe` は v2〜v10 と同じ既知の stderr。出力のストリーム・尺は正常。
 - 機械検証: `blackdetect`（0.5秒・pix_th=0.10）で長い黒画面なし、`freezedetect`（2秒）で凍結なし、`volumedetect` は mean -17.1 dB / max -1.4 dB で無音でない。字幕SRTの時刻はナレーションタイムラインと整合。5点（3/12/22/33/43秒）のフレームは各約1MBで単調な静止画ではない。
 - **未確認**: フレームの目視（この環境では画像を表示できない）、連続再生、実聴、スマホ実機。公開可否はオーナーの目視レビュー後。`pack_short.py edo_kuiki --tags=江戸時代,江戸,朱引,地図,東京,歴史,雑学,検証` で `upload/short_edo_kuiki/` に投稿パック作成済み。
+
+## edo_kuiki 改訂：sub カード廃止＋朱引模式図（2026-12-03 オーナー指示）
+
+- **下の小カード（sub）を全シーン廃止**: `sub` は result.json の `caption[1]` 由来。`caption` を1要素にして `to-spec` → `data/short_edo_kuiki.json` の各 scene から `sub` キーを除去すれば `make_short2.py` はパネルを描かない（`if sc.get('sub')` が falsy）。`big`（caption[0]）は残る。
+- **地図は flip シーンで出す**: `scenes[i].flip: true` + `art: <png>`。ただし `background()` は `vid` を最優先するため、**flip にする場面は `vid` を必ず外す**（残すと動画が優先され地図が出ない）。bg-check は flip を免除する。flip_panel は静止画を暗い下地の中央カードとして置くだけで Ken Burns なし → このシーンは約11.6秒の静止になる。
+- **区界ポリゴンの出所**: niiyz/JapanCityGeoJson の `geojson/custom/tokyo23.json`（国土数値情報 N03 由来・23区 MultiPolygon・約900KB）を `assets/edo_kuiki/tokyo23_wards.geojson` に保存。scripts/make_edo_kuiki_map.py がメルカトル投影で 1080x1280 の模式図を生成（朱引内=金・一部=淡金・圏外=暗、朱引線=赤ポリライン、河川ラベル・凡例・出典注記入り）。
+- **朱引線は模式図**: 実測ではなく主要河川（荒川・中川≈旧中川/新宿川・目黒川・神田上水・石神井川下流）の概略ポリライン。画像内と概要欄に「模式図」と明記済み。正確な測量図ではない。
+- **to-spec の出力先は `shorts/<slug>/short_spec.json`**（data/ ではない）。data spec は従来どおり手動で vid/flip/claim_ids を足す。claim_ids 復元は result.json の scenes 順で対応付ける。
