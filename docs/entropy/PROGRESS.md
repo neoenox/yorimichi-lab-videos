@@ -60,7 +60,7 @@
 | BUG-4 | `fetch_portraits_<topic>.py` 9本が同一ロジックを複製（UA・リトライ・メタデータ形式が微妙に分岐する余地） | 次の肖像案件で10本目のコピーが生まれる | `portrait_fetch.py` を標準化（B3）。entropy_check WARN で新規の非準拠を警告 |
 | BUG-5 | 戦場図生成が「gmaps.Maps 派生4本」と「自前モザイク6本」の2世代混在 | モザイク・水域判定・タイルキャッシュの実装が2系統 | gmaps.Maps を正本に表で明記＋WARN。旧6本は凍結（移行は出力差分リスクで見送り） |
 | BUG-6 | `hn_*` 26本のうち `hn_text.py` 以外は外部 importer ゼロだが tracked のまま | 旧 Honnoji パイプラインが現役に見える | 凍結確定（B2）。表に明記 |
-| BUG-7 | 台帳の不整合3件（check_ledger --api で検出）: `short_islands` は現行 video_id が自身の `deleted` にも入っている／`short_moon`・`short_lightning` の現行 ID が YouTube 上に存在しない | 台帳を信じて予約変更・概要更新すると存在しない動画を操作しようとする | `check_ledger.py` で再発防止。データ修正は YouTube 側の実態確認が必要なためオーナー判断待ち（TASKS.md） |
+| BUG-7 | 台帳の不整合3件（check_ledger --api で検出）: `short_islands`/`short_moon` は差し替え後の新IDが台帳書き込みから漏れ、`short_lightning` は現行IDが YouTube 上に存在しない | 台帳を信じて予約変更・概要更新すると存在しない動画を操作しようとする | **解消**: islands→`GiWfFDi9MFY`、moon→`4z1hrhlukfo`（いずれも quota_run_state の replace 記録と一致・public確認）、lightning→`ctOtbHlveVU`（オーナー判断）。`check_ledger --api` 全件問題なし。差し替え時の台帳書き込み漏れの原因究明は未了 |
 
 ## 前後比較表（随時更新）
 

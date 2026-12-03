@@ -22,7 +22,7 @@
 | 15 | 前後比較表・発見バグ一覧の最終まとめ（PROGRESS.md に集約） | done (2026-12-03) | 最終 |
 | 16 | `yt_api` の importlib 迂回を残り4本も sys.path 方式に統一 + entropy_check に WARN 追加 | done (2026-12-03) | B7 |
 | 17 | `check_ledger.py` 新設（台帳の offline + `--api` 全件突合）。初回実行で BUG-7 を検出 | done (2026-12-03) | B7 |
-| 18 | BUG-7 の台帳データ修正: `short_islands`（現行IDが deleted と重複）・`short_moon`/`short_lightning`（YouTube 上に存在しない）の実態確認と台帳更新 | pending-owner | — |
+| 18 | BUG-7 の台帳データ修正: islands/moon は replace 記録と一致する新IDに、lightning はオーナー判断で fv2 版に修正。`check_ledger --api` 全件問題なし | done (2026-12-03) | — |
 | 19 | `vp.py` のテスト穴: `tests/` に spec→still の軽量テストを追加（vp.py は60日で13回変更のホットスポットだが pytest 対象のテストなし） | pending | — |
 | 20 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*・_chain_* 等約20本）の棚卸し | done (2026-12-03): 全件が 2026-10-21〜11-04 の日付つき一回限りで、対象作業は台帳・マーカー（short_cta_done.json 等）と整合。再実行しない。凍結済み | — |
 | 21 | detour-lab `build_dark_sky.py` の確認 | done (2026-12-03): 別リポジトリで shorts_pipeline 移行済み・entropy phase3 成果物コミット済み。対象外 | — |
@@ -30,6 +30,6 @@
 ## 確認待ち（人が決めるもの）
 
 - ~~`spec_kit.py` の削除可否~~ → 解決（B6 で anesonnet系に配線済み。anedeepseek系は凍結）
-- BUG-7: YouTube 上で削除済みと思われる3本（short_islands / short_moon / short_lightning）の台帳修正は、Studio で実態を確認してから行う（オーナー判断）
+- ~~BUG-7~~ → 解消（2026-12-03）。残課題: 差し替え時に台帳書き込みが失われた原因の究明（replace_short 経路で cmd_upload の台帳更新が別書き込みに上書きされた可能性）と、旧版 `DvZPhYeA8hQ`（lightning・現在 public）の扱い
 - `hn_*` を凍結してよいか（本能寺の変の再制作予定があるか）
 - `fetch_portraits_*` / `*_maps.py` の共通層新設は「新しい抽象の導入」にあたるため、方針だけ決めて実装は別バッチ
