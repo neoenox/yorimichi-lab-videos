@@ -1,0 +1,92 @@
+{
+ "title": "江戸の範囲は、今の東京のどこまで？ 朱引線で確かめる",
+ "hook": "江戸って、今の東京でどこまで？ 境目は幕府が決めました。",
+ "notes": "・江戸の範囲は長く曖昧で、町奉行支配場・寺社勧化場・江戸払御構場所・札懸場など行政系統ごとに異なる範囲が併存していた。\n・文政元年（1818年）12月、幕府（老中阿部正精）が「別紙絵図朱引ノ内ヲ御府内ト相心得候様」として、絵図の朱引内を「御府内（江戸）」とする公式見解を示した。\n・朱引の範囲は、東=中川、西=神田上水、南=南品川町を含む目黒川辺、北=荒川・石神井川下流までで、「四里四方」といわれる。\n・朱引の範囲は現在の行政区画では、千代田区・中央区・港区・新宿区・文京区・台東区・墨田区・江東区・品川区の一部・目黒区の一部・渋谷区・豊島区・北区の一部・板橋区の一部・練馬区の一部・荒川区に相当する。\n・明治初期の東京府の管轄も朱引内にほぼ限られ、現在の区画では千代田・中央・港・文京の全域と新宿・台東・墨田・江東の一部に相当した。",
+ "refs": [
+  "江戸の範囲は長く曖昧で、町奉行支配場・寺社勧化場・江戸払御構場所・札懸場など行政系統ごとに異なる範囲が併存していた。 — https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+  "文政元年（1818年）12月、幕府（老中阿部正精）が「別紙絵図朱引ノ内ヲ御府内ト相心得候様」として、絵図の朱引内を「御府内（江戸）」とする公式見解を示した。 — https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+  "朱引の範囲は、東=中川、西=神田上水、南=南品川町を含む目黒川辺、北=荒川・石神井川下流までで、「四里四方」といわれる。 — https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+  "朱引の範囲は現在の行政区画では、千代田区・中央区・港区・新宿区・文京区・台東区・墨田区・江東区・品川区の一部・目黒区の一部・渋谷区・豊島区・北区の一部・板橋区の一部・練馬区の一部・荒川区に相当する。 — https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+  "明治初期の東京府の管轄も朱引内にほぼ限られ、現在の区画では千代田・中央・港・文京の全域と新宿・台東・墨田・江東の一部に相当した。 — https://www.archives.go.jp/exhibition/digital/henbou/contents/04.html"
+ ],
+ "pron": "shorts/edo_kuiki/pron.json",
+ "art": "assets/edo_kuiki/art.png",
+ "scenes": [
+  {
+   "text": "江戸はどこまで？ 幕府が線で決めた",
+   "big": "江戸はどこまで？",
+   "sub": "幕府が線で決めた",
+   "art": "assets/edo_kuiki/art.png"
+  },
+  {
+   "text": "範囲は1818年、幕府が地図に引いた朱色の線、「朱引」で示されました",
+   "big": "1818年に幕府が指定",
+   "sub": "地図の朱線が「朱引」",
+   "art": "assets/edo_kuiki/art.png"
+  },
+  {
+   "text": "それまで江戸の境目は曖昧で、町奉行や寺社、武家で支配が分かれていました",
+   "big": "境目は曖昧だった",
+   "sub": "支配がバラバラ",
+   "art": "assets/edo_kuiki/art.png"
+  },
+  {
+   "text": "幕府は東を中川、西を神田上水、南を目黒川、北を荒川と定めました。四里四方です",
+   "big": "東は中川・西は神田上水",
+   "sub": "南は目黒川・北は荒川",
+   "art": "assets/edo_kuiki/art.png"
+  },
+  {
+   "text": "今の東京でいうと、千代田・中央・港のほぼ全域と、新宿・渋谷・豊島・北・板橋・練馬の一部です",
+   "big": "都心のほぼ全域",
+   "sub": "山手・下町の一部",
+   "art": "assets/edo_kuiki/art.png"
+  },
+  {
+   "text": "東京府もこの範囲を引き継ぎました。境目は、あの朱線です",
+   "big": "東京府も引き継いだ",
+   "sub": "境目は朱線だった",
+   "art": "assets/edo_kuiki/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_ambiguous",
+   "statement": "江戸の範囲は長く曖昧で、町奉行支配場・寺社勧化場・江戸払御構場所・札懸場など行政系統ごとに異なる範囲が併存していた。",
+   "source_type": "primary",
+   "source_url": "https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+   "evidence_note": "東京都公文書館「江戸の範囲-天下の大江戸、八百八町というけれど」の「お江戸の範囲、解釈いろいろ…」節で5つの範囲解釈を確認（2026-12-04 にページを開いて確認）。"
+  },
+  {
+   "id": "c_1818",
+   "statement": "文政元年（1818年）12月、幕府（老中阿部正精）が「別紙絵図朱引ノ内ヲ御府内ト相心得候様」として、絵図の朱引内を「御府内（江戸）」とする公式見解を示した。",
+   "source_type": "primary",
+   "source_url": "https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+   "evidence_note": "同ページ「お江戸の境界、これにて落着。」節。文政元年8月の目付牧助右衛門の伺いと同年12月の阿部正精の答申を確認（2026-12-04）。"
+  },
+  {
+   "id": "c_bounds",
+   "statement": "朱引の範囲は、東=中川、西=神田上水、南=南品川町を含む目黒川辺、北=荒川・石神井川下流までで、「四里四方」といわれる。",
+   "source_type": "primary",
+   "source_url": "https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+   "evidence_note": "同ページに範囲の四方の記述あり。「四里四方」は同ページの町数表の文脈（延宝年間の記述）で確認。境界の細部は模式図で処理する。"
+  },
+  {
+   "id": "c_wards",
+   "statement": "朱引の範囲は現在の行政区画では、千代田区・中央区・港区・新宿区・文京区・台東区・墨田区・江東区・品川区の一部・目黒区の一部・渋谷区・豊島区・北区の一部・板橋区の一部・練馬区の一部・荒川区に相当する。",
+   "source_type": "primary",
+   "source_url": "https://www.soumu.metro.tokyo.lg.jp/01soumu-archives/07edo_tokyo/0712edo_hanni",
+   "evidence_note": "同ページ「現在の行政区画でいえば、次のようになります。」の区一覧を確認（2026-12-04）。動画では主要区に絞ってナレーションし、全区名は概要欄に記載する。"
+  },
+  {
+   "id": "c_meiji",
+   "statement": "明治初期の東京府の管轄も朱引内にほぼ限られ、現在の区画では千代田・中央・港・文京の全域と新宿・台東・墨田・江東の一部に相当した。",
+   "source_type": "primary",
+   "source_url": "https://www.archives.go.jp/exhibition/digital/henbou/contents/04.html",
+   "evidence_note": "国立公文書館「変貌」4.東京府を設置。同ページ本文「江戸時代後期に『朱引内（しゅびきうち）』と呼ばれた町奉行所管轄地域に、ほぼ限られていました。現在の23区制にあてはめると、千代田・中央・港・文京の各区全域と、新宿・台東・墨田・江東各区の一部地域に相当します」を直接確認（2026-12-04、文字コードを変換して取得）。"
+  }
+ ],
+ "needs_research": []
+}
