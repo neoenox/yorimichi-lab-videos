@@ -503,12 +503,13 @@
   "superseded": []
  },
  "short_lightning": {
-  "video_id": "smfBjHIV_zA",
+  "video_id": "ctOtbHlveVU",
   "privacy": "private",
   "via": "api",
   "superseded": [],
   "deleted": [
-   "247MDXfVJlM"
+   "247MDXfVJlM",
+   "smfBjHIV_zA"
   ]
  },
  "short_worldmap": {
