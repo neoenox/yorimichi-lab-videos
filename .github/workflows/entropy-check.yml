@@ -1,0 +1,38 @@
+name: Entropy check
+
+# アーキテクチャ・エントロピー統治の機械ゲート。
+#  - scripts/entropy_check.py: 凍結領域（_始まり・*_before_*・nj_/gm_/hn_*）への新規追加を ERROR
+#  - data/short_*.json の根拠ゲート（check_short_evidence.py）を PR の変更ファイルに適用
+# 認証情報も外部APIも使わない。
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  entropy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Frozen-region check
+        run: python scripts/entropy_check.py
+      - name: Evidence gate for changed short specs
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+          files=$(git diff --name-only --diff-filter=ACM "origin/${{ github.base_ref }}"...HEAD -- 'data/short_*.json')
+          if [ -z "$files" ]; then
+            echo "no changed data/short_*.json"
+            exit 0
+          fi
+          echo "checking: $files"
+          python scripts/check_short_evidence.py $files
