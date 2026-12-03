@@ -1,0 +1,134 @@
+{
+  "title": "バフェット氏が選んだ言葉は『教師』",
+  "hook": "『投資の神様』と呼ばれたバフェット氏。本人は何と呼ばれたかった？",
+  "duration_sec": 40,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "投資の神様？ 実は『教師』だった",
+      "caption": [
+        "投資の神様？",
+        "実は『教師』だった"
+      ],
+      "visual": "AI生成動画の静かな書斎を背景に、疑問形の字幕と出典の資料ラベルを小さく重ね、文字の結論カードは出さない",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 9,
+      "narration": "バークシャー発表。12月1日、バフェット氏96歳で死去。",
+      "caption": [
+        "12月1日 死去",
+        "96歳と発表"
+      ],
+      "visual": "AI生成動画のオマハ本社風ロビーを背景に、日付と年齢の資料出典テロップを重ねる",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 16,
+      "narration": "追悼文に、短い一文があります。本人が選んだのは『教師』でした。",
+      "caption": [
+        "追悼文の一文",
+        "選んだのは『教師』"
+      ],
+      "visual": "AI生成動画の暖かい光の部屋を背景に、追悼文の該当一文の資料テロップを大きく出す",
+      "claim_ids": [
+        "c3"
+      ]
+    },
+    {
+      "start": 16,
+      "end": 23,
+      "narration": "アーベルCEOが伝えます。どう記憶されたいか聞かれ、父と同じ言葉を選んだと。",
+      "caption": [
+        "どう記憶されたいか",
+        "父と同じ言葉"
+      ],
+      "visual": "AI生成動画の古い図書館を背景に、アーベル追悼文の引用行の資料テロップを一段ずつ出す",
+      "claim_ids": [
+        "c3"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 31,
+      "narration": "1965年に引き継いだのは業績不振の繊維工場。以来、手紙と総会で学びを分け与えました。",
+      "caption": [
+        "1965年 繊維工場",
+        "学びを分け与える"
+      ],
+      "visual": "AI生成動画の古い繊維工場を背景に、1965年と学びの伝播を模式図テロップで示す",
+      "claim_ids": [
+        "c4",
+        "c6"
+      ]
+    },
+    {
+      "start": 31,
+      "end": 40,
+      "narration": "11月のメッセージには、親切は複利で増えるとあります。神様ではなく、教える人を選んだ一文です。",
+      "caption": [
+        "親切は複利で増える",
+        "教える人を選んだ"
+      ],
+      "visual": "AI生成動画の静かな夜の机を背景に、11月メッセージの複利の一文を資料テロップで出す",
+      "claim_ids": [
+        "c5",
+        "c3"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "バークシャー・ハサウェイは2026年12月1日、会長エメリタスのウォーレン・E・バフェットが96歳で死去したと発表した。",
+      "source_type": "primary",
+      "source_url": "https://www.berkshirehathaway.com/dec0126.pdf",
+      "evidence_note": "2026-12-02に公式PDFの原文を確認。冒頭にDecember 1, 2026、passed away peacefully today at the age of 96とある。"
+    },
+    {
+      "id": "c2",
+      "statement": "NHKは2026年12月2日、バフェット氏を『投資の神様』とも呼ばれた著名な投資家として報道した。",
+      "source_type": "primary",
+      "source_url": "https://news.web.nhk/newsweb/na/nd-20261202de84773",
+      "evidence_note": "2026-12-02 08:25（14:43更新）の記事本文に『投資の神様』とも呼ばれたウォーレン・バフェット氏が1日死去、96歳とある。"
+    },
+    {
+      "id": "c3",
+      "statement": "グレッグ・アーベルの追悼文には、バフェット氏がどう記憶されたいか聞かれた際に父と同じ言葉teacher（教師）を選んだと書かれている。",
+      "source_type": "primary",
+      "source_url": "https://www.berkshirehathaway.com/dec0126.pdf",
+      "evidence_note": "同PDF添付の追悼文にAsked once how he wished to be remembered, Warren chose the same word he used for his father: teacher.とある。本人の肉声ではない。"
+    },
+    {
+      "id": "c4",
+      "statement": "追悼文は、バフェット氏が1965年に業績不振のニューイングランド系繊維工場を引き継いでバークシャーを築いたとしている。",
+      "source_type": "primary",
+      "source_url": "https://www.berkshirehathaway.com/dec0126.pdf",
+      "evidence_note": "追悼文にIn 1965, he took control of Berkshire Hathaway, then a struggling New England textile mill.とある。創業ではない。"
+    },
+    {
+      "id": "c5",
+      "statement": "2026年11月16日のメッセージで、バフェット氏は親切は無償で貴重だが複利で増えると書いた。",
+      "source_type": "primary",
+      "source_url": "https://www.berkshirehathaway.com/news/nov1626.pdf",
+      "evidence_note": "2026-11-16の公式プレスリリース本文にkindness is costless but also priceless... it compounds, and at a better rate than anything Charlie and I ever bought.とある。"
+    },
+    {
+      "id": "c6",
+      "statement": "2026年9月18日、バフェット氏は会長エメリタスに就任して取締役に留任し、ハワード・G・バフェットが会長に選出された。",
+      "source_type": "primary",
+      "source_url": "https://www.berkshirehathaway.com/news/sep1826.pdf",
+      "evidence_note": "2026-09-18の公式プレスリリースにRemains Director、Howard G. Buffett Elected Chairmanとある。"
+    }
+  ],
+  "needs_research": []
+}

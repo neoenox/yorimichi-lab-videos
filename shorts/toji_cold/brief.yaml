@@ -1,0 +1,13 @@
+topic: 冬至は一年でいちばん寒い日？気温の底は約1か月半あと
+viewer_question: 冬至は昼が一番短い日だけど、一番寒いのはいつ？
+audience: 一般視聴者・予備知識なし
+source_urls:
+  - "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47662&prec_no=44"
+  - "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+verified_facts:
+  - 気象庁 東京 平年値（1991〜2020年）の月平均気温は、12月7.7℃、1月5.4℃、2月6.1℃で、最も寒いのは1月（冬至の約1か月後）
+  - 国立天文台 暦要項 2026年の冬至は12月22日で、昼が一年で一番短い日である
+caveats:
+  - 「一番寒い」は日平均気温・日最低気温・月平均のどの指標で見るかで答えが変わる。東京の日平均気温の月平均値（平年値）に限定して言う
+  - 地域によって気温の底の時期は異なる。東京に限定して言う
+visual_assets: 日照時間の曲線と気温の曲線を同じ横軸に重ね、ピークがずれる様子を見せる模式図。既存の season / sunrise の作図部品を流用できる。
