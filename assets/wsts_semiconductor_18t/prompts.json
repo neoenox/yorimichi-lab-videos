@@ -1,0 +1,8 @@
+[
+  {"name": "clip1", "sec": 5, "text": "An empty dark conference room, a large wall screen glowing with an abstract blue pattern of silicon wafers, soft blue light reflecting on a glass table, slow cinematic camera push forward."},
+  {"name": "clip2", "sec": 5, "text": "A close view of a glowing blue circuit board on a desk, a completely blank white sheet of paper resting beside it, soft blue light, slow camera drift to the right."},
+  {"name": "clip3", "sec": 5, "text": "A shelf of blue silicon wafers in a clean dim laboratory, rows of reflective circular wafers, cool blue lighting, slow lateral camera movement."},
+  {"name": "clip4", "sec": 5, "text": "Rows of server racks with small blue indicator lights, one small silver memory chip on a black table in the foreground, dim data center, slow camera push in."},
+  {"name": "clip5", "sec": 5, "text": "A dark data center corridor, blinking blue indicator lights along server cabinets, cool blue reflections on the polished floor, slow forward camera movement."},
+  {"name": "clip6", "sec": 5, "text": "Blue light of a data center glowing through a large glass window at night, a quiet city skyline reflected in the glass, slow camera pullback."}
+]

@@ -1,0 +1,106 @@
+{
+ "title": "「させていただきます」は正しい敬語？ 文化庁の指針で条件を確かめる",
+ "hook": "「させていただく」、どこまでが正しい敬語？",
+ "notes": "・文化庁「敬語の指針」（平成19年2月2日文化審議会答申）第3章第2節6【18】で、「（お・ご）……(さ)せていただく」は、ア）相手側又は第三者の許可を受けて行い、イ）そのことで恩恵を受ける事実や気持ちがある場合に使われるとし、二条件をどの程度満たすかによって適切な場合と余り適切でない場合があると明記している。\n・指針では「させていただく」が適切なのは、相手（または第三者）の許可を得て行う行為の場合とされる。\n・指針ではその行為で自分が恩恵を受ける事実や気持ちがある場合にも「させていただく」が適切とされる。\n・許可も恩恵も薄い自発的な行為（卒業・考える・決める等）に「させていただく」を使うと不向きとなり、指針では「いたす」等の本来の謙譲語が簡潔とされる。\n・勉強・感動・喜び等の心的行為、指示通りの提出等で恩恵を受けない行為に「させていただく」を使うのは不向き。文脈（結婚式で新郎を立てる等）で許容される場合もある。\n・二条件を満たせば適切。満たさなくても「満たしているかのように見立てて使う」用法があり使用域が広がっている。迷ったときは「いたす・申し上げる・うかがう」など本来の謙譲語（謙譲語Ⅰ）を使うのが望ましい。",
+ "refs": [
+  "文化庁「敬語の指針」（平成19年2月2日文化審議会答申）第3章第2節6【18】で、「（お・ご）……(さ)せていただく」は、ア）相手側又は第三者の許可を受けて行い、イ）そのことで恩恵を受ける事実や気持ちがある場合に使われるとし、二条件をどの程度満たすかによって適切な場合と余り適切でない場合があると明記している。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+  "指針では「させていただく」が適切なのは、相手（または第三者）の許可を得て行う行為の場合とされる。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+  "指針ではその行為で自分が恩恵を受ける事実や気持ちがある場合にも「させていただく」が適切とされる。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+  "許可も恩恵も薄い自発的な行為（卒業・考える・決める等）に「させていただく」を使うと不向きとなり、指針では「いたす」等の本来の謙譲語が簡潔とされる。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+  "勉強・感動・喜び等の心的行為、指示通りの提出等で恩恵を受けない行為に「させていただく」を使うのは不向き。文脈（結婚式で新郎を立てる等）で許容される場合もある。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+  "二条件を満たせば適切。満たさなくても「満たしているかのように見立てて使う」用法があり使用域が広がっている。迷ったときは「いたす・申し上げる・うかがう」など本来の謙譲語（謙譲語Ⅰ）を使うのが望ましい。 — https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf"
+ ],
+ "pron": "shorts/keigo_sasete/pron.json",
+ "art": "assets/keigo_sasete/art.png",
+ "scenes": [
+  {
+   "text": "「させていただく」、どこまで正しい？",
+   "big": "させていただく",
+   "sub": "どこまで正しい？",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "文化庁指針で、許可と恩恵の二条件を満たす程度で適切さが変わります。",
+   "big": "指針で二条件",
+   "sub": "許可と恩恵",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "一つ目、相手の許可を得た行為。「コピーを取らせていただけますか」。",
+   "big": "条件1：許可",
+   "sub": "コピー取らせて",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "二つ目、その行為で恩恵を受ける。「資料を入手させていただきます」。",
+   "big": "条件2：恩恵",
+   "sub": "資料を入手させて",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "許可も恩恵も薄い自発行為は不向き。「卒業させて」は「卒業した」で十分。",
+   "big": "条件薄いなら",
+   "sub": "卒業した",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "勉強・感動も同様。「勉強させて」は「勉強した」が自然。文脈で許容も。",
+   "big": "勉強も自分で",
+   "sub": "勉強した",
+   "art": "assets/keigo_sasete/art.png"
+  },
+  {
+   "text": "二条件を満たせば適切。満たさなくても見立てで使われる。迷ったら「いたす・申し上げる」。",
+   "big": "二条件なら適切",
+   "sub": "迷ったらいたす",
+   "art": "assets/keigo_sasete/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_guideline",
+   "statement": "文化庁「敬語の指針」（平成19年2月2日文化審議会答申）第3章第2節6【18】で、「（お・ご）……(さ)せていただく」は、ア）相手側又は第三者の許可を受けて行い、イ）そのことで恩恵を受ける事実や気持ちがある場合に使われるとし、二条件をどの程度満たすかによって適切な場合と余り適切でない場合があると明記している。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.43 解説1：ア）許可、イ）恩恵の二条件を提示し「条件をどの程度満たすかによって、適切な場合と、余り適切だとは言えない場合とがある」と明記。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_cond1",
+   "statement": "指針では「させていただく」が適切なのは、相手（または第三者）の許可を得て行う行為の場合とされる。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.43 解説1 条件ア「相手側又は第三者の許可を受けて行う場合」。使用例①「コピーを取らせていただけますか」で許可を求める文脈を確認。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_cond2",
+   "statement": "指針ではその行為で自分が恩恵を受ける事実や気持ちがある場合にも「させていただく」が適切とされる。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.43 解説1 条件イ「そのことで恩恵を受けるという事実や気持ちのある場合」。使用例①でコピーによる恩恵、②で発表の機会を得る恩恵を確認。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_ng",
+   "statement": "許可も恩恵も薄い自発的な行為（卒業・考える・決める等）に「させていただく」を使うと不向きとなり、指針では「いたす」等の本来の謙譲語が簡潔とされる。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.44 解説2 例⑤「卒業させていただきました」はア・イ両条件を満たさないため不適切。正しくは「卒業いたしました」「卒業しました」。特別な配慮があった文脈なら許容。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_ng2",
+   "statement": "勉強・感動・喜び等の心的行為、指示通りの提出等で恩恵を受けない行為に「させていただく」を使うのは不向き。文脈（結婚式で新郎を立てる等）で許容される場合もある。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.44 解説2 例④「勉強させていただいた」はア・イ満たさず不適切。正しくは「勉強いたしました」「勉強しました」。文脈で許容される場合もあると明記。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_summary",
+   "statement": "二条件を満たせば適切。満たさなくても「満たしているかのように見立てて使う」用法があり使用域が広がっている。迷ったときは「いたす・申し上げる・うかがう」など本来の謙譲語（謙譲語Ⅰ）を使うのが望ましい。",
+   "source_url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf",
+   "evidence_note": "PDF p.44 解説2末尾「ア）、イ）の条件を実際には満たしていなくても、満たしているかのように見立てて使う用法があり、それが「…(さ)せていただく」の使用域を広げている」と明記。p.43-44 解説2で②③はアの条件なしなら「発表いたします」「休業いたします」が簡潔。p.38-39 謙譲語Ⅰの体系的提示。",
+   "source_type": "primary"
+  }
+ ],
+ "needs_research": []
+}

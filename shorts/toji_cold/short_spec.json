@@ -1,0 +1,68 @@
+{
+ "title": "冬至は一年でいちばん寒い日？",
+ "hook": "冬至は昼が一番短い日だけど、一番寒いのはいつ？",
+ "notes": "・気象庁 東京 平年値（1991〜2020年）の月平均気温は、12月7.7℃、1月5.4℃、2月6.1℃で、最も寒いのは1月である。\n・国立天文台 暦要項 2026年の冬至は12月22日で、太陽黄経270度となり、昼が一年で一番短い日である。",
+ "refs": [
+  "気象庁 東京 平年値（1991〜2020年）の月平均気温は、12月7.7℃、1月5.4℃、2月6.1℃で、最も寒いのは1月である。 — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47662&prec_no=44",
+  "国立天文台 暦要項 2026年の冬至は12月22日で、太陽黄経270度となり、昼が一年で一番短い日である。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+ ],
+ "pron": "shorts/toji_cold/pron.json",
+ "art": "assets/toji_cold/bg_01.jpg",
+ "scenes": [
+  {
+   "text": "冬至は一番寒い日？いいえ。一番寒いのは約1か月半あとです。",
+   "big": "一番寒いのは？",
+   "sub": "約1か月半後",
+   "art": "assets/toji_cold/bg_01.jpg"
+  },
+  {
+   "text": "東京の平年値。12月は7.7度、1月は5.4度まで下がります。",
+   "big": "12月は7.7度",
+   "sub": "1月は5.4度",
+   "art": "assets/toji_cold/bg_02.jpg"
+  },
+  {
+   "text": "2月も6.1度。つまり一番寒いのは、冬至の約1か月半あとです。",
+   "big": "2月も6.1度",
+   "sub": "一番寒いのは1月",
+   "art": "assets/toji_cold/bg_03.jpg"
+  },
+  {
+   "text": "冬至は12月22日。一番昼が短い日ですが、地面はまだ冷えていない。",
+   "big": "冬至は12月22日",
+   "sub": "昼は一番短い",
+   "art": "assets/toji_cold/bg_04.jpg"
+  },
+  {
+   "text": "日照と気温のピークはずれています。気温の底は後ろにずれます。",
+   "big": "ピークがずれる",
+   "sub": "気温の底が後ろ",
+   "art": "assets/toji_cold/bg_05.jpg"
+  },
+  {
+   "text": "冬至が一番寒い日ではありません。約1か月半あとが一番寒いです。",
+   "big": "冬至は一番寒くない",
+   "sub": "約1か月半あと",
+   "art": "assets/toji_cold/bg_06.jpg"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_temp",
+   "statement": "気象庁 東京 平年値（1991〜2020年）の月平均気温は、12月7.7℃、1月5.4℃、2月6.1℃で、最も寒いのは1月である。",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47662&prec_no=44",
+   "evidence_note": "気象庁「過去の気象データ検索」の東京（本所）平年値（年・月ごとの値）ページを2026-12-01に開き、12月7.7℃、1月5.4℃、2月6.1℃を確認。統計期間1991〜2020年。",
+   "source_type": "primary"
+  },
+  {
+   "id": "c_toji",
+   "statement": "国立天文台 暦要項 2026年の冬至は12月22日で、太陽黄経270度となり、昼が一年で一番短い日である。",
+   "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+   "evidence_note": "国立天文台暦計算室「令和8年(2026)暦要項 二十四節気および雑節」ページを2026-12-01に開き、冬至が12月22日 5時50分であることを確認。",
+   "source_type": "primary"
+  }
+ ],
+ "needs_research": []
+}

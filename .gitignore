@@ -61,3 +61,7 @@ data/.procedure_ack.json
 data/.procedure_read.json
 # エージェント固有のローカル設定(絶対パスを含む。手順書ゲートは各スクリプトが呼ぶ)
 .claude/
+
+# 一時的な確認スクリプト／エージェント設定（共有しない。再現が必要なら scripts/ に置いて追跡する）
+WATCHDOG.yml
+__tmp_*

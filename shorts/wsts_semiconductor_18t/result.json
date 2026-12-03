@@ -1,0 +1,80 @@
+{
+  "title": "WSTS 半導体1.8兆ドル、なぜ2倍？",
+  "hook": "半導体市場が1年で2倍以上？ 答えは数量ではなく価格とAI需要。しかも確定値ではなく予測です。",
+  "duration_sec": 42,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "半導体2倍、なぜ？ 価格とAI需要。",
+      "caption": ["半導体2倍、なぜ？", "価格とAI需要"],
+      "visual": "AI生成イメージ：静かな会議室の大型画面に青く光るシリコンウエハの抽象的な模様。人物なし、文字なし。上部に短いタイトル、中央に見出し、下部に字幕。結論カード画像は出さない",
+      "claim_ids": ["c_wsts", "c_price"]
+    },
+    {
+      "start": 3.5,
+      "end": 10.5,
+      "narration": "2026年12月1日、WSTSが予測を公表。1.8兆ドル、127%増。",
+      "caption": ["2026年12月1日", "秋予測 1.8兆ドル"],
+      "visual": "AI生成イメージ：青い光の回路板の上に白い印刷資料が置かれ、資料の文字は判読できない。前景に公表日と1.8兆ドル・127%増の見出しを重ねる",
+      "claim_ids": ["c_wsts"]
+    },
+    {
+      "start": 10.5,
+      "end": 17,
+      "narration": "ただ、これは売上高の予測です。数量ではなく価格が押し上げました。",
+      "caption": ["売上高の予測", "数量ではない"],
+      "visual": "AI生成イメージ：棚に並ぶ青いシリコンウエハのアップ。前景に『売上高の予測』と『数量ではない』の二段見出しを重ね、数値の誤解を防ぐ",
+      "claim_ids": ["c_price"]
+    },
+    {
+      "start": 17,
+      "end": 24,
+      "narration": "増えた主因はメモリー。AI向け需要と価格上昇が重なりました。",
+      "caption": ["主因はメモリー", "AI需要と価格上昇"],
+      "visual": "AI生成イメージ：サーバーラックの青いLED列と手前の小さなメモリーチップ。人物なし、文字なし。前景に主因の見出しを重ねる",
+      "claim_ids": ["c_price"]
+    },
+    {
+      "start": 24,
+      "end": 33,
+      "narration": "メモリーは345%増、初の1兆ドル超。2027年は2.6兆ドルの見通しです。",
+      "caption": ["メモリー345%増", "2027年は2.6兆ドル"],
+      "visual": "AI生成イメージ：暗いデータセンターの廊下と点滅する青い光。前景に自作の二本棒グラフ（メモリー345%増、2027年2.6兆ドル）を重ねる。24秒時点で新しい事実へ切り替わる",
+      "claim_ids": ["c_memory"]
+    },
+    {
+      "start": 33,
+      "end": 42,
+      "narration": "1.8兆ドルは売上高の予測。個数が2倍になったわけではなく、価格とAI需要です。",
+      "caption": ["売上高の予測", "個数が2倍ではない"],
+      "visual": "AI生成イメージ：夜の都市のガラス越しに見える青いデータセンターの光。前景に『売上高の予測』の見出しと『個数が2倍ではない』の注記を重ね、結論の一文で終わる",
+      "claim_ids": ["c_wsts", "c_price", "c_memory"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_wsts",
+      "statement": "WSTS（世界半導体市場統計）は2026年12月1日にAutumn 2026予測を公表し、2026年の世界半導体市場を前年比127%増の1.8兆ドルと予測した。2026年春の予測から約2920億ドル上方修正されている。",
+      "source_type": "primary",
+      "source_url": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+      "evidence_note": "2026年12月2日にWSTSのプレスリリース原文を開き、見出し『Global Semiconductor Market More Than Doubles to $1.8T in 2026, Projected to Reach $2.6T in 2027』、日付2026/12/01、127%増・1.8兆ドル・春予測から約2920億ドルの上方修正（37ポイント）を確認した。日本語掲載 https://wsts.tsia.org.tw/PageDetail.aspx?pageID=1702 も同日確認。"
+    },
+    {
+      "id": "c_price",
+      "statement": "同予測では、急拡大の主因はAIインフラ向けの高帯域・大容量メモリー需要と平均販売価格の上昇と説明されている。金額（売上高）の予測であり、半導体の生産個数が同じ割合で増えるという意味ではない。",
+      "source_type": "primary",
+      "source_url": "https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027",
+      "evidence_note": "同プレスリリースの本文で『predominantly driven by the Memory segment』『strong demand for high-bandwidth and high-capacity memory solutions, particularly for AI infrastructure, and significant increases in average selling prices』を2026年12月2日に確認。文面はforecast/projectedであり、数量の伸びを述べた箇所ではない。"
+    },
+    {
+      "id": "c_memory",
+      "statement": "メモリーは2026年に約345%増で年間売上高が初めて1兆ドルを超えると予測され、2027年の世界市場はさらに44.1%増の約2.6兆ドルと予測されている。",
+      "source_type": "primary",
+      "source_url": "https://wsts.tsia.org.tw/PageDetail.aspx?pageID=1702",
+      "evidence_note": "WSTS日本語掲載ページの本文で2026年のメモリー約345%増・初の1兆ドル超、ロジック55%増の4640億ドル、2027年44.1%増の約2.6兆ドルを2026年12月2日に確認。"
+    }
+  ],
+  "needs_research": []
+}
