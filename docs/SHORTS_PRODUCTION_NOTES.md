@@ -1178,3 +1178,14 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - **判断**: マージしても内容が変わらない（空マージになる）なら PR を close し、理由をコメントに残す。今回は `gh pr close 37 --comment "..."` でクローズした（doctor CI は success だったが、マージする価値が無い）。
 - **大きな Markdown を git show で読むときの落とし穴**: `tools.shell` の出力は約50KBで切り詰められる。`git show <ref>:<path>` の結果を途中で受け取ってマージすると、知見セクションを消してしまう（実際に PR #37 の8セクションが「無い」と誤判定した）。`git show <ref>:<path> > <file>` で直接ファイルへ書き出してから全文を読む。切り詰めの有無は「main 側の行数 1171 に対して読み取った内容が410行だった」のような不整合で気付ける。
 - 後始末: 一時 worktree は `git merge --abort` → `git worktree remove <dir>` → 我々が作った一時ブランチだけ `git branch -D`。ユーザーの作業ブランチや未追跡ファイルは触らない。
+
+## result.json と data/short_*.json は別ゲート（2026-12-03）
+
+新しい Shorts を追加するとき、`shorts/<slug>/result.json` の標準検査が PASS でも `data/short_<slug>.json` は別の検査で失敗することがある。
+
+- 実測: `toji_cold` と `wsts_semiconductor_18t` の result.json は `shorts_standard.py check` が ERROR 0（WARN のみ）。一方 `check_short_evidence.py` は `toji_cold` で「scenes に断定があるのに claim_ids が無い」6件、`bg-check` は両方で「動画背景（vid）が無い」6件を出した。`claims` 自体は両方に存在する（toji: c_temp / c_toji、wsts: c_wsts / c_price / c_memory）。
+- **to-spec は result.json の claim_ids を spec の scenes へコピーしない**（既知）。data spec を作るときは scenes へ明示的に設定する必要がある。
+- オーナー判断: ゲートを通らない `data/short_toji_cold.json` / `data/short_wsts_semiconductor_18t.json` は PR から除外し、brief / result.json / アセット / 生成スクリプトだけを git に残した（PR #41）。**CI の Shorts standard は `shorts/**` の result.json を検査し、data spec が無ければ ERROR にならない**ことを実測で確認（validate-projects 含む全ジョブ success）。
+- `shorts/shinkansen_delay/` は result.json が無く制作途中のため PR から除外。
+- 未確認: 2本の data spec をいつゲート準拠に直すか。`wsts_semiconductor_18t` は `assets/.../fv/clip1.mp4` しか無く、v1.2 の「シーンごとに別の動画背景」を満たせていない（art/ の PNG は AI生成動画の1フレームで静止画扱い）。
+- 再発防止: 新しい Shorts を追加するときは result.json と data spec の両方を検査し、spec を入れないならその旨を PR に明記する。
