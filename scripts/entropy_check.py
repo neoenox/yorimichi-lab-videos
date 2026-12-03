@@ -30,6 +30,13 @@ PATTERNS = [
 ]
 LEGACY_GEN = re.compile(r'^scripts/(gen_solo_[^/]*|gen_short_specs\d*|build_solo_[^/]*)\.py$')
 STANDARD_HINTS = ('solo_spec', 'shorts_standard', 'spec_common')
+# 標準実装を使わない旧式の可能性がある新規ファイル（WARN。実装表: docs/AUTHORITATIVE_IMPLEMENTATIONS.md）
+LEGACY_WARN = [
+    (re.compile(r'^scripts/fetch_portraits_[^/]*\.py$'), ('portrait_fetch',),
+     '肖像取得は scripts/portrait_fetch.py の fetch_portraits() を使う'),
+    (re.compile(r'^scripts/[a-z0-9]+_maps\.py$'), ('gmaps', 'spec_kit'),
+     '戦場図は scripts/gmaps.py の Maps を使う（spec 側の座標は spec_kit または各 maps の norm()）'),
+]
 
 
 def tracked_scripts():
@@ -59,11 +66,14 @@ def main():
                               f'本当に必要なら docs/entropy/frozen_scripts.txt と実装表を更新してください')
                 break
         else:
-            if LEGACY_GEN.match(f):
-                text = (ROOT / f).read_text(encoding='utf8', errors='replace')
-                if not any(h in text for h in STANDARD_HINTS):
-                    warns.append(f'{f}: 旧式 spec 生成の可能性。新規は solo_spec.build()（旧 solo 形式）か '
-                                 f'shorts-standard/（新標準）を検討してください')
+            text = (ROOT / f).read_text(encoding='utf8', errors='replace')
+            if LEGACY_GEN.match(f) and not any(h in text for h in STANDARD_HINTS):
+                warns.append(f'{f}: 旧式 spec 生成の可能性。新規は solo_spec.build()（旧 solo 形式）か '
+                             f'shorts-standard/（新標準）を検討してください')
+            for pat, hints, msg in LEGACY_WARN:
+                if pat.match(f) and not any(h in text for h in hints):
+                    warns.append(f'{f}: {msg}')
+                    break
     for w in warns:
         print('WARN', w)
     for e in errors:

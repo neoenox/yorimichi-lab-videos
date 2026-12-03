@@ -17,7 +17,15 @@
 - `.github/workflows/entropy-check.yml`: PR で `data/short_*.json` 変更時に `check_short_evidence.py` も実行
 - わざと規約違反ファイルを書いて止まることを検証 → 検証後に削除
 
-### B2 以降 — TASKS.md 参照
+### B2 — hn_* 凍結確定 + upload_newlot 修正（2026-12-03）
+- `hn_*` 25本は `hn_text.py` 以外の外部 importer がゼロ（grep 実測）。凍結確定。`hn_text.display` は vp.py 等16ファイルが現役利用
+- `upload_newlot.py` を `sys.path` + `import yt_api` 方式に修正
+- **インシデント**: 検証のため `import upload_newlot` したところ top-level コードが実行され、`short_solo_earliest_sunrise` が YouTube に private アップロードされた。残り手順（processed待ち→公開予約→タグ→containsSyntheticMedia）を完走させて意図どおりの状態に復旧（video_id `YyJJZDxiR6g`、2026-12-06 20:00 JST 予約）。台帳 `data/youtube_ids.json` に記録済み。教訓: top-level 実行型スクリプトは import で検証しない（py_compile のみ）
+
+### B3 — 肖像・地図の標準化（2026-12-03）
+- `scripts/portrait_fetch.py` 新設: `fetch_portraits_<topic>.py` 9本に複製されていた取得ロジック（UA・429リトライ・メタデータ記録）を共通化。旧9本は実行済み一回限りとして凍結（移行しない）
+- 戦場図: `gmaps.Maps` が既に事実上の標準（anegawa/shimabara/tedorigawa/tottori が利用）。自前モザイク6本（komaki/mikatagahara/nagashino/sekigahara/shizugatake/yamazaki）と `oke_maps.py`・`enlarge_maps.py` は凍結。旧6本の gmaps 移行は出力差分リスクのため見送り
+- `entropy_check.py` に WARN ルール追加: 新規 `fetch_portraits_*.py` は `portrait_fetch` import 必須、`*_maps.py` は `gmaps`/`spec_kit` 言及必須。違反プローブで WARN が出ることを実測
 
 ## 発見したバグ・問題
 
@@ -25,7 +33,10 @@
 | --- | --- | --- | --- |
 | BUG-1 | `spec_kit.py` が import ゼロのデッドスタンダード（自称「make_spec_*.py から import する共通部品」） | 将来のエージェントが「標準がある」と誤認して import を試みる／あるいは気づかず別ヘルパを再発明する | 実装表に「未配線・現状使わない」と明記。配線 or 削除はオーナー判断待ち |
 | BUG-2 | `data/short_*.json` の根拠ゲート（`check_short_evidence.py`）が CI 未接続。pre-commit は `shorts/**/result.json` のみ | 新規 solo short が claims ゲートなしでコミット・描画され得る | B1 で CI 接続 |
-| BUG-3 | `upload_newlot.py` が `yt_api` を `importlib.util.spec_from_file_location` で迂回ロード | 他スクリプトと作法が違い、モジュール解決の再発明を誘発 | B2 で `sys.path` 方式に修正 |
+| BUG-3 | `upload_newlot.py` が `yt_api` を `importlib.util.spec_from_file_location` で迂回ロード | 他スクリプトと作法が違い、モジュール解決の再発明を誘発 | 修正済み（B2, sys.path 方式に統一） |
+| BUG-4 | `fetch_portraits_<topic>.py` 9本が同一ロジックを複製（UA・リトライ・メタデータ形式が微妙に分岐する余地） | 次の肖像案件で10本目のコピーが生まれる | `portrait_fetch.py` を標準化（B3）。entropy_check WARN で新規の非準拠を警告 |
+| BUG-5 | 戦場図生成が「gmaps.Maps 派生4本」と「自前モザイク6本」の2世代混在 | モザイク・水域判定・タイルキャッシュの実装が2系統 | gmaps.Maps を正本に表で明記＋WARN。旧6本は凍結（移行は出力差分リスクで見送り） |
+| BUG-6 | `hn_*` 26本のうち `hn_text.py` 以外は外部 importer ゼロだが tracked のまま | 旧 Honnoji パイプラインが現役に見える | 凍結確定（B2）。表に明記 |
 
 ## 前後比較表（随時更新）
 
@@ -33,4 +44,6 @@
 | --- | --- | --- | --- | --- |
 | 長尺パイプライン | vp.py + nj_*/gm_*/hn_* の45本が混在 | vp.py が正本、他は凍結（表に明記） | entropy_check.py（新規 nj_/gm_/hn_* を ERROR） | なし（既存ファイルは残す） |
 | Shorts spec 生成 | solo_spec.build / 独自 J() / 旧 gen_* が混在 | solo_spec.build（旧 solo）か shorts-standard（新標準）が正本 | entropy_check.py（WARN）＋表 | なし |
+| 肖像取得 | fetch_portraits* 9本の複製 | portrait_fetch.fetch_portraits() 1本 | entropy_check.py（新規の非準拠を WARN） | なし（旧9本は凍結） |
+| 戦場図生成 | gmaps派生4本＋自前モザイク6本 | gmaps.Maps が正本、旧6本は凍結 | entropy_check.py（WARN）＋表 | なし |
 | spec_kit | 誰も使わない「標準」 | 未配線と明記、判断待ち | — | なし |

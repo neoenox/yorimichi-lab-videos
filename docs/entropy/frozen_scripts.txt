@@ -36,6 +36,16 @@ scripts/build_solo_sunset_v6.py
 scripts/build_solo_sunset_v7.py
 scripts/build_solo_sunset_v8.py
 scripts/build_solo_sunset_v9.py
+scripts/enlarge_maps.py
+scripts/fetch_portraits.py
+scripts/fetch_portraits_anegawa.py
+scripts/fetch_portraits_komaki.py
+scripts/fetch_portraits_mikatagahara.py
+scripts/fetch_portraits_nagashino.py
+scripts/fetch_portraits_sekigahara.py
+scripts/fetch_portraits_shizugatake.py
+scripts/fetch_portraits_tedori.py
+scripts/fetch_portraits_yamazaki.py
 scripts/gen_bonus_heikin_2026.py
 scripts/gen_buffett_spec.py
 scripts/gen_companion_shorts.py
@@ -144,6 +154,7 @@ scripts/hn_text.py
 scripts/hn_texture.py
 scripts/hn_thumbnail.py
 scripts/hn_viewer_edit.py
+scripts/komaki_maps.py
 scripts/make_spec_anegawa_before_pop.py
 scripts/make_spec_komaki_before_pop.py
 scripts/make_spec_mikatagahara_before_pop.py
@@ -151,6 +162,8 @@ scripts/make_spec_shizugatake_before_pop.py
 scripts/make_spec_venus_before_pop.py
 scripts/make_spec_yakubusoku_before_pop.py
 scripts/make_spec_yamazaki_before_pop.py
+scripts/mikatagahara_maps.py
+scripts/nagashino_maps.py
 scripts/nj_audio.py
 scripts/nj_bgm.py
 scripts/nj_compose.py
@@ -158,9 +171,13 @@ scripts/nj_description.py
 scripts/nj_kana_check.py
 scripts/nj_story.py
 scripts/nj_thumbnail.py
+scripts/oke_maps.py
+scripts/sekigahara_maps.py
+scripts/shizugatake_maps.py
 scripts/vp_anim_c_before_avoid.py
 scripts/vp_anim_pop_before_fix.py
 scripts/vp_before_bigtext.py
 scripts/vp_before_diffbuild.py
 scripts/vp_before_failfast.py
 scripts/vp_before_thin.py
+scripts/yamazaki_maps.py
