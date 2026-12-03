@@ -1193,3 +1193,7 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - `shorts/shinkansen_delay/` は result.json が無く制作途中のため PR から除外。
 - 未確認: 2本の data spec をいつゲート準拠に直すか。`wsts_semiconductor_18t` は `assets/.../fv/clip1.mp4` しか無く、v1.2 の「シーンごとに別の動画背景」を満たせていない（art/ の PNG は AI生成動画の1フレームで静止画扱い）。
 - 再発防止: 新しい Shorts を追加するときは result.json と data spec の両方を検査し、spec を入れないならその旨を PR に明記する。
+
+## 2026-12-04 追記
+
+- 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
