@@ -8,7 +8,7 @@
 | 1 | 権威ある実装表の作成 + AGENTS.md からのリンク | done (2026-12-03) | B0 |
 | 2 | `entropy_check.py` 新設: 凍結領域（`_`始まり・`*_before_*`・`nj_/gm_/hn_*`）への新規追加を CI で ERROR。違反コードで実際に止まることを検証 | pending | B1 |
 | 3 | `data/short_*.json` の根拠ゲートを CI に接続（PR で変更されたファイルに `check_short_evidence.py` を実行） | pending | B1 |
-| 4 | `spec_kit.py` の扱い決定（配線 or 削除）。import ゼロの「標準」を放置しない → **オーナー判断待ち** | pending-owner | — |
+| 4 | `spec_kit.py` の扱い決定 → `make_spec_anesonnet{,3}.py` を移行（生成 spec が JSON 一致であることを検証）。`anedeepseek*` は別方言で凍結。spec_kit は現役化 | done (2026-12-03) | B6 |
 | 5 | `hn_*` 残り25本の凍結確認 → import 実測で `hn_text.py` 以外の外部 importer ゼロを確認。凍結確定 | done (2026-12-03) | B2 |
 | 6 | `upload_newlot.py` の importlib 迂回を `sys.path` 方式に修正 | done (2026-12-03) | B2 |
 | 7 | `fetch_portraits_*` 9本 → 共通部品 `scripts/portrait_fetch.py` を新設（旧9本は実行済み一回限りとして凍結・移行しない）。entropy_check に WARN 追加 | done (2026-12-03) | B3 |

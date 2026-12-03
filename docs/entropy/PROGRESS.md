@@ -32,15 +32,23 @@
 - `entropy_check.py` に WARN 追加: 新規 `scripts/test_*.py` は `tests/` へ（pytest.ini `testpaths=tests` で収集されない罠）。既存 `test_{doctor,pipeline,terrain}.py` は凍結リストへ
 - 独立レビュー: サブエージェントが環境的に起動不可（no API providers）のため未実施。代わりに entropy_check.py・workflow YAML・pre-commit を自己レビュー（BUG なし。YAML parse 確認済み）
 
-### B5 — 最終まとめ（2026-12-03）
-- タスクプール15件のうち着手可能な12件を消化。残り: #4 spec_kit（オーナー判断待ち）、#14 エージェント実測（環境制約で未実施・要再試行）
+### B5 — 最終まとめ（2026-12-03）→ PR #46 としてマージ済み
+- タスクプール15件のうち着手可能な12件を消化。残り: #4 spec_kit、#14 エージェント実測
 - pytest 63件パス、entropy_check ERROR 0、違反プローブで ERROR/WARN の作動を実測済み
+- PR #46: main とのコンフリクト（KNOWHOW.md）を解消後、CI 全グリーン（entropy・doctor ubuntu/windows）でマージ
+
+### B6 — spec_kit の配線（2026-12-03、branch agent/spec-kit-wiring）
+- BUG-1 解消: `make_spec_anesonnet.py`/`make_spec_anesonnet3.py` が spec_kit のヘルパをそのまま複製していた（spec_kit はこの姉川検証から抽出されたもの）。2ファイルを `spec_kit` import に移行
+- 検証: 移行後に spec を再生成し `data/*_spec.json` を JSON 比較 → **完全一致**（キー順のみ差分）
+- `anesonnet` は旧版 `rows`（ymax 無し）を保持、`anesonnet3` は spec_kit 完全準拠。`river`/`bmap` はテーマ固有の薄いラッパとして残置
+- `anedeepseek{,3}` は別方言ヘルパ（bg/tel/R/grp/card/PL/U/MK）で spec_kit と非互換 → 凍結リストへ。移行には全コールサイト書き換えが必要で、完了済みのモデル比較検証アーティファクトのため見送り
+- `entropy_check.py` に CONTENT_WARN 追加: `make_spec_*` が `def bmap(` を自前定義し spec_kit を import していない場合 WARN。プローブで作動実測
 
 ## 発見したバグ・問題
 
 | ID | 内容 | 影響 | 対処 |
 | --- | --- | --- | --- |
-| BUG-1 | `spec_kit.py` が import ゼロのデッドスタンダード（自称「make_spec_*.py から import する共通部品」） | 将来のエージェントが「標準がある」と誤認して import を試みる／あるいは気づかず別ヘルパを再発明する | 実装表に「未配線・現状使わない」と明記。配線 or 削除はオーナー判断待ち |
+| BUG-1 | `spec_kit.py` が import ゼロのデッドスタンダード（自称「make_spec_*.py から import する共通部品」） | 将来のエージェントが「標準がある」と誤認して import を試みる／あるいは気づかず別ヘルパを再発明する | **解消（B6）**: anesonnet系2ファイルを spec_kit に移行し JSON 一致を検証。anedeepseek系は別方言で凍結。CONTENT_WARN で再発を警告 |
 | BUG-2 | `data/short_*.json` の根拠ゲート（`check_short_evidence.py`）が CI 未接続。pre-commit は `shorts/**/result.json` のみ | 新規 solo short が claims ゲートなしでコミット・描画され得る | B1 で CI 接続 |
 | BUG-3 | `upload_newlot.py` が `yt_api` を `importlib.util.spec_from_file_location` で迂回ロード | 他スクリプトと作法が違い、モジュール解決の再発明を誘発 | 修正済み（B2, sys.path 方式に統一） |
 | BUG-4 | `fetch_portraits_<topic>.py` 9本が同一ロジックを複製（UA・リトライ・メタデータ形式が微妙に分岐する余地） | 次の肖像案件で10本目のコピーが生まれる | `portrait_fetch.py` を標準化（B3）。entropy_check WARN で新規の非準拠を警告 |

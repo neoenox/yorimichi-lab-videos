@@ -1,6 +1,10 @@
 """Writes data/anesonnet_spec.json（姉川の戦い 三部構成。モデル比較検証・Sonnet 5.5）。台本：docs/themes/20261104_anegawa3/09_script_v2.md（固定）"""
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from spec_kit import Maps, bgi, tel, rtel, place, unit
+from spec_kit import river as _river
 R = Path(__file__).resolve().parents[1]
 
 ODA = (235, 90, 80); TOK = (70, 150, 255); ASAI = (90, 200, 120); ASAK = (190, 140, 255); RIV = (90, 160, 245)
@@ -13,84 +17,26 @@ OOYORI = (0.60, 0.31); NOMURA = (0.57, 0.55); MITA = (0.41, 0.55); OTANI = (0.47
 RIVER = [(0.78, 0.69), (0.68, 0.63), (0.60, 0.59), (0.52, 0.62), (0.44, 0.59), (0.35, 0.60), (0.27, 0.64), (0.20, 0.72)]
 
 
-def bgi(img, alts):
-    return dict(t='anim', name='pop_bgimg', img=img, at=0, dim=0.55, blur=4, alts=alts, seg=22)
-
-
-def tel(text, at, until=None, x=960, y=330, size=100, plate=None, rot=-1.5, maxw=1560):
-    d = dict(t='anim', name='pop_telop', text=text, x=x, y=y, size=size, at=at, plate=plate, rot=rot, maxw=maxw)
-    if until is not None:
-        d['until'] = until
-    return d
-
-
 def rows(items, y0=370, size=40, x0=RX0, x1=RX1, gap=14):
     return dict(t='anim', name='pop_rows', items=items, x0=x0, x1=x1, y0=y0, size=size, gap=gap)
-
-
-def rtel(text, at, until=None, plate='yellow', y=250, size=58):
-    return tel(text, at, until, x=(RX0 + RX1) // 2, y=y, size=size, plate=plate, maxw=580)
 
 
 def note():
     return rows([dict(at=0, text='現代の地形。位置は目安です', col='cyan')], y0=770, size=28, gap=0)
 
 
-def place(xy, label, kind, col, side='r', at=0, lsize=34):
-    return dict(xy=list(xy), label=label, kind=kind, col=list(col), side=side, at=at, lsize=lsize)
-
-
 def river(at=0, lab=(0.72, 0.655)):
-    return dict(pts=[list(p) for p in RIVER], label='姉川', col=list(RIV), at=at, lab=list(lab), lsize=34)
-
-
-def unit(label, col, pts, at=0, legs=None, portrait=None, sub=None, until=None, dashed=False, head=34, lab_off=None, lsize=34, trail=True):
-    u = dict(label=label, col=list(col), pts=[list(p) for p in pts], at=at, head=head, lsize=lsize, trail=trail)
-    if legs:
-        u['legs'] = legs
-    if portrait:
-        u['portrait'] = portrait
-    if sub:
-        u['sub'] = sub
-    if until is not None:
-        u['until'] = until
-    if dashed:
-        u['dashed'] = True
-    if lab_off:
-        u['lab_off'] = list(lab_off)
-    return u
+    return _river(RIVER, '姉川', RIV, at=at, lab=lab, lsize=34)
 
 
 # 詳細な地図が、map_area（広域）のどの範囲にあたるか（左,上,右,下。画像の位置合わせで求めた）
 EXT = dict(area=(0, 0, 1, 1), mid=(0.204, 0.127, 0.773, 0.863), core=(0.318, 0.318, 0.818, 0.909), main=(0.418, 0.318, 0.736, 0.791))
-
-
-def conv(img, q):
-    x0, y0, x1, y1 = EXT[img]
-    return [round((q[0] - x0) / (x1 - x0), 4), round((q[1] - y0) / (y1 - y0), 4)]
+_M = Maps('area', EXT)
 
 
 def bmap(img='area', places=(), lines=(), units=(), marks=(), at=0, until=None):
     """座標は、すべて map_area の正規化座標で書く。img に合わせて自動で換算する。"""
-    P = []
-    for o in places:
-        o = dict(o); o['xy'] = conv(img, o['xy']); P.append(o)
-    L = []
-    for o in lines:
-        o = dict(o); o['pts'] = [conv(img, q) for q in o['pts']]
-        if 'lab' in o:
-            o['lab'] = conv(img, o['lab'])
-        L.append(o)
-    U = []
-    for o in units:
-        o = dict(o); o['pts'] = [conv(img, q) for q in o['pts']]; U.append(o)
-    M = []
-    for o in marks:
-        o = dict(o); o['xy'] = conv(img, o['xy']); M.append(o)
-    d = dict(t='anim', name='battle_map', img=img, box=BOX, at=at, places=P, lines=L, units=U, marks=M)
-    if until is not None:
-        d['until'] = until
-    return d
+    return _M.bmap(img, places=places, lines=lines, units=units, marks=marks, at=at, until=until, box=BOX)
 
 
 OFF = (0.97, 0.97)   # 岐阜の方向（地図の外）
