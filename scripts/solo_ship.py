@@ -4,7 +4,7 @@
   python scripts/solo_ship.py publish <slug>             # 非公開アップ→処理完了待ち→公開→台帳→視聴ページ確認(API で最終状態を確認)
 slug は gen_solo_*.py が書く data/short_<slug>.json の <slug>(例: solo_hototogisu)。台帳のキーは short_<slug>。
 build が出す「確認済み/未確認」は、そのまま報告に使える。通し視聴・全編の聴取は自動化できないので、常に「未確認」に残る。"""
-import importlib.util, json, re, shutil, subprocess, sys, time, os
+import json, re, shutil, subprocess, sys, time, os
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
@@ -90,7 +90,8 @@ def build(slug, pack_long='43_bukka'):
 
 def publish(slug):
     sys.argv = ['x']
-    spec_ = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py'); yt = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(yt)
+    sys.path.insert(0, str(R / 'scripts'))
+    import yt_api as yt
     key = f'short_{slug}'
     r = sh([PY, 'scripts/yt_api.py', 'upload', key])
     m = re.search(r'video id (\S+)', r.stdout)
