@@ -96,6 +96,7 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 | `scripts/pack_short.py` | 投稿パック作成（`--tags=` で単独 Shorts も可） | 2026-11-04 |
 | `scripts/main_push_textonly.py` | 素材を含めずに main を更新（`--path` で範囲限定） | 2026-11-04 |
 | `scripts/install_git_hooks.py` | pre-push（素材の push 防止）/ pre-commit（Shorts 検査） | 2026-11-04 |
+| `scripts/cleanup_posted_media.py` | 投稿済み動画のローカルコピーと中間生成物の整理（既定dry-run、`--apply`で削除）。`cleanup_uploaded.py`（台帳キーのみ）より範囲が広く、題名照合で台帳未記載の投稿済みも拾う | 2026-12-03 |
 
 ## 3. これだけは覚えておく（要点）
 
@@ -125,6 +126,12 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 - 公開判定は `https://www.youtube.com/oembed?url=...&format=json` が **200/403** で確認できる
 - API クォータは**残量で落ち方が変わる**（captions 400 units が落ちても videos.update 50 units は通ることがある）
 - 1日のクォータ回復は太平洋時間の深夜（日本時間の夕方ごろ）
+
+### 投稿済み判定とディレクトリ整理（2026-12-03）
+- 台帳 `data/youtube_ids.json` に無い動画でも投稿済みのものが多数あった（baby系・fj系・tiktok系など）。**題名照合**で判定: `cache/_channel_videos.json`（チャンネルの全アップロード題名。無ければ `cleanup_posted_media.py` が YouTube API で再取得）と `upload/<key>/title.txt`・`data/short_*.json` の title を正規化して比較する。
+- `cleanup_uploaded.py` は台帳キーの完全一致だけなので取りこぼす。`cleanup_posted_media.py` は題名一致も見るが、**short_/tiktok_ 系は同名の長尺が投稿済みでも別動画**なので topic 名ではなく題名一致を必須にしている。
+- 2026-12-03 の実施で out 3.2GB→246MB、upload 707MB→298MB、cache 1.5GB→542MB、assets 2.3GB→1.8GB（計約5.2GB削減）。削除記録は `E:/rekishikaisetu/sigcmp_view/cleanup_posted_20261203.txt`。git管理下の prompts.json/manifest.json は復元済み。
+- 残したもの: `short_giin_teisu_31`/`short_bonus_heikin_2026`/`short_buffett_96`（未アップロード確定）、`toji_cold`/`wsts_semiconductor_18t`/`keigo_sasete`/`shinkansen_delay`（制作中）、題名不一致で未確認のもの（geminids2026、nenga、news_tohoku、earliest_sunrise、tsunami_surge、typhoon_eye、jt_russia、ginza各版、tiktok未確認5本など）。
 
 ### 記録
 - 失敗したら「症状 → 原因 → 対処」を [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) に追記する
