@@ -155,6 +155,8 @@ scripts/hn_texture.py
 scripts/hn_thumbnail.py
 scripts/hn_viewer_edit.py
 scripts/komaki_maps.py
+scripts/make_spec_anedeepseek.py
+scripts/make_spec_anedeepseek3.py
 scripts/make_spec_anegawa_before_pop.py
 scripts/make_spec_komaki_before_pop.py
 scripts/make_spec_mikatagahara_before_pop.py

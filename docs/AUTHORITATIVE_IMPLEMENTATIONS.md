@@ -10,7 +10,7 @@
 | やりたいこと | 標準（これを使う） | 旧・使わないもの |
 | --- | --- | --- |
 | 長尺 explainer を作る | `scripts/vp.py <slug> story|kana|audio|bgm|build|desc|thumb|pack`。入力は `data/<slug>_spec.json` と `docs/themes/<theme>/09_script_v2.md`。手順は `docs/VIDEO_PIPELINE_VP.md`・`docs/VIDEO_PRODUCTION_RUNBOOK.md` | `nj_*`・`gm_*`・`hn_*` の per-video パイプライン（vp.py が置き換え済み・凍結）。`hn_text.py` だけは vp.py が使う現役ライブラリ |
-| spec（画面定義）を書く | `scripts/make_spec_<slug>.py`。文番号→時刻の remap・画面調整・背景差込は `scripts/spec_common.py` の `finalize()` に集約 | spec を各所で手組みしない。`spec_kit.py` は**未配線のため現状使わない**（下記「未決」） |
+| spec（画面定義）を書く | `scripts/make_spec_<slug>.py`。文番号→時刻の remap・画面調整・背景差込は `scripts/spec_common.py` の `finalize()` に集約。戦闘地図（battle_map）を使う spec は `scripts/spec_kit.py` の `Maps`/`bgi`/`tel`/`rows`/`rtel`/`note`/`place`/`unit`/`river` を import して使う（`make_spec_anesonnet*.py` が実例） | spec を各所で手組みしない。`anedeepseek*` 系の別方言ヘルパは旧式（凍結） |
 | 戦闘地図・地図素材 | 新規は `scripts/gmaps.py` の `Maps`（`gmaps.Maps('<slug>', {view: {...}})` → `build()`/`norm()`）。spec 側の座標は各 maps の `norm()` か `spec_kit` の `Maps`。既存の自前実装 `komaki/mikatagahara/nagashino/sekigahara/shizugatake/yamazaki_maps.py` は旧式（凍結）。`oke_maps.py` は独自拡張のまま | 画素を手で打たない。`*_before_pop.py` 等のスナップショット複製 |
 | Shorts（制作標準 v1.2 準拠） | `shorts-standard/` → `scripts/shorts_standard.py`（brief-check / check / to-spec / bg-check）→ `scripts/make_short2.py` で描画 | `data/short_*.json` の旧形式で標準準拠を主張しない |
 | Shorts（旧 solo 形式・長尺派生） | `data/short_<slug>.json` + `scripts/make_short2.py` で描画。spec 生成は `scripts/solo_spec.py` の `build()`（2026-11-08〜の標準） | `gen_solo_shorts*.py`・`gen_short_specs*.py` 等の独自 `J()` は旧式（凍結。新規は solo_spec.build か shorts-standard を使う） |
@@ -61,5 +61,5 @@
 
 ## 未決（オーナー判断待ち。`docs/entropy/TASKS.md` 参照）
 
-- `scripts/spec_kit.py`: 戦闘地図 spec の共通キットを自称するが **import 実績ゼロ**。配線するか削除するか。
-- `data/short_*.json` の根拠ゲート（`check_short_evidence.py`）は現状 CI 未接続。新規 `data/short_*.json` がゲートなしでコミットできる。
+- ~~`scripts/spec_kit.py`~~ → **解決（2026-12-03）**: `make_spec_anesonnet.py`/`make_spec_anesonnet3.py` を spec_kit に移行し、生成 spec が従来と同一であることを JSON 比較で確認。`anedeepseek*` 系は別方言のため凍結。
+- `data/short_*.json` の根拠ゲート（`check_short_evidence.py`）は PR #46 で CI・pre-commit に接続済み。

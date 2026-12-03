@@ -39,6 +39,12 @@ LEGACY_WARN = [
     (re.compile(r'^scripts/test_[^/]*\.py$'), (),
      'pytest のテストは tests/ に置く（pytest.ini の testpaths=tests。scripts/test_* は収集されない）'),
 ]
+# ファイル名ではなく中身で判定する WARN（spec_kit 等の標準ヘルパを自前複製していないか）
+CONTENT_WARN = [
+    (re.compile(r'^scripts/make_spec_[^/]*\.py$'),
+     lambda t: 'def bmap(' in t and 'spec_kit' not in t,
+     'battle_map spec は scripts/spec_kit.py の Maps を使う（座標換算・配置を複製しない）'),
+]
 
 
 def tracked_scripts():
@@ -74,6 +80,10 @@ def main():
                              f'shorts-standard/（新標準）を検討してください')
             for pat, hints, msg in LEGACY_WARN:
                 if pat.match(f) and not any(h in text for h in hints):
+                    warns.append(f'{f}: {msg}')
+                    break
+            for pat, pred, msg in CONTENT_WARN:
+                if pat.match(f) and pred(text):
                     warns.append(f'{f}: {msg}')
                     break
     for w in warns:
