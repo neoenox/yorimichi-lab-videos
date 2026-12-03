@@ -2,6 +2,10 @@
 
 動画制作の共通規範は `E:\yt-shorts-kit\docs\VIDEO_PRODUCTION_STANDARD.md` を正本とする。このプロジェクトの固有ルール（この文書・`docs/VIDEO_CREATION_PRECHECK.md`・`shorts-standard/`）を優先する。
 
+## 標準実装は `docs/AUTHORITATIVE_IMPLEMENTATIONS.md` を先に引く
+
+新しいスクリプト・パイプライン・spec 生成を書く前に、[`docs/AUTHORITATIVE_IMPLEMENTATIONS.md`](docs/AUTHORITATIVE_IMPLEMENTATIONS.md)（何をするときにどれを使うかの権威表）を確認してください。標準があるのに別実装を書くのは規約違反で、`scripts/entropy_check.py`（CI: `entropy-check.yml`）が凍結領域への新規追加を止めます。凍結の一覧・統治の進捗・未決事項は `docs/entropy/`（PROGRESS.md・TASKS.md・ADR/）にあります。
+
 ## 動画制作の事前確認は必須
 
 動画を新規作成・作り直し・編集・合成・レンダリングする場合、または動画用のシーン、素材、台本同期、字幕、音声を制作する場合は、**作業を始める前に** `docs/VIDEO_CREATION_PRECHECK.md` を全文読んでください。全文を読めない場合は動画制作に着手せず、その理由を報告してください。動画専用の作業を別エージェントへ委任するときは、そのエージェント自身にも同じ文書を作業開始前に読ませてください。親エージェントが読んだだけでは代わりになりません。

@@ -1,0 +1,28 @@
+# タスクプール（アーキテクチャ・エントロピー統治）
+
+スコア = ホットスポット度 × 実装数 × 歪み ÷ リスク（大きい順）。
+正本の実装表は `docs/AUTHORITATIVE_IMPLEMENTATIONS.md`。進捗は `PROGRESS.md`、決定は `ADR/`。
+
+| # | タスク | 状態 | バッチ |
+| --- | --- | --- | --- |
+| 1 | 権威ある実装表の作成 + AGENTS.md からのリンク | done (2026-12-03) | B0 |
+| 2 | `entropy_check.py` 新設: 凍結領域（`_`始まり・`*_before_*`・`nj_/gm_/hn_*`）への新規追加を CI で ERROR。違反コードで実際に止まることを検証 | pending | B1 |
+| 3 | `data/short_*.json` の根拠ゲートを CI に接続（PR で変更されたファイルに `check_short_evidence.py` を実行） | pending | B1 |
+| 4 | `spec_kit.py` の扱い決定（配線 or 削除）。import ゼロの「標準」を放置しない → **オーナー判断待ち** | pending-owner | — |
+| 5 | `hn_*` 残り25本の凍結確認（Honnoji 再制作で現役かどうか。`hn_text.py` 以外を凍結リストへ） | pending | B2 |
+| 6 | `upload_newlot.py` の importlib 迂回を `sys.path` 方式に修正（他スクリプトと同じ作法） | pending | B2 |
+| 7 | `fetch_portraits_*` 9本の共通ヘルパ化検討（UA・リトライ・メタデータ形式の差分を吸収する `portrait_fetch` 的な層を作るか、凍結して新規は共通版を使うか） | pending | B3 |
+| 8 | `*_maps.py` 15本の GSI タイル取得・モザイク重複を `gsi_clip.py`/`terrain.py` と併せて棚卸し。共通層を切るか凍結か判断 | pending | B3 |
+| 9 | 旧式 spec 生成（`gen_solo_shorts*.py` 独自 `J()` 等）を entropy_check で WARN 化（新規ファイルが solo_spec/shorts-standard を使わない場合） | pending | B4 |
+| 10 | `scripts/test_*.py` 3本の所在整理（pytest 対象に含めるか、CI で個別実行するか、旧式として凍結か） | pending | B4 |
+| 11 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*）を凍結リストに明記済み。今後同種が必要なら「日付つき使い捨て」として `_` 接頭辞か docs に手順化するルールを明文化 | done（表に記載） | B0 |
+| 12 | `make_short.py`/`make_short2.py` の層構造は正当（基底/汎用）。記録のみ・変更なし | done（記録） | B0 |
+| 13 | 実装が2つで歪みなしのもの（pack_short vs make_upload_pack 等、用途が別）は記録のみ | done（記録） | B0 |
+| 14 | エージェント実測: 直近要件3件を新規セッションに投げ、標準実装を選ぶか・違反をチェックが止めるか確認 | pending | 最終 |
+| 15 | 前後比較表・発見バグ一覧の最終まとめ（PROGRESS.md に集約） | pending | 最終 |
+
+## 確認待ち（人が決めるもの）
+
+- `spec_kit.py` の削除可否（機能削除に相当するためオーナー判断。削除せず「未配線・使用禁止」と表に明記した現状維持も可）
+- `hn_*` を凍結してよいか（本能寺の変の再制作予定があるか）
+- `fetch_portraits_*` / `*_maps.py` の共通層新設は「新しい抽象の導入」にあたるため、方針だけ決めて実装は別バッチ
