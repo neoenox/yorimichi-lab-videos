@@ -86,6 +86,9 @@ def main():
                 if pat.match(f) and pred(text):
                     warns.append(f'{f}: {msg}')
                     break
+            if f != 'scripts/entropy_check.py' and 'spec_from_file_location' in text and 'yt_api' in text:
+                warns.append(f'{f}: yt_api の importlib 読み込みは副作用（トップレベル実行）を招く。'
+                             f'sys.path.insert(0, scripts/) + import yt_api に直すこと')
     for w in warns:
         print('WARN', w)
     for e in errors:

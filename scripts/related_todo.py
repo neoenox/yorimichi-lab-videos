@@ -13,9 +13,9 @@ done = json.loads(DONE.read_text(encoding='utf8')) if DONE.exists() else []
 if len(sys.argv) > 2 and sys.argv[1] == 'done':
     if sys.argv[2] not in done: done.append(sys.argv[2])
     DONE.write_text(json.dumps(done), encoding='utf8'); print('recorded', sys.argv[2]); sys.exit()
-import importlib.util
 sys.argv = ['x']
-spec = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py'); yt = importlib.util.module_from_spec(spec); spec.loader.exec_module(yt)
+sys.path.insert(0, str(R / 'scripts'))
+import yt_api as yt
 s = yt.service(); ids = yt.load_ids()
 pairs = []
 for f in sorted(glob.glob(str(R / 'data' / 'short_*.json'))):

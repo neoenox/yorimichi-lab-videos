@@ -2,13 +2,12 @@
 使い方: PYTHONUTF8=1 <Python312> scripts/verify_after_replace.py
 旧IDは台帳の deleted / superseded を videos().list で引き、1件も残っていないことを確認する。
 """
-import importlib.util
+import sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
-sp = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py')
-yt = importlib.util.module_from_spec(sp)
-sp.loader.exec_module(yt)
+sys.path.insert(0, str(R / 'scripts'))
+import yt_api as yt
 
 KEYS = [
     'short_solo_sakoku', 'short_solo_hinoeuma', 'short_solo_cold_bath',

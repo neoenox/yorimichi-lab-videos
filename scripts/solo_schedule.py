@@ -1,7 +1,7 @@
 """単独Shortを「非公開アップ→処理完了待ち→公開予約(日本時間)→台帳→API再確認」まで進める。公開日時はユーザーの許可を得てから使う。
   python scripts/solo_schedule.py <slug> "2026-11-10 00:00"
 slug は solo_mito など(upload/short_<slug>/ と台帳キー short_<slug>)。公開は予約時刻まで private のまま。"""
-import importlib.util, json, re, subprocess, sys, time, os
+import json, re, subprocess, sys, time, os
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
@@ -11,7 +11,8 @@ key = f'short_{slug}'
 spec = json.loads((R / 'data' / f'{key}.json').read_text(encoding='utf8'))
 synthetic = any(s.get('vid') for s in spec.get('scenes', []))
 sys.argv = ['x']
-sp = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py'); yt = importlib.util.module_from_spec(sp); sp.loader.exec_module(yt)
+sys.path.insert(0, str(R / 'scripts'))
+import yt_api as yt
 r = subprocess.run([sys.executable, str(R / 'scripts' / 'yt_api.py'), 'upload', key], cwd=R, capture_output=True, text=True, encoding='utf8', errors='replace')
 m = re.search(r'video id (\S+)', r.stdout)
 if not m:
