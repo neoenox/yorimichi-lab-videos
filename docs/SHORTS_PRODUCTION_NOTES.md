@@ -1212,3 +1212,4 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - **区界ポリゴンの出所**: niiyz/JapanCityGeoJson の `geojson/custom/tokyo23.json`（国土数値情報 N03 由来・23区 MultiPolygon・約900KB）を `assets/edo_kuiki/tokyo23_wards.geojson` に保存。scripts/make_edo_kuiki_map.py がメルカトル投影で 1080x1280 の模式図を生成（朱引内=金・一部=淡金・圏外=暗、朱引線=赤ポリライン、河川ラベル・凡例・出典注記入り）。
 - **朱引線は模式図**: 実測ではなく主要河川（荒川・中川≈旧中川/新宿川・目黒川・神田上水・石神井川下流）の概略ポリライン。画像内と概要欄に「模式図」と明記済み。正確な測量図ではない。
 - **to-spec の出力先は `shorts/<slug>/short_spec.json`**（data/ ではない）。data spec は従来どおり手動で vid/flip/claim_ids を足す。claim_ids 復元は result.json の scenes 順で対応付ける。
+- **上部タイトルは長いと見切れる（修正済み）**: `draw_scene` は `spec['title']` を font 56 固定で中央描画していたため、「江戸の範囲は、今の東京のどこまで？ 朱引線で確かめる」（1414px）は左右にはみ出した。font を 1000px に収まるまで縮める処理を追加（最小30）。修正後は約38px・x=62〜1010 に収まることを画素検査で確認。既存の完了済み動画には影響しない（再レンダリング時のみ有効）。
