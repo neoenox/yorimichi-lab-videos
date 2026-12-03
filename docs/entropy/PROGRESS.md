@@ -44,6 +44,12 @@
 - `anedeepseek{,3}` は別方言ヘルパ（bg/tel/R/grp/card/PL/U/MK）で spec_kit と非互換 → 凍結リストへ。移行には全コールサイト書き換えが必要で、完了済みのモデル比較検証アーティファクトのため見送り
 - `entropy_check.py` に CONTENT_WARN 追加: `make_spec_*` が `def bmap(` を自前定義し spec_kit を import していない場合 WARN。プローブで作動実測
 
+### B7 — yt_api importlib 全廃 + 台帳チェック（2026-12-03）
+- BUG-3 の残り: `related_todo.py`/`solo_schedule.py`/`solo_ship.py`/`verify_after_replace.py` も同じ importlib 迂回を使っていた → sys.path + import 方式に統一（凍結済み `_wait_processed.py` は対象外）
+- `entropy_check.py` に `spec_from_file_location`+`yt_api` の WARN を追加（凍結ファイル・自己参照は除外）
+- `scripts/check_ledger.py` 新設: `data/youtube_ids.json`（60日で最多変更のホットスポット）の整合性検査。オフラインで ID 形式・重複・自削除を検査、`--api` で YouTube 全件突合（読み取りのみ）
+- 初回 `--api` 実行で台帳の実害を検出（BUG-7）
+
 ## 発見したバグ・問題
 
 | ID | 内容 | 影響 | 対処 |
@@ -54,6 +60,7 @@
 | BUG-4 | `fetch_portraits_<topic>.py` 9本が同一ロジックを複製（UA・リトライ・メタデータ形式が微妙に分岐する余地） | 次の肖像案件で10本目のコピーが生まれる | `portrait_fetch.py` を標準化（B3）。entropy_check WARN で新規の非準拠を警告 |
 | BUG-5 | 戦場図生成が「gmaps.Maps 派生4本」と「自前モザイク6本」の2世代混在 | モザイク・水域判定・タイルキャッシュの実装が2系統 | gmaps.Maps を正本に表で明記＋WARN。旧6本は凍結（移行は出力差分リスクで見送り） |
 | BUG-6 | `hn_*` 26本のうち `hn_text.py` 以外は外部 importer ゼロだが tracked のまま | 旧 Honnoji パイプラインが現役に見える | 凍結確定（B2）。表に明記 |
+| BUG-7 | 台帳の不整合3件（check_ledger --api で検出）: `short_islands` は現行 video_id が自身の `deleted` にも入っている／`short_moon`・`short_lightning` の現行 ID が YouTube 上に存在しない | 台帳を信じて予約変更・概要更新すると存在しない動画を操作しようとする | `check_ledger.py` で再発防止。データ修正は YouTube 側の実態確認が必要なためオーナー判断待ち（TASKS.md） |
 
 ## 前後比較表（随時更新）
 
@@ -63,4 +70,5 @@
 | Shorts spec 生成 | solo_spec.build / 独自 J() / 旧 gen_* が混在 | solo_spec.build（旧 solo）か shorts-standard（新標準）が正本 | entropy_check.py（WARN）＋表 | なし |
 | 肖像取得 | fetch_portraits* 9本の複製 | portrait_fetch.fetch_portraits() 1本 | entropy_check.py（新規の非準拠を WARN） | なし（旧9本は凍結） |
 | 戦場図生成 | gmaps派生4本＋自前モザイク6本 | gmaps.Maps が正本、旧6本は凍結 | entropy_check.py（WARN）＋表 | なし |
-| spec_kit | 誰も使わない「標準」 | 未配線と明記、判断待ち | — | なし |
+| spec_kit | 誰も使わない「標準」 | anesonnet系2本が import（B6）。anedeepseek系は凍結 | entropy_check CONTENT_WARN | なし（生成 spec は JSON 一致を検証済み） |
+| 台帳 youtube_ids.json | 整合性チェックなし（29回/60日の最多変更） | check_ledger.py（offline + --api 全件突合） | 手動実行（CI 化は API クォータとの相談次第） | なし |
