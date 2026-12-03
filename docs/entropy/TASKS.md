@@ -14,12 +14,12 @@
 | 7 | `fetch_portraits_*` 9本 → 共通部品 `scripts/portrait_fetch.py` を新設（旧9本は実行済み一回限りとして凍結・移行しない）。entropy_check に WARN 追加 | done (2026-12-03) | B3 |
 | 8 | `*_maps.py` → 既に `gmaps.Maps` が事実上の標準（4本が利用）。自前モザイク6本＋oke_maps は凍結。entropy_check に WARN 追加。旧6本の gmaps 移行は出力差分リスクがあり見送り（記録） | done (2026-12-03) | B3 |
 | 9 | 旧式 spec 生成（`gen_solo_shorts*.py` 独自 `J()` 等）を entropy_check で WARN 化（新規ファイルが solo_spec/shorts-standard を使わない場合） | pending | B4 |
-| 10 | `scripts/test_*.py` 3本の所在整理（pytest 対象に含めるか、CI で個別実行するか、旧式として凍結か） | pending | B4 |
+| 10 | `scripts/test_*.py` 3本 → pytest 対象外であることを確認。新規 `scripts/test_*.py` は WARN 化、既存3本は凍結リストへ | done (2026-12-03) | B4 |
 | 11 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*）を凍結リストに明記済み。今後同種が必要なら「日付つき使い捨て」として `_` 接頭辞か docs に手順化するルールを明文化 | done（表に記載） | B0 |
 | 12 | `make_short.py`/`make_short2.py` の層構造は正当（基底/汎用）。記録のみ・変更なし | done（記録） | B0 |
 | 13 | 実装が2つで歪みなしのもの（pack_short vs make_upload_pack 等、用途が別）は記録のみ | done（記録） | B0 |
-| 14 | エージェント実測: 直近要件3件を新規セッションに投げ、標準実装を選ぶか・違反をチェックが止めるか確認 | pending | 最終 |
-| 15 | 前後比較表・発見バグ一覧の最終まとめ（PROGRESS.md に集約） | pending | 最終 |
+| 14 | エージェント実測: サブエージェント起動が環境的に不可（no API providers）のため未実施。代替確認: AGENTS.md が always-on ルールとして注入され権威表へのリンクを冒頭に配置済み。次回セッションで再試行要 | blocked-env | — |
+| 15 | 前後比較表・発見バグ一覧の最終まとめ（PROGRESS.md に集約） | done (2026-12-03) | 最終 |
 
 ## 確認待ち（人が決めるもの）
 

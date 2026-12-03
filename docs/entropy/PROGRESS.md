@@ -27,6 +27,15 @@
 - 戦場図: `gmaps.Maps` が既に事実上の標準（anegawa/shimabara/tedorigawa/tottori が利用）。自前モザイク6本（komaki/mikatagahara/nagashino/sekigahara/shizugatake/yamazaki）と `oke_maps.py`・`enlarge_maps.py` は凍結。旧6本の gmaps 移行は出力差分リスクのため見送り
 - `entropy_check.py` に WARN ルール追加: 新規 `fetch_portraits_*.py` は `portrait_fetch` import 必須、`*_maps.py` は `gmaps`/`spec_kit` 言及必須。違反プローブで WARN が出ることを実測
 
+### B4 — ゲートのローカル前倒し + test_* 配置ルール（2026-12-03）
+- `scripts/hooks/pre-commit` に2検査を追加: `data/short_*.json` 変更時の `check_short_evidence.py`、全コミットの `entropy_check.py`（CI と同一検査をローカルに前倒し）
+- `entropy_check.py` に WARN 追加: 新規 `scripts/test_*.py` は `tests/` へ（pytest.ini `testpaths=tests` で収集されない罠）。既存 `test_{doctor,pipeline,terrain}.py` は凍結リストへ
+- 独立レビュー: サブエージェントが環境的に起動不可（no API providers）のため未実施。代わりに entropy_check.py・workflow YAML・pre-commit を自己レビュー（BUG なし。YAML parse 確認済み）
+
+### B5 — 最終まとめ（2026-12-03）
+- タスクプール15件のうち着手可能な12件を消化。残り: #4 spec_kit（オーナー判断待ち）、#14 エージェント実測（環境制約で未実施・要再試行）
+- pytest 63件パス、entropy_check ERROR 0、違反プローブで ERROR/WARN の作動を実測済み
+
 ## 発見したバグ・問題
 
 | ID | 内容 | 影響 | 対処 |
