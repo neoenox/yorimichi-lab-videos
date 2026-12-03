@@ -1,0 +1,28 @@
+# タスクプール（アーキテクチャ・エントロピー統治）
+
+スコア = ホットスポット度 × 実装数 × 歪み ÷ リスク（大きい順）。
+正本の実装表は `docs/AUTHORITATIVE_IMPLEMENTATIONS.md`。進捗は `PROGRESS.md`、決定は `ADR/`。
+
+| # | タスク | 状態 | バッチ |
+| --- | --- | --- | --- |
+| 1 | 権威ある実装表の作成 + AGENTS.md からのリンク | done (2026-12-03) | B0 |
+| 2 | `entropy_check.py` 新設: 凍結領域（`_`始まり・`*_before_*`・`nj_/gm_/hn_*`）への新規追加を CI で ERROR。違反コードで実際に止まることを検証 | pending | B1 |
+| 3 | `data/short_*.json` の根拠ゲートを CI に接続（PR で変更されたファイルに `check_short_evidence.py` を実行） | pending | B1 |
+| 4 | `spec_kit.py` の扱い決定（配線 or 削除）。import ゼロの「標準」を放置しない → **オーナー判断待ち** | pending-owner | — |
+| 5 | `hn_*` 残り25本の凍結確認 → import 実測で `hn_text.py` 以外の外部 importer ゼロを確認。凍結確定 | done (2026-12-03) | B2 |
+| 6 | `upload_newlot.py` の importlib 迂回を `sys.path` 方式に修正 | done (2026-12-03) | B2 |
+| 7 | `fetch_portraits_*` 9本 → 共通部品 `scripts/portrait_fetch.py` を新設（旧9本は実行済み一回限りとして凍結・移行しない）。entropy_check に WARN 追加 | done (2026-12-03) | B3 |
+| 8 | `*_maps.py` → 既に `gmaps.Maps` が事実上の標準（4本が利用）。自前モザイク6本＋oke_maps は凍結。entropy_check に WARN 追加。旧6本の gmaps 移行は出力差分リスクがあり見送り（記録） | done (2026-12-03) | B3 |
+| 9 | 旧式 spec 生成（`gen_solo_shorts*.py` 独自 `J()` 等）を entropy_check で WARN 化（新規ファイルが solo_spec/shorts-standard を使わない場合） | pending | B4 |
+| 10 | `scripts/test_*.py` 3本 → pytest 対象外であることを確認。新規 `scripts/test_*.py` は WARN 化、既存3本は凍結リストへ | done (2026-12-03) | B4 |
+| 11 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*）を凍結リストに明記済み。今後同種が必要なら「日付つき使い捨て」として `_` 接頭辞か docs に手順化するルールを明文化 | done（表に記載） | B0 |
+| 12 | `make_short.py`/`make_short2.py` の層構造は正当（基底/汎用）。記録のみ・変更なし | done（記録） | B0 |
+| 13 | 実装が2つで歪みなしのもの（pack_short vs make_upload_pack 等、用途が別）は記録のみ | done（記録） | B0 |
+| 14 | エージェント実測: サブエージェント起動が環境的に不可（no API providers）のため未実施。代替確認: AGENTS.md が always-on ルールとして注入され権威表へのリンクを冒頭に配置済み。次回セッションで再試行要 | blocked-env | — |
+| 15 | 前後比較表・発見バグ一覧の最終まとめ（PROGRESS.md に集約） | done (2026-12-03) | 最終 |
+
+## 確認待ち（人が決めるもの）
+
+- `spec_kit.py` の削除可否（機能削除に相当するためオーナー判断。削除せず「未配線・使用禁止」と表に明記した現状維持も可）
+- `hn_*` を凍結してよいか（本能寺の変の再制作予定があるか）
+- `fetch_portraits_*` / `*_maps.py` の共通層新設は「新しい抽象の導入」にあたるため、方針だけ決めて実装は別バッチ

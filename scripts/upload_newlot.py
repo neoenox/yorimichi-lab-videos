@@ -1,14 +1,14 @@
 """新ロット3本をアップ・予約する（使い捨て、再実行安全）。
 実行: PYTHONUTF8=1 <Python312> scripts/upload_newlot.py
 """
-import importlib.util
+import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import yt_api as yt
+
 R = Path(__file__).resolve().parents[1]
-sp = importlib.util.spec_from_file_location('yt', R / 'scripts' / 'yt_api.py')
-yt = importlib.util.module_from_spec(sp)
-sp.loader.exec_module(yt)
 
 JOBS = [
     ('short_solo_earliest_sunrise', '2026-12-06 20:00', '2026-12-06T11:00:00Z'),

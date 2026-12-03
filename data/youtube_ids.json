@@ -1871,5 +1871,13 @@
   "via": "api",
   "superseded": [],
   "deleted": []
+ },
+ "short_solo_earliest_sunrise": {
+  "video_id": "YyJJZDxiR6g",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-06T11:00:00Z"
  }
 }
