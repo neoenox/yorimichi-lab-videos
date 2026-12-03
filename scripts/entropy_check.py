@@ -36,6 +36,8 @@ LEGACY_WARN = [
      '肖像取得は scripts/portrait_fetch.py の fetch_portraits() を使う'),
     (re.compile(r'^scripts/[a-z0-9]+_maps\.py$'), ('gmaps', 'spec_kit'),
      '戦場図は scripts/gmaps.py の Maps を使う（spec 側の座標は spec_kit または各 maps の norm()）'),
+    (re.compile(r'^scripts/test_[^/]*\.py$'), (),
+     'pytest のテストは tests/ に置く（pytest.ini の testpaths=tests。scripts/test_* は収集されない）'),
 ]
 
 

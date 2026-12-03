@@ -20,4 +20,24 @@ if [ "$status" -ne 0 ]; then
     printf '  直してから再コミットしてください（PROMPT.md と README.md が基準）。\n' >&2
     printf '  検査だけ実行: python scripts/shorts_standard.py check <result.json>\n' >&2
 fi
+
+# data/short_*.json をコミットしようとしたら根拠ゲート（claims / needs_research）を通す。
+# CI（entropy-check.yml）と同じ検査をローカルでも先に効かせる。
+sfiles=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^data/short_[^/]*\.json$')
+if [ -n "$sfiles" ]; then
+    if ! python scripts/check_short_evidence.py $sfiles >/dev/null 2>&1; then
+        printf '\n✖ 根拠テーブル検査に通りません: %s\n\n' "$sfiles" >&2
+        python scripts/check_short_evidence.py $sfiles >&2 || true
+        printf '  検査だけ実行: python scripts/check_short_evidence.py <spec.json>\n' >&2
+        status=1
+    fi
+fi
+
+# 凍結領域への新規追加を止める（CI: entropy-check.yml と同じ検査）
+if ! python scripts/entropy_check.py >/dev/null 2>&1; then
+    printf '\n✖ entropy_check に通りません（凍結領域への新規追加）\n\n' >&2
+    python scripts/entropy_check.py >&2 || true
+    printf '  標準は docs/AUTHORITATIVE_IMPLEMENTATIONS.md、凍結一覧は docs/entropy/frozen_scripts.txt\n' >&2
+    status=1
+fi
 exit "$status"
