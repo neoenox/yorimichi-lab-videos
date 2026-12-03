@@ -1213,3 +1213,5 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - **朱引線は模式図**: 実測ではなく主要河川（荒川・中川≈旧中川/新宿川・目黒川・神田上水・石神井川下流）の概略ポリライン。画像内と概要欄に「模式図」と明記済み。正確な測量図ではない。
 - **to-spec の出力先は `shorts/<slug>/short_spec.json`**（data/ ではない）。data spec は従来どおり手動で vid/flip/claim_ids を足す。claim_ids 復元は result.json の scenes 順で対応付ける。
 - **上部タイトルは長いと見切れる（修正済み）**: `draw_scene` は `spec['title']` を font 56 固定で中央描画していたため、「江戸の範囲は、今の東京のどこまで？ 朱引線で確かめる」（1414px）は左右にはみ出した。font を 1000px に収まるまで縮める処理を追加（最小30）。修正後は約38px・x=62〜1010 に収まることを画素検査で確認。既存の完了済み動画には影響しない（再レンダリング時のみ有効）。
+- **公開前の kana 全文確認で誤読を1件検出**: `pron.json` の `四里四方: しりほう` は誤り（正しくは しりしほう）。kana ファイルを目で読む工程でしか見つからない類。修正後に再描画（45.3秒）して `シリ'_シ/ホ'オ` を確認。`data/short_*.json` の `pron` は辞書ではなく pron.json への**パス文字列**（`make_short.synth` が読む）。
+- **公開済み（2026-12-04）**: `solo_schedule.py edo_kuiki "2026-12-05 19:00"` で非公開アップ→処理完了→予約。video_id `pUFMsGblp7E`、publishAt `2026-12-05T10:00:00Z`（JST 19:00）、台帳 `short_edo_kuiki` 更新済み。音量 -14.1 LUFS / TP -1.4 dBTP / 0.6秒超の無音なし。tags・title・description は API 読み戻しで題材一致を確認。`containsSyntheticMedia` は `cmd_schedule(synthetic=True)` で設定したが API 読み戻しには出ない仕様のため Studio での目視は未実施。X の紹介予約は Playwright ブラウザが X 未ログイン（オンボーディングへリダイレクト）で未実施 → オーナー対応待ち。

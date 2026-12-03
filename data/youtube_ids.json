@@ -1876,5 +1876,13 @@
   "superseded": [],
   "deleted": [],
   "publishAt": "2026-12-06T11:00:00Z"
+ },
+ "short_edo_kuiki": {
+  "video_id": "pUFMsGblp7E",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-05T10:00:00Z"
  }
 }
