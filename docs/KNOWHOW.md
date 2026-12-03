@@ -2,6 +2,7 @@
 
 更新日: 2026-12-03（追記あり）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
+寿司長尺（private）の公開前レビュー：主張ごとの根拠と未確認範囲、公開保留の判断（2026-12-03）は [`themes/20270224_sushi/08_fact_check.md`](themes/20270224_sushi/08_fact_check.md)。
 result.json と data/short_*.json は別ゲートで、data spec を外せば CI を通せる実測（2026-12-03、PR #41）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 オープンPRが既に main に反映済みか見分ける方法と、git show の出力切り詰めで知見を消しかけた件（2026-12-03、PR #37）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 古い PR ブランチを force push なしで修復した手順と、CI の paths 触发・pre-commit の誤検知・worktree の git 管理外アセット（2026-12-03、PR #30）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「古い PR ブランチの修復」節。
