@@ -24,7 +24,8 @@
 | 17 | `check_ledger.py` 新設（台帳の offline + `--api` 全件突合）。初回実行で BUG-7 を検出 | done (2026-12-03) | B7 |
 | 18 | BUG-7 の台帳データ修正: `short_islands`（現行IDが deleted と重複）・`short_moon`/`short_lightning`（YouTube 上に存在しない）の実態確認と台帳更新 | pending-owner | — |
 | 19 | `vp.py` のテスト穴: `tests/` に spec→still の軽量テストを追加（vp.py は60日で13回変更のホットスポットだが pytest 対象のテストなし） | pending | — |
-| 20 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_* 約20本）の実行済み判定と台帳・docs との突合 | pending | — |
+| 20 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*・_chain_* 等約20本）の棚卸し | done (2026-12-03): 全件が 2026-10-21〜11-04 の日付つき一回限りで、対象作業は台帳・マーカー（short_cta_done.json 等）と整合。再実行しない。凍結済み | — |
+| 21 | detour-lab `build_dark_sky.py` の確認 | done (2026-12-03): 別リポジトリで shorts_pipeline 移行済み・entropy phase3 成果物コミット済み。対象外 | — |
 
 ## 確認待ち（人が決めるもの）
 
