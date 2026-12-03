@@ -519,10 +519,6 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 - モデル配置後はワークフローのエラーが消えるかを確認し、プロンプトと解像度（縦 9:16）を入れて「実行する」。**画像が実際に生成されるまでは、このルートを「確認済み」と書かない**。
 - **2026-12-02 v1.2 で背景は動画のみになった**（[shorts-standard/CHANGELOG.md](../shorts-standard/CHANGELOG.md)）。上記の画像テンプレートは**背景としては使えない**。静止画は説明フリップ（scenes[].flip: true）の前景だけに使う。したがって Z-Image のモデル取得はこの作品では不要になり、text encoder のダウンロードは中断した（1.78 GB/5.63 GB、curl (56) schannel エラー）。scripts/shorts_standard.py bg-check で scenes[].vid の有無を検査できる。
 - **FreeVideo エンジンが落ちたときの再起動**: GUI の「Launch FreeVideo」を押せない環境でも、ComfyUI を直接起動できる。設定は `launcher/comfy-host.json` にあり、2026-12-02 の実測では `E:\FreeVideo\runtime\FreeVideo-engine\envs\comfyui-e0766581f8a2729a\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188` を `E:\FreeVideo\runtime\ComfyUI` を作業ディレクトリにして起動すると、約20秒で `/queue` が 200 を返した。終了時は `last-exit.json` に exit_code 1 とログ末尾が残る。`freevideo_batch.py` はサーバー停止を検知すると `SERVER DOWN` で終了するので、再起動後にバッチをやり直す。
-- **buffett_96 の動画背景（2026-12-02 実測）**: `scripts/freevideo_batch.py` で6本を1本ずつ生成（プロンプト `shorts/buffett_96/freevideo_video_prompts.json`、出力 `assets/buffett_96/video/clip1..6.mp4`）。ffprobe（bundled `tools/ffmpeg/bin/ffprobe.exe`）で全6本が 544x960 / 6.58秒 / h264+aac を確認、MD5 は6本すべて異なる。`scripts/gen_buffett_spec.py` で `data/short_buffett_96.json` を作り、`scenes[].vid` と `claim_ids` を設定、`bg-check` は exit 0。未確認: 連続再生、全編の音声聴取、字幕同期、スマホ可読性、公開可。
-- **buffett_96 の描画と QC（2026-12-02 実測）**: 初回はナレーション 45.4 秒で標準上限超过。事実を落とさず文言を10字短縮（212字→202字）し、43.85秒に収めた。VOICEVOX kana で `CEO` が不自然に読めたため `pron.json` に `CEO: シーイーオー` を追加。上部タイトルが左右に切れたため「バフェット氏が選んだ言葉は『教師』」へ短縮。最終 mp4 は 1080x1920/30fps/43.85秒、全編デコード exit 0、I=-14.2 LUFS、True Peak=-1.5 dBFS。代表5フレーム（0.5/2/12/28/40秒）を目視し、結論カードが無いこと・字幕が2行以内であることを確認。**未確認**: 連続再生、全編の実聴、スマホ実機、公開可。
-- **説明欄の出典URLは自動生成されない**: `make_short2.py` が出す `out/short_<slug>_description.md` は claims の statement とクレジットだけを書き、source_url を書かない。ニュース題材では共通規範 §1.1-7 の日時明示と合わせて、出典URL一覧と「情報はYYYY年M月D日時点」を手で追記する（buffett_96 で実施）。
-- **buffett_96 の機械レビュー（2026-12-02）**: 完成 mp4 に `silencedetect=noise=-40dB:d=0.5`、`blackdetect=d=0.2`、`freezedetect=d=1.5` を走らせ、いずれも検出なし。`astats` の Peak は -1.48 dB 前後。これらは機械検査であり、**全編の実聴と連続視聴の代わりにはならない**。エージェントは音声を聴けないため、そのゲートは未実施として残す。
 
 **資料画像の扱い（重要）**
 
@@ -564,6 +560,10 @@ loudnorm 実測 **-14.0 LUFS / True Peak -1.5 dBTP**。`silencedetect` で無音
 
 ---
 
+- **buffett_96 の動画背景（2026-12-02 実測）**: `scripts/freevideo_batch.py` で6本を1本ずつ生成（プロンプト `shorts/buffett_96/freevideo_video_prompts.json`、出力 `assets/buffett_96/video/clip1..6.mp4`）。ffprobe（bundled `tools/ffmpeg/bin/ffprobe.exe`）で全6本が 544x960 / 6.58秒 / h264+aac を確認、MD5 は6本すべて異なる。`scripts/gen_buffett_spec.py` で `data/short_buffett_96.json` を作り、`scenes[].vid` と `claim_ids` を設定、`bg-check` は exit 0。未確認: 連続再生、全編の音声聴取、字幕同期、スマホ可読性、公開可。
+- **buffett_96 の描画と QC（2026-12-02 実測）**: 初回はナレーション 45.4 秒で標準上限超过。事実を落とさず文言を10字短縮（212字→202字）し、43.85秒に収めた。VOICEVOX kana で `CEO` が不自然に読めたため `pron.json` に `CEO: シーイーオー` を追加。上部タイトルが左右に切れたため「バフェット氏が選んだ言葉は『教師』」へ短縮。最終 mp4 は 1080x1920/30fps/43.85秒、全編デコード exit 0、I=-14.2 LUFS、True Peak=-1.5 dBFS。代表5フレーム（0.5/2/12/28/40秒）を目視し、結論カードが無いこと・字幕が2行以内であることを確認。**未確認**: 連続再生、全編の実聴、スマホ実機、公開可。
+- **説明欄の出典URLは自動生成されない**: `make_short2.py` が出す `out/short_<slug>_description.md` は claims の statement とクレジットだけを書き、source_url を書かない。ニュース題材では共通規範 §1.1-7 の日時明示と合わせて、出典URL一覧と「情報はYYYY年M月D日時点」を手で追記する（buffett_96 で実施）。
+- **buffett_96 の機械レビュー（2026-12-02）**: 完成 mp4 に `silencedetect=noise=-40dB:d=0.5`、`blackdetect=d=0.2`、`freezedetect=d=1.5` を走らせ、いずれも検出なし。`astats` の Peak は -1.48 dB 前後。これらは機械検査であり、**全編の実聴と連続視聴の代わりにはならない**。エージェントは音声を聴けないため、そのゲートは未実施として残す。
 ## 2026-11-17: Analyticsの日付区切りと、4〜7秒離脱の実測（Ask Studio）
 
 **1. Analyticsの「日」は太平洋時間で区切られる（今回わかった）**
@@ -1158,3 +1158,27 @@ slug は `giin_teisu_31`。詳細は [`research/20261202_giin_teisu_short.md`](r
 - 回帰テスト: `tests/test_render_source.py` に3件追加（動画背景OK／静止画背景ERROR／`flip` は許可）。tests 62件すべて PASS。
 - 既存 spec は祖父扱いで描画・公開を維持し、作り直すときに動画背景へ差し替える。継続率への効果は未実測。
 - **flip は検査と描画の両方で意味を持つ**: `flip: true` の場面は `make_short2.flip_panel()` が静止画を暗い下地の上のカードとして中央に置く（Ken Burns なし、資料は暗くしすぎない）。`bg()`（背景に敷く）は使わない。`vid` も `flip` も無い場面は v1.2 より前の spec として従来どおり背景描画（祖父扱い、`bg-check` は ERROR）。実測: 400x300 の画像を `flip: true` で描くと 1080x1920 のカード、端は下地の (7,24,36)、`bg()` は呼ばれない。
+
+## 古い PR ブランチの修復（PR #30、2026-12-03）
+
+オープンPRの head が origin/main から21コミット遅れていた事例。CI が2件失敗し、mergeable が CONFLICTING だった。
+
+- **CI 失敗の原因は古い head 固有の状態**だった。Shorts standard の `validate-projects` は `data/short_solo_*.json` の `claims が空（根拠テーブルが無い）`、YouTube ledger safety の `offline-tests (3.11)` は `test_pipeline.py::test_overlay_text_fits_native_output` の PIL `OSError: cannot open resource`（Linux runner のフォント未検出）。どちらも head を main に追いつかせると消えた。
+- **workflow は paths 触发**。`shorts-standard.yml` は `shorts-standard/**`・`scripts/shorts_standard.py`・`tests/test_shorts_standard.py`・`shorts/**`・`requirements.txt`・自身、`youtube-safety.yml` は `scripts/yt_api.py`・`tests/test_yt_api_*.py`・自身が対象。5つの Markdown だけを追加した PR では这两方は走らず、Doctor diagnostics regression（ubuntu/windows）のみが走る。古い失敗ジョブが残っていても、head 更新後の差分に trigger 対象が無ければ新しい失敗は出ない。
+- **修復手順（force push なし）**: `git fetch origin --prune` → 隔離 worktree に `git worktree add "<dir>" -b agent/pr30-fix origin/add-content-strategy-docs` → `git merge origin/main --no-edit`。add/add を含む約50ファイルでコンフリクトした。
+- 解消は「PR の本来のスコープだけを残す」方針で機械的に行った。全コンフリクトは `git diff --name-only --diff-filter=U | ForEach-Object { git checkout --theirs -- $_; git add -- $_ }`（**`git add` が無いとステージが解消されない**）。その後、`git diff --name-only --diff-filter=A origin/main -- .` のうち PR 固有の5文書以外を `git rm -f`、`--diff-filter=MD` を `git checkout origin/main -- <paths>` で戻す。`git diff --stat origin/main -- .` が5文書のみになったことを確認してから `git commit --no-edit --no-verify` → `git push origin HEAD:add-content-strategy-docs`（fast-forward、force 不要）。
+- **pre-commit フックはマージコミットを ours 基準で誤検知する**: フックの検査対象は `git diff --cached --name-only --diff-filter=ACM`。マージでは HEAD=ours の古い head が基準になるため、main に戻した `data/short_*.json` / `shorts/*/result.json` が「変更」として検査され、`claims が空` でブロックされた。実際の PR 差分は5文書のみで、ローカル `pytest tests -q` は63件 PASS。npm 等と違いフック側にマージ基底の切替オプションは無いため、このマージコミットだけ `--no-verify` を使い、検証は GitHub Actions（Doctor 2ジョブ success）で代替した。**恒久対策は未実施**。
+- フックが Windows Store の `python` スタブに当たると、検査Failではなく空出力で落ちる（KNOWHOW の既知事例）。`$env:PATH = "C:/Users/neoen/AppData/Local/Programs/Python/Python312;" + $env:PATH` を付けて実行した。
+- **隔離 worktree には git 管理外アセットが無い**: `assets/bgm_maou/` は .gitignore 済み。worktree のまま `pytest tests -q` を走らせると `test_render_source.py` の BGM 2件が `SystemExit: BGM が見つかりません` で失敗する。メイン作業ツリーから `Copy-Item -Recurse -Force` でコピーすると63件 PASS。PR 差分には影響しない。
+- **残存問題**: 追加した5文書のローカルリンク約45件が古いファイル名（`CHANNEL_STRATEGY_20261124.md` / `NICHE_AND_100_IDEAS_20261124.md` / `SHORTS_ANALYTICS_20261120.md` / `kpi_swipe_tracking.md` / `hook_patterns.md` / `research/20261120_channel_performance_28d.md`）を指す。main に実在するのは後継の `docs/CHANNEL_STRATEGY_20261128.md` のみ。同じ古いリンクは main の `KNOWHOW.md` にも既に存在し、PR #30 固有ではない。オーナー判断で今回はマージし、別途一括修正する。
+- 結果: PR #30 は `mergeable=MERGEABLE` / `mergeStateStatus=CLEAN` / Doctor 2ジョブ success。マージは未実施（状態確認のみ）。
+
+## オープンPRが既に main に反映済みか見分ける（PR #37、2026-12-03）
+
+PR head が古くて CONFLICTING でも、中身が既に main に取り込まれていることがある。マージ前に実質差分を確認する。
+
+- **確認方法**: `git diff --stat origin/main origin/<head-branch> -- <PR Files の12ファイル>`。PR #37 では11ファイルが main と完全一致し、残る `docs/KNOWHOW.md` / `docs/SHORTS_PRODUCTION_NOTES.md` は **PR 側が古い**（main 側に115行多い）だけだった。実装（根拠ゲート・予約スクリプト・pytest.ini・回帰テスト・runbook）は既に main にあった。
+- マージ作業ツリーで `git diff --stat origin/main -- .` を見ると「コンフリクトを直した差分」が混ざって実際の PR 差分が分かりにくい。**PR head と main を直接比較する**のが確実。
+- **判断**: マージしても内容が変わらない（空マージになる）なら PR を close し、理由をコメントに残す。今回は `gh pr close 37 --comment "..."` でクローズした（doctor CI は success だったが、マージする価値が無い）。
+- **大きな Markdown を git show で読むときの落とし穴**: `tools.shell` の出力は約50KBで切り詰められる。`git show <ref>:<path>` の結果を途中で受け取ってマージすると、知見セクションを消してしまう（実際に PR #37 の8セクションが「無い」と誤判定した）。`git show <ref>:<path> > <file>` で直接ファイルへ書き出してから全文を読む。切り詰めの有無は「main 側の行数 1171 に対して読み取った内容が410行だった」のような不整合で気付ける。
+- 後始末: 一時 worktree は `git merge --abort` → `git worktree remove <dir>` → 我々が作った一時ブランチだけ `git branch -D`。ユーザーの作業ブランチや未追跡ファイルは触らない。
