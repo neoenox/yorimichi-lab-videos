@@ -1197,3 +1197,10 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 ## 2026-12-04 追記
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
+
+## edo_kuiki 描画・検証（2026-12-03）
+
+- VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
+- ffmpeg の rawvideo `Broken pipe` は v2〜v10 と同じ既知の stderr。出力のストリーム・尺は正常。
+- 機械検証: `blackdetect`（0.5秒・pix_th=0.10）で長い黒画面なし、`freezedetect`（2秒）で凍結なし、`volumedetect` は mean -17.1 dB / max -1.4 dB で無音でない。字幕SRTの時刻はナレーションタイムラインと整合。5点（3/12/22/33/43秒）のフレームは各約1MBで単調な静止画ではない。
+- **未確認**: フレームの目視（この環境では画像を表示できない）、連続再生、実聴、スマホ実機。公開可否はオーナーの目視レビュー後。`pack_short.py edo_kuiki --tags=江戸時代,江戸,朱引,地図,東京,歴史,雑学,検証` で `upload/short_edo_kuiki/` に投稿パック作成済み。
