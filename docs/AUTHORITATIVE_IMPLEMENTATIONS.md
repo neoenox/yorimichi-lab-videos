@@ -27,6 +27,7 @@
 | 投稿パックの組立 | 長尺: `scripts/make_upload_pack.py`、Short: `scripts/pack_short.py` | — |
 | 投稿済み判定・ローカル整理 | `scripts/cleanup_posted_media.py`（題名照合。`cleanup_uploaded.py` は台帳キー一致のみで取りこぼす） | — |
 | 認証・チャンネル確認 | `scripts/yt_api.py whoami` / `auth`。channel ID は `yt_api.py` の `CHANNEL_ID` が正本 | — |
+| 台帳（`data/youtube_ids.json`）の整合性 | `scripts/check_ledger.py`（既定はオフライン検査。`--api` で YouTube 全件突合・読み取りのみ。`privacy` 欄はアップロード時点の記録で公開後は更新しない設計） | `check_published.py` は公開予約の個別確認用 |
 
 ## 素材生成
 
