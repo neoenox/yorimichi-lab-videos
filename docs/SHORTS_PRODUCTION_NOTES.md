@@ -1197,3 +1197,27 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 ## 2026-12-04 追記
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
+
+## edo_kuiki 描画・検証（2026-12-03）
+
+- VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
+- ffmpeg の rawvideo `Broken pipe` は v2〜v10 と同じ既知の stderr。出力のストリーム・尺は正常。
+- 機械検証: `blackdetect`（0.5秒・pix_th=0.10）で長い黒画面なし、`freezedetect`（2秒）で凍結なし、`volumedetect` は mean -17.1 dB / max -1.4 dB で無音でない。字幕SRTの時刻はナレーションタイムラインと整合。5点（3/12/22/33/43秒）のフレームは各約1MBで単調な静止画ではない。
+- **未確認**: フレームの目視（この環境では画像を表示できない）、連続再生、実聴、スマホ実機。公開可否はオーナーの目視レビュー後。`pack_short.py edo_kuiki --tags=江戸時代,江戸,朱引,地図,東京,歴史,雑学,検証` で `upload/short_edo_kuiki/` に投稿パック作成済み。
+
+## edo_kuiki 改訂：sub カード廃止＋朱引模式図（2026-12-03 オーナー指示）
+
+- **下の小カード（sub）を全シーン廃止**: `sub` は result.json の `caption[1]` 由来。`caption` を1要素にして `to-spec` → `data/short_edo_kuiki.json` の各 scene から `sub` キーを除去すれば `make_short2.py` はパネルを描かない（`if sc.get('sub')` が falsy）。`big`（caption[0]）は残る。
+- **地図は flip シーンで出す**: `scenes[i].flip: true` + `art: <png>`。ただし `background()` は `vid` を最優先するため、**flip にする場面は `vid` を必ず外す**（残すと動画が優先され地図が出ない）。bg-check は flip を免除する。flip_panel は静止画を暗い下地の中央カードとして置くだけで Ken Burns なし → このシーンは約11.6秒の静止になる。
+- **区界ポリゴンの出所**: niiyz/JapanCityGeoJson の `geojson/custom/tokyo23.json`（国土数値情報 N03 由来・23区 MultiPolygon・約900KB）を `assets/edo_kuiki/tokyo23_wards.geojson` に保存。scripts/make_edo_kuiki_map.py がメルカトル投影で 1080x1280 の模式図を生成（朱引内=金・一部=淡金・圏外=暗、朱引線=赤ポリライン、河川ラベル・凡例・出典注記入り）。
+- **朱引線は模式図**: 実測ではなく主要河川（荒川・中川≈旧中川/新宿川・目黒川・神田上水・石神井川下流）の概略ポリライン。画像内と概要欄に「模式図」と明記済み。正確な測量図ではない。
+- **to-spec の出力先は `shorts/<slug>/short_spec.json`**（data/ ではない）。data spec は従来どおり手動で vid/flip/claim_ids を足す。claim_ids 復元は result.json の scenes 順で対応付ける。
+- **上部タイトルは長いと見切れる（修正済み）**: `draw_scene` は `spec['title']` を font 56 固定で中央描画していたため、「江戸の範囲は、今の東京のどこまで？ 朱引線で確かめる」（1414px）は左右にはみ出した。font を 1000px に収まるまで縮める処理を追加（最小30）。修正後は約38px・x=62〜1010 に収まることを画素検査で確認。既存の完了済み動画には影響しない（再レンダリング時のみ有効）。
+
+## jyoya_108 Google AI レビュー対応（2026-12-04）
+
+- `ytkit.review video out/short_jyoya_108.mp4 --slug jyoya_108` で Gemini に動画レビューさせたところ「修正必要」。指摘9件のうち採用3件・不採用6件。
+- **採用1: フリップカードが字幕に隠れる（実害）**。字幕ボックスは y=1326〜1540（2行時）だが、flip_panel のカードは中央配置で下端 y=1600 まで伸びる。`assets/jyoya_108/compare.png` の内容を画像 y≤960 に圧縮し、下部約320pxを背景色のままにした（字幕に潜ってよい領域）。カードの出典フッターも y=955 に移動。`scripts/make_joya_compare.py` も同じレイアウトに更新済み。**今後フリップ画像を作るときは「内容の下端が表示y≈1300を超えない」ように設計すること**。
+- **採用2: clip4 の崩れた漢字・clip5 の不自然な僧侶構図**。`freevideo_api.py add-file` で人物なし・建物の文字が出にくい鐘クローズアップ系プロンプトに差し替えて再生成。旧版は `assets/jyoya_108/video/old/` に退避。**AI背景に人物を入れると構図破綻しやすいので、説明系Shortsでは人物なしプロンプトが安全**。
+- **不採用**: 冒頭疑問形（shorts-standard の必須構造どおり）、特定寺院と汎用映像の不一致（概要欄にAI生成と明記済み・既存作と同じ扱い）、UIセーフゾーン（字幕は下端内）。
+- 再レンダリング後の機械検証: blackdetect なし、freezedetect は 29.1〜33.8秒の約4.8秒（比較カードの静止フリップで想定内）、音量 mean -17.1dB / max -1.5dB。

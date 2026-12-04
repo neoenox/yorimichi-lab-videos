@@ -1,0 +1,99 @@
+{
+  "title": "除夜の鐘はなぜ108回？ 数え方に決まりはある？",
+  "hook": "除夜の鐘は、なぜ108回なのでしょう？ 答えは、決まりはなく、寺によって違います。",
+  "notes": "・浅草寺の除夜の鐘は108回のほか、数に入れない「捨て鐘」が3回打たれ、合わせて111回の鐘が鳴る。「百八会」の会員が約40分かけて撞く。\n・知恩院では17人の僧侶が「えーいひとーつ」「そーれ」の掛け声で108回撞く。知恩院はこれを「我々がもつ煩悩の数、108」と説明する。\n・108の由来は諸説あり、「人間の108の煩悩を除く」「菩薩がそなえた108の徳を讃える」などが挙げられている。\n・浄土真宗では私たちが持つ煩悩の数は計り知ることができないため、除夜の鐘の回数に決まりはないとする寺院がある。",
+  "refs": [
+    "浅草寺の除夜の鐘は108回のほか、数に入れない「捨て鐘」が3回打たれ、合わせて111回の鐘が鳴る。「百八会」の会員が約40分かけて撞く。 — https://www.senso-ji.jp/annual_event/24.html",
+    "知恩院では17人の僧侶が「えーいひとーつ」「そーれ」の掛け声で108回撞く。知恩院はこれを「我々がもつ煩悩の数、108」と説明する。 — https://www.chion-in.or.jp/event/event/1510/",
+    "108の由来は諸説あり、「人間の108の煩悩を除く」「菩薩がそなえた108の徳を讃える」などが挙げられている。 — https://www.senso-ji.jp/annual_event/24.html",
+    "浄土真宗では私たちが持つ煩悩の数は計り知ることができないため、除夜の鐘の回数に決まりはないとする寺院がある。 — https://www.hongwanji-kagoshima.or.jp/event/joyakai_gantankai.php"
+  ],
+  "claims": [
+    {
+      "id": "c_sensoji",
+      "statement": "浅草寺の除夜の鐘は108回のほか、数に入れない「捨て鐘」が3回打たれ、合わせて111回の鐘が鳴る。「百八会」の会員が約40分かけて撞く。",
+      "source_type": "primary",
+      "source_url": "https://www.senso-ji.jp/annual_event/24.html",
+      "evidence_note": "浅草寺公式「除夜の鐘」ページで「捨て鐘という数に入れない鐘が3回打たれたのち、百八会の会員によってつぎつぎに108回の鐘が打たれる。108回打つのにおよそ40分かかる」を確認（2026-12-04にページを開いて確認）。"
+    },
+    {
+      "id": "c_chionin",
+      "statement": "知恩院では17人の僧侶が「えーいひとーつ」「そーれ」の掛け声で108回撞く。知恩院はこれを「我々がもつ煩悩の数、108」と説明する。",
+      "source_type": "primary",
+      "source_url": "https://www.chion-in.or.jp/event/event/1510/",
+      "evidence_note": "知恩院公式「除夜の鐘」ページで「親綱、子綱を17人の僧侶が心を合わせて、一打一打鐘を打ち鳴らします。撞つく数は我々がもつ煩悩の数、108」を確認（2026-12-04にページを開いて確認）。"
+    },
+    {
+      "id": "c_origin",
+      "statement": "108の由来は諸説あり、「人間の108の煩悩を除く」「菩薩がそなえた108の徳を讃える」などが挙げられている。",
+      "source_type": "primary",
+      "source_url": "https://www.senso-ji.jp/annual_event/24.html",
+      "evidence_note": "浅草寺公式ページの「108の由来は、人間の108の煩悩を除く、あるいは菩薩がそなえた108の徳を讃えるなど諸説がある」の記述を確認（2026-12-04）。"
+    },
+    {
+      "id": "c_varies",
+      "statement": "浄土真宗では私たちが持つ煩悩の数は計り知ることができないため、除夜の鐘の回数に決まりはないとする寺院がある。",
+      "source_type": "primary",
+      "source_url": "https://www.hongwanji-kagoshima.or.jp/event/joyakai_gantankai.php",
+      "evidence_note": "浄土真宗本願寺派(西本願寺)本願寺鹿児島別院の公式ページ「浄土真宗においては私たちが持つ煩悩の数は計り知ることができないほどあることから、除夜の鐘の回数も決まりはありません」を確認（2026-12-04にページを開いて確認）。"
+    }
+  ],
+  "needs_research": [],
+  "pron": "shorts/jyoya_108/pron.json",
+  "art": "assets/jyoya_108/art.png",
+  "cta": false,
+  "status": "ready",
+  "hook_card": false,
+  "credit": "背景: AI生成動画（FreeVideo）。比較図は模式図。出典: 浅草寺・知恩院・浄土真宗本願寺派鹿児島別院 公式サイト。",
+  "scenes": [
+    {
+      "text": "除夜の鐘は、なぜ108回？",
+      "big": "除夜の鐘はなぜ108回？",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip1.mp4",
+      "claim_ids": ["c_varies"]
+    },
+    {
+      "text": "答えは、決まりはなく、寺によって違います",
+      "big": "決まりはなく寺で違う",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip2.mp4",
+      "claim_ids": ["c_varies"]
+    },
+    {
+      "text": "よく言われるのは『煩悩の数』。でも由来は諸説あり、菩薩の徳を讃える説もあります",
+      "big": "由来は諸説あり",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip3.mp4",
+      "claim_ids": ["c_origin"]
+    },
+    {
+      "text": "浅草寺では108回のほか、数に入れない捨て鐘が3回。合わせて111回の鐘が鳴ります",
+      "big": "浅草寺は計111回",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip4.mp4",
+      "claim_ids": ["c_sensoji"]
+    },
+    {
+      "text": "知恩院では、僧侶17人が掛け声を合わせて108回撞きます",
+      "big": "知恩院は僧侶17人",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip5.mp4",
+      "claim_ids": ["c_chionin"]
+    },
+    {
+      "text": "回数も寺でバラバラ。『決まりはない』とする寺院もあります",
+      "big": "回数は寺でバラバラ",
+      "art": "assets/jyoya_108/compare.png",
+      "claim_ids": ["c_varies", "c_sensoji", "c_chionin"],
+      "flip": true
+    },
+    {
+      "text": "108は決まりではなく、それぞれの寺が年の終わりに鐘を撞く習慣です",
+      "big": "108は決まりではない",
+      "art": "assets/jyoya_108/art.png",
+      "vid": "assets/jyoya_108/video/clip6.mp4",
+      "claim_ids": ["c_varies"]
+    }
+  ]
+}
