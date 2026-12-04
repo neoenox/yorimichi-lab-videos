@@ -1221,3 +1221,15 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - **採用2: clip4 の崩れた漢字・clip5 の不自然な僧侶構図**。`freevideo_api.py add-file` で人物なし・建物の文字が出にくい鐘クローズアップ系プロンプトに差し替えて再生成。旧版は `assets/jyoya_108/video/old/` に退避。**AI背景に人物を入れると構図破綻しやすいので、説明系Shortsでは人物なしプロンプトが安全**。
 - **不採用**: 冒頭疑問形（shorts-standard の必須構造どおり）、特定寺院と汎用映像の不一致（概要欄にAI生成と明記済み・既存作と同じ扱い）、UIセーフゾーン（字幕は下端内）。
 - 再レンダリング後の機械検証: blackdetect なし、freezedetect は 29.1〜33.8秒の約4.8秒（比較カードの静止フリップで想定内）、音量 mean -17.1dB / max -1.5dB。
+
+## 失敗の再発防止ガード（2026-12-04 整備）
+
+jyoya_108 制作で起きた失敗への恒久対策。
+
+- **長時間ジョブの監視は `scripts/watch_freevideo.py` を使う**。`freevideo_api.py add-file` が保存する `*.jobs.json`（name→prompt_id）を読んで `/history/<id>` をポーリングし、成功した mp4 を `--out` ディレクトリへ自動コピーする。既存ファイルは `old/` へ退避。使い方:
+  `python scripts/watch_freevideo.py shorts/<slug>/freevideo_video_prompts.jobs.json --out assets/<slug>/video`
+  バックグラウンド実行してログを残すこと（`> /tmp/watch.log 2>&1`）。完了通知は来ないので、ターンを終える前に `get_output` かログで確認する。
+- **フリップ画像と字幕の重なりは `bg-check` が検査する**。`scenes[].flip` の `art` 画像について、四隅の背景色と異なる最下行を「内容の下端」として表示座標系（1080x1920）に換算し、y>1300（字幕帯）に掛かれば WARN。画像自体がキャンバスより下まで伸びていても、下部が背景色だけなら潜ってよいので WARN にならない。フリップ画像を作るときは**内容を表示y≈1300より上に収める**こと。
+- **素材ファイルの誤コミットは pre-commit が止める**。`*.png/*.jpg/*.mp4/*.wav` などの新規追加（`git add -f` 含む）と `.playwright-mcp/`・`out/`・`upload/`・`secrets/` を検出したらコミットを拒否する。本当に必要なら `git commit --no-verify`。`git add -A` は未追跡の作業途中ファイルまで巻き込むので、コミットは対象ファイルを明示して add する。
+- **ffmpeg/ffprobe は PATH に無くてよい**。`scripts/make_short.py` の `ff()` が `tools/ffmpeg/bin` → 環境変数 → PATH の順に解決する。シェルから直接叩くときは `tools/ffmpeg/bin/ffmpeg.exe` を使う。
+- **ytkit review（Google AI 動画レビュー）の Chrome 起動競合は yt-shorts-kit 側で修正済み**（`connect_cdp` が15回・2秒間隔でリトライ。browser.py / studio.py 共通）。
