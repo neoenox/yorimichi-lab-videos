@@ -1,0 +1,84 @@
+{
+ "title": "お餅の窒息は高齢者だけ？ 9割でも残りは",
+ "hook": "お餅の窒息は高齢者だけ？ 9割は高齢者。でも残りがいます。",
+ "notes": "・東京消防庁のデータ（消費者庁資料に掲載）: 平成29年〜令和3年の5年間で「餅などを喉に詰まらせた」救急搬送は401人。65歳以上が約9割で、月別は1月159人・12月59人。\n・同データの年齢別内訳: 0〜14歳5人（1.2%）、15〜64歳29人（7.2%）、65〜79歳124人（30.9%）、80歳以上243人（60.6%）（n=401）。\n・餅は温度が下がると硬さと付着性（くっつきやすさ）が増す性質があり、加齢で噛む力・飲み込む力・咳で押し返す力が弱くなる。\n・厚生労働省「人口動態統計（令和6年）」で「気道閉塞を生じた食物の誤えん」による死亡者数は4,383人、うち65歳以上が3,992人で約91%。",
+ "refs": [
+  "東京消防庁のデータ（消費者庁資料に掲載）: 平成29年〜令和3年の5年間で「餅などを喉に詰まらせた」救急搬送は401人。65歳以上が約9割で、月別は1月159人・12月59人。 — https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+  "同データの年齢別内訳: 0〜14歳5人（1.2%）、15〜64歳29人（7.2%）、65〜79歳124人（30.9%）、80歳以上243人（60.6%）（n=401）。 — https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+  "餅は温度が下がると硬さと付着性（くっつきやすさ）が増す性質があり、加齢で噛む力・飲み込む力・咳で押し返す力が弱くなる。 — https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf",
+  "厚生労働省「人口動態統計（令和6年）」で「気道閉塞を生じた食物の誤えん」による死亡者数は4,383人、うち65歳以上が3,992人で約91%。 — https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf"
+ ],
+ "pron": "shorts/mochi_choke/pron.json",
+ "art": "assets/mochi_choke/art.png",
+ "scenes": [
+  {
+   "text": "お餅の窒息は、高齢者だけ？",
+   "big": "お餅の窒息は高齢者だけ？",
+   "sub": "",
+   "art": "assets/mochi_choke/art.png"
+  },
+  {
+   "text": "答えは、9割が65歳以上。でも残りの1割は、乳幼児も含まれます",
+   "big": "9割は65歳以上",
+   "sub": "残り1割に乳幼児も",
+   "art": "assets/mochi_choke/art.png"
+  },
+  {
+   "text": "東京消防庁のデータで、5年で401人が救急搬送。65歳以上が約9割です",
+   "big": "5年で401人が搬送",
+   "sub": "65歳以上が約9割",
+   "art": "assets/mochi_choke/art.png"
+  },
+  {
+   "text": "内訳は、0〜14歳が5人、15〜64歳が29人。高齢者だけではありません",
+   "big": "0〜14歳が5人",
+   "sub": "15〜64歳が29人",
+   "art": "assets/mochi_choke/art.png"
+  },
+  {
+   "text": "餅は冷えると硬くなり、くっつきやすくなります。事故は1月に集中します",
+   "big": "冷えると硬くくっつく",
+   "sub": "事故は1月に集中",
+   "art": "assets/mochi_choke/art.png"
+  },
+  {
+   "text": "高齢者が最多。でも乳幼児の誤飲にも注意。小さく切って、ゆっくり噛んで",
+   "big": "高齢者が最多",
+   "sub": "小さく切ってゆっくり噛む",
+   "art": "assets/mochi_choke/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_tfd_401",
+   "statement": "東京消防庁のデータ（消費者庁資料に掲載）: 平成29年〜令和3年の5年間で「餅などを喉に詰まらせた」救急搬送は401人。65歳以上が約9割で、月別は1月159人・12月59人。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+   "evidence_note": "消費者庁「高齢者の事故に関するデータとアドバイス等」PDFを確認（2026-12-05）。「平成29年から令和3年までの5年間で401人」「1月が159人、12月が59人」「65歳以上の高齢者が約9割」と明記。"
+  },
+  {
+   "id": "c_tfd_age",
+   "statement": "同データの年齢別内訳: 0〜14歳5人（1.2%）、15〜64歳29人（7.2%）、65〜79歳124人（30.9%）、80歳以上243人（60.6%）（n=401）。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+   "evidence_note": "同PDF図8「年齢別救急搬送人員」の数値を確認（2026-12-05）。0〜14歳5人・15〜64歳29人・65〜79歳124人・80歳以上243人。"
+  },
+  {
+   "id": "c_mochi",
+   "statement": "餅は温度が下がると硬さと付着性（くっつきやすさ）が増す性質があり、加齢で噛む力・飲み込む力・咳で押し返す力が弱くなる。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf",
+   "evidence_note": "消費者庁2025-12-23ニュースリリースPDFを確認（2026-12-05）。「餅は、温度が下がるにしたがって硬さが増す」「付着性も増す」と明記。"
+  },
+  {
+   "id": "c_caa_r6",
+   "statement": "厚生労働省「人口動態統計（令和6年）」で「気道閉塞を生じた食物の誤えん」による死亡者数は4,383人、うち65歳以上が3,992人で約91%。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf",
+   "evidence_note": "同PDFに「令和6年に4,383人」「65歳以上の方が3,992人となり約91%」と明記（2026-12-05）。食物の誤えん全般の統計で餅に限定されない点は概要欄に記載。"
+  }
+ ],
+ "needs_research": []
+}
