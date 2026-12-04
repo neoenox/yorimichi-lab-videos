@@ -33,7 +33,7 @@
 
 | やりたいこと | 標準 | 旧・使わないもの |
 | --- | --- | --- |
-| 背景動画（Shorts） | FreeVideo: `scripts/freevideo_api.py` + `scripts/freevideo_batch.py` | bsk 経由・ChatGPT 動画は非推奨 |
+| 背景動画（Shorts） | FreeVideo: `scripts/freevideo_api.py`（投入・取得）+ `scripts/freevideo_batch.py`（一括）+ `scripts/watch_freevideo.py`（*.jobs.json を監視し完了 mp4 を `--out` へ自動配置。既存は `old/` へ退避） | bsk 経由・ChatGPT 動画は非推奨 |
 | 背景静止画・図 | `scripts/gen_image_cdp.py`（ChatGPT を CDP+Playwright で操作） | bsk の `chatgpt_image.py` は不安定・非推奨 |
 | Studio の公開設定・字幕 | `scripts/studio_cdp.py`（CDP+Playwright、チャンネルID検証つき） | bsk はクリックが弾かれる |
 | 肖像（Wikimedia Commons） | `scripts/portrait_fetch.py` の `fetch_portraits(items, out_json)`（UA 明記・429 リトライ・メタデータを `data/portraits*.json` に記録・1000px縮小） | `fetch_portraits_<topic>.py` 9本は旧式の実例として凍結（新規は portrait_fetch を使う） |

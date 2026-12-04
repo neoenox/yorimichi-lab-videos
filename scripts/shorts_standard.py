@@ -207,10 +207,43 @@ def brief_check(path):
     return issues
 
 
+SUBTITLE_SAFE_TOP = 1300  # 字幕ボックス上端の安全値（2行字幕は y=1326 から）
+
+
+def _flip_content_bottom(path):
+    """フリップ画像の内容の下端を表示座標系（1080x1920）で返す。
+    四隅の背景色と大きく違う画素を含む最下行を内容とみなす。読めなければ None。
+    flip_panel は画像を縦横比保持で中央配置するので、表示上の下端が字幕帯に
+    掛かるかどうかはこの値で判定できる（画像自体がキャンバスより下まで伸びても、
+    下部が背景色だけなら字幕に潜ってよい）。
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    try:
+        im = Image.open(path).convert('RGB')
+    except Exception:
+        return None
+    w, h = im.size
+    px = im.load()
+    bg = px[2, 2]
+    scale = min(1080 / w, 1920 / h)
+    y_off = (1920 - h * scale) / 2
+    step = max(1, h // 400)
+    for y in range(h - 1, -1, -step):
+        for x in range(0, w, 4):
+            p = px[x, y]
+            if max(abs(p[0] - bg[0]), abs(p[1] - bg[1]), abs(p[2] - bg[2])) > 40:
+                return y_off + (y + step) * scale
+    return y_off
+
+
 def bg_check(path):
     """レンダラ用 spec の背景が標準 v1.2（背景は動画のみ）に従うか検査する。
     - scenes[].vid（動画背景）が無い場面は静止画背景になる → ERROR
     - 説明のためのフリップ（scenes[].flip: true）とエンドカード（end: true）は対象外
+    - フリップ画像の内容下端が字幕帯（表示y>1300）に掛かる → WARN
     """
     data = load_json(path)
     scenes = data.get('scenes') or []
@@ -222,6 +255,22 @@ def bg_check(path):
         if s.get('end'):
             continue
         if s.get('flip'):
+            art = (s.get('art') or '').strip()
+            if not art:
+                issues.append(err('Scene %d: flip なのに art（画像パス）が無い' % i))
+                continue
+            ap = Path(art)
+            if not ap.is_absolute():
+                ap = ROOT / ap
+            if not ap.is_file():
+                issues.append(warn('Scene %d: flip の art が見つからない: %s' % (i, art)))
+                continue
+            bottom = _flip_content_bottom(ap)
+            if bottom is not None and bottom > SUBTITLE_SAFE_TOP:
+                issues.append(warn(
+                    'Scene %d: フリップ「%s」の内容下端が表示y=%.0fまで伸び、字幕帯（y>%.0f）に掛かる可能性。'
+                    '画像の下部は背景色のままにするか、字幕と重ならない配置にすること'
+                    % (i, art, bottom, SUBTITLE_SAFE_TOP)))
             continue
         if not (s.get('vid') or '').strip():
             issues.append(err('Scene %d: 動画背景（vid）が無い。標準 v1.2 で背景は動画のみ（静止画は説明用フリップの前景だけ許可）' % i))
