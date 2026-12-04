@@ -1883,5 +1883,11 @@
   "via": "api",
   "superseded": [],
   "deleted": []
+ },
+ "short_oshogatsu_ocean": {
+  "video_id": "WFefhqrxS84",
+  "url": "https://youtu.be/WFefhqrxS84",
+  "status": "scheduled",
+  "publish_at": "2026-12-12T11:00:00Z"
  }
 }
