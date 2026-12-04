@@ -117,7 +117,10 @@ def draw_tiktok_end(d, spec, A):
 def draw_scene(im, sc, spec, a):
     d = ImageDraw.Draw(im, 'RGBA'); A = int(255 * a)
     d.rectangle((0, 0, W, 330), fill=(5, 14, 24, 150))
-    d.text((540, 190), spec['title'], font=font(56, True), fill=WHITE + (255,), anchor='mm')
+    title = display(spec['title']); tsz = 56
+    while tsz > 30 and d.textlength(title, font=font(tsz, True)) > 1000:
+        tsz -= 2
+    d.text((540, 190), title, font=font(tsz, True), fill=WHITE + (255,), anchor='mm')
     d.line([(120, 258), (960, 258)], fill=GOLD + (255,), width=4)
     if sc.get('src_small'):
         d.text((60, 300), sc['src_small'], font=font(26), fill=DIM + (A,))
