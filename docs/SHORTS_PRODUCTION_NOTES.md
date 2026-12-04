@@ -1197,3 +1197,9 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 ## 2026-12-04 追記
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
+
+## ブランチ切替と data spec の事故（2026-12-04）
+
+- shorts/* の各ブランチは main ではなく別 Shorts ブランチから分岐することがある（mochi-choke は oshogatsu-ocean のコミットを含む）。**`git checkout` でブランチを変えると、他 Shorts の `data/short_*.json`・`shorts/*/result.json` もそのブランチのコミット済み状態に戻る**。作業中の修正が未コミットだと巻き戻る。
+- 実例: oshogatsu_ocean のレビュー修正をコミット後、mochi-choke に checkout して作業したら、ocean の data spec が旧版に戻り、**旧台本で再レンダリング・旧タイトルで pack しかけた**。`make_short2.py` / `pack_short.py` の前に必ず `git branch --show-current` と spec の title/text を確認すること。
+- `out/` `upload/` `assets/` はブランチ共有（gitignore）なので、レンダリング済み mp4 はブランチをまたいで残る。危険なのは spec 側。
