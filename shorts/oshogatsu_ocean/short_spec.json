@@ -1,0 +1,92 @@
+{
+ "title": "年末年始に人口は何人動く？ 鉄道だけで約1250万人",
+ "hook": "年末年始、日本の人口は何人動く？ 鉄道だけで約1250万人です。",
+ "notes": "・JR東日本の発表（2026-01-05）: 2025年12月26日〜2026年1月4日の10日間、新幹線・在来線特急のご利用は477.8万人（前年比105%）。\n・JR東海の発表（2026-01-05）: 同期間、新幹線441.5万人＋在来線特急19.2万人＝合計460.7万人（前年比107%）。\n・JR西日本の発表（2026-01-05）: 同期間、山陽新幹線199.6万人・北陸新幹線43.0万人・在来線特急76.2万人＝合計318.9万人（前年比104%）。\n・ANAの発表（2026-01-05）: 同期間、国内線はPeachを合わせた旅客数1,699,693人（前年度比101.2%）。\n・JALの発表（2026-01-05）: 同期間、JALグループ国内線の総旅客数は1,099,465人（前年比99.6%）。",
+ "refs": [
+  "JR東日本の発表（2026-01-05）: 2025年12月26日〜2026年1月4日の10日間、新幹線・在来線特急のご利用は477.8万人（前年比105%）。 — https://www.jreast.co.jp/press/2025/20260105_ho01.pdf",
+  "JR東海の発表（2026-01-05）: 同期間、新幹線441.5万人＋在来線特急19.2万人＝合計460.7万人（前年比107%）。 — https://jr-central.co.jp/news/release/_pdf/000044844.pdf",
+  "JR西日本の発表（2026-01-05）: 同期間、山陽新幹線199.6万人・北陸新幹線43.0万人・在来線特急76.2万人＝合計318.9万人（前年比104%）。 — https://www.westjr.co.jp/press/article/items/260105_00_press_Nenmatunenshigoriyopress_1.pdf",
+  "ANAの発表（2026-01-05）: 同期間、国内線はPeachを合わせた旅客数1,699,693人（前年度比101.2%）。 — https://www.anahd.co.jp/group/pr/202601/20260105-3.html",
+  "JALの発表（2026-01-05）: 同期間、JALグループ国内線の総旅客数は1,099,465人（前年比99.6%）。 — https://press.jal.co.jp/ja/items/uploads/eb5407d3041c7f9b625d2108909e9ed40c49b673.pdf"
+ ],
+ "pron": "shorts/oshogatsu_ocean/pron.json",
+ "art": "assets/oshogatsu_ocean/art.png",
+ "scenes": [
+  {
+   "text": "年末年始、人口は何人動く？",
+   "big": "年末年始、人口は何人動く？",
+   "sub": "",
+   "art": "assets/oshogatsu_ocean/art.png"
+  },
+  {
+   "text": "答えは、鉄道だけで約1250万人。JR3社の発表を合計しました",
+   "big": "鉄道だけで約1250万人",
+   "sub": "JR3社の発表を合計",
+   "art": "assets/oshogatsu_ocean/art.png"
+  },
+  {
+   "text": "東日本477.8万、東海460.7万、西日本318.9万人。12月26日から1月4日の10日間です",
+   "big": "JR東日本・東海・西日本",
+   "sub": "10日間で約1250万人",
+   "art": "assets/oshogatsu_ocean/art.png"
+  },
+  {
+   "text": "航空国内線は、ANA約170万人、JAL約110万人。合わせて約280万人です",
+   "big": "ANA国内線 約170万人",
+   "sub": "JAL国内線 約110万人",
+   "art": "assets/oshogatsu_ocean/art.png"
+  },
+  {
+   "text": "行きのピークは12月27日。帰りは1月3日から4日。連休で帰りが遅れます",
+   "big": "行きのピークは12月27日",
+   "sub": "帰りは1月3〜4日",
+   "art": "assets/oshogatsu_ocean/art.png"
+  },
+  {
+   "text": "これは延べの輸送人員で、自家用車は含みません。それでも桁違いの大移動です",
+   "big": "延べの輸送人員",
+   "sub": "自家用車は含まない",
+   "art": "assets/oshogatsu_ocean/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_jreast",
+   "statement": "JR東日本の発表（2026-01-05）: 2025年12月26日〜2026年1月4日の10日間、新幹線・在来線特急のご利用は477.8万人（前年比105%）。",
+   "source_type": "primary",
+   "source_url": "https://www.jreast.co.jp/press/2025/20260105_ho01.pdf",
+   "evidence_note": "JR東日本公式プレスリリースPDFを確認（2026-12-05）。「期間中の新幹線・在来線特急列車のご利用状況は477.8万人、前年比105%」と明記。"
+  },
+  {
+   "id": "c_jrc",
+   "statement": "JR東海の発表（2026-01-05）: 同期間、新幹線441.5万人＋在来線特急19.2万人＝合計460.7万人（前年比107%）。",
+   "source_type": "primary",
+   "source_url": "https://jr-central.co.jp/news/release/_pdf/000044844.pdf",
+   "evidence_note": "JR東海公式プレスリリースPDFを確認（2026-12-05）。「新幹線が441.5万人、在来線の特急列車が19.2万人で、合計460.7万人」と明記。"
+  },
+  {
+   "id": "c_jrw",
+   "statement": "JR西日本の発表（2026-01-05）: 同期間、山陽新幹線199.6万人・北陸新幹線43.0万人・在来線特急76.2万人＝合計318.9万人（前年比104%）。",
+   "source_type": "primary",
+   "source_url": "https://www.westjr.co.jp/press/article/items/260105_00_press_Nenmatunenshigoriyopress_1.pdf",
+   "evidence_note": "JR西日本公式プレスリリースPDFを確認（2026-12-05）。「山陽新幹線199.6万人、北陸新幹線43.0万人、在来線特急76.2万人、あわせて318.9万人」と明記。"
+  },
+  {
+   "id": "c_ana",
+   "statement": "ANAの発表（2026-01-05）: 同期間、国内線はPeachを合わせた旅客数1,699,693人（前年度比101.2%）。",
+   "source_type": "primary",
+   "source_url": "https://www.anahd.co.jp/group/pr/202601/20260105-3.html",
+   "evidence_note": "ANA公式プレスリリースを確認（2026-12-05）。「Peachを合わせた旅客数は1,699,693人」と明記。"
+  },
+  {
+   "id": "c_jal",
+   "statement": "JALの発表（2026-01-05）: 同期間、JALグループ国内線の総旅客数は1,099,465人（前年比99.6%）。",
+   "source_type": "primary",
+   "source_url": "https://press.jal.co.jp/ja/items/uploads/eb5407d3041c7f9b625d2108909e9ed40c49b673.pdf",
+   "evidence_note": "JAL公式プレスリリースPDFを確認（2026-12-05）。「国内線（JAL、J-AIR、JAC、HAC、JTA、RAC各社合計）総旅客数1,099,465人（前年比99.6%）」と明記。"
+  }
+ ],
+ "needs_research": []
+}
