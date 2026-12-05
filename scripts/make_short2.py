@@ -126,6 +126,13 @@ def draw_scene(im, sc, spec, a):
         if spec.get('platform') == 'tiktok':
             draw_tiktok_end(d, spec, A)
             return
+        if spec.get('nolong') or spec.get('nolink'):
+            # 長尺への誘導をしない単独Shorts: 結論とチャンネル名だけを出す
+            panel(d, (60, 480, 1020, 860), '結論', spec.get('answer') or spec['title'], 50, hi=True, alpha=A)
+            d.rounded_rectangle((90, 905, 990, 1215), 18, fill=(7, 24, 36, int(215 * a)))
+            d.text((540, 990), '寄り道ラボ', font=font(84, True), fill=GOLD + (A,), anchor='mm')
+            d.text((540, 1120), 'ふと気になったことを、資料で調べる', font=font(36), fill=DIM + (A,), anchor='mm')
+            return
         panel(d, (60, 480, 1020, 860), '本編の動画', spec['long_title'], 50, hi=True, alpha=A)
         d.rounded_rectangle((90, 905, 990, 1215), 18, fill=(7, 24, 36, int(215 * a)))
         if spec.get('cta', False):   # 既定は登録呼びかけなし。CTA を出すspecだけ明示True
@@ -218,7 +225,7 @@ def description(spec):
     # 概要欄も画面と同じ規則で算用数字にそろえる（展示用の表記）
     # long_id（対応する長尺動画）が無い単独Shortsでは、その案内行を出さない
     link = ''
-    if spec.get('long_id'):
+    if spec.get('long_id') and not (spec.get('nolong') or spec.get('nolink')):
         link = f"▶ 詳しい根拠は、長い動画で：https://youtu.be/{spec['long_id']}\n　{spec.get('long_title', '')}\n\n"
     return display(f"""{spec['title']}　（約{spec.get('sec', 45)}秒）
 

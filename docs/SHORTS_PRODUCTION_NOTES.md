@@ -1197,3 +1197,12 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 ## 2026-12-04 追記
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
+
+## solo_* spec の long_id=43_bukka プレースホルダ問題（2026-12-05）
+
+- `scripts/solo_spec.py` が全 solo spec に `long_id=<43_bukkaのvideo_id>` / `long_title='43_bukka'` をスタンプしていた。`nolong=True, nolink=True` フラグは「長尺誘導なし」の意図だったが、**`make_short2.py` はこのフラグを読まず**、end:true シーンで「本編の動画／43_bukka／概要欄のリンクから」の終了カードを無条件に描画していた。公開済みの solo Shorts 約48本の終了カードに内部台帳名が出ていた可能性が高い（公開動画の最終盤フレームをブラウザでキャプチャし画素解析で確認。文字のOCRは未実施）。
+- 概要欄は無事だった: `pack_short.py` は `out/short_<slug>_description.md` を読むため、`make_short2.description()` のリンク行は入っていなかった（公開済み sakoku の概要欄に youtu.be が無いことを API で確認）。
+- 修正: `make_short2.py` が `nolong`/`nolink` を尊重するようにした（終了カードは「結論」+チャンネル名のみ、概要欄リンクも出さない）。`solo_spec.py` は `long_id`/`long_title` を引数化し、未指定なら null（bukka のIDを捏造しない）。
+- spec の placeholder 除去は `check_short_evidence.py` を通る14件のみコミット。残り35件は claims ゲートの既存不備（claims 空）でコミット不可のため placeholder が残るが、フラグ+レンダラ修正で無害化済み。`solo_ninja` の長尺接続（03_ninja_myths）も同じ理由で未コミット・要 claims 整備後。
+- 既公開動画の終了カードは焼き付き済みで直せない（再レンダリング＋差し替えが必要。assets の clip が残っていれば可能）。
+- 教訓: spec に「使わないはずのプレースホルダ値」を残すと、レンダラがそれを信じて描画する。誘導しないことを示すフラグと値はセットで設計し、レンダラ側もフラグを読むこと。
