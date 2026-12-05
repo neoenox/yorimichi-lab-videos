@@ -1233,3 +1233,10 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - **素材ファイルの誤コミットは pre-commit が止める**。`*.png/*.jpg/*.mp4/*.wav` などの新規追加（`git add -f` 含む）と `.playwright-mcp/`・`out/`・`upload/`・`secrets/` を検出したらコミットを拒否する。本当に必要なら `git commit --no-verify`。`git add -A` は未追跡の作業途中ファイルまで巻き込むので、コミットは対象ファイルを明示して add する。
 - **ffmpeg/ffprobe は PATH に無くてよい**。`scripts/make_short.py` の `ff()` が `tools/ffmpeg/bin` → 環境変数 → PATH の順に解決する。シェルから直接叩くときは `tools/ffmpeg/bin/ffmpeg.exe` を使う。
 - **ytkit review（Google AI 動画レビュー）の Chrome 起動競合は yt-shorts-kit 側で修正済み**（`connect_cdp` が15回・2秒間隔でリトライ。browser.py / studio.py 共通）。
+
+## ytkit review（Google AI 動画レビュー）の「動画が添付されていない」連発（2026-12-04）
+
+- 症状: `ytkit.review video` が「attached」「アップロード完了」まで進むのに、Gemini の返答が「動画ファイルが添付されていない」。同日に jyoya_108・mochi_choke では成功していたのに、夕方以降 ocean/mochi の再レビューで4連続失敗。
+- 切り分け: レビュー用 Chrome（`.chrome-automation-video`）を再起動しても同じ → ブラウザのハングではない。ページには「ログイン」リンクがあるが google.com/ai のテキスト応答は匿名で動く。**動画アップロードは匿名利用の回数制限に掛かった可能性が高い**（同日7本アップロード）。
+- 対処: その Chrome プロファイルで Google に一度ログインすれば再レビュー可能。ログインしない運用なら、初回レビューの指摘対応＋機械検証＋人の目視で公開判断する。
+- Chrome がハングした場合の復旧: `chrome-automation-video` を使う chrome.exe を全て kill してから review を再実行（`_ensure_chrome` が自動で再起動する）。ただし `REVIEW_VIDEO_CDP_PORT` を指定しないと毎回ランダムポートになるので、既存 Chrome に繋ぎたいときはポートを env で固定する。
