@@ -1,4 +1,17 @@
 #!/bin/sh
+# 生成物・素材・個人環境のファイルを誤って追跡しないためのガード。
+# リポジトリにはコード・台本・テキストだけを置く（.gitignore 方針）。
+# 本当に必要な場合は `git commit --no-verify` で明示的に bypass する。
+media=$(git diff --cached --name-only --diff-filter=A | grep -iE '\.(png|jpe?g|gif|mp4|mov|webm|wav|mp3|m4a|pdf|zip|npz|npy)$|^\.playwright-mcp/|^out/|^upload/|^secrets/')
+if [ -n "$media" ]; then
+    printf '\n✖ 素材・生成物らしきファイルが新規追加されています:\n' >&2
+    printf '%s\n' "$media" | sed 's/^/    /' >&2
+    printf '\n  リモートにはテキストだけを置く方針です（.gitignore 参照）。\n' >&2
+    printf '  ローカル専用なら `git rm --cached <file>` で追跡を外してください。\n' >&2
+    printf '  本当に必要なら `git commit --no-verify` で bypass できます。\n' >&2
+    exit 1
+fi
+
 # shorts/<slug>/result.json をコミットしようとしたら制作標準の検査を通す。
 #
 # 導入: python scripts/install_git_hooks.py

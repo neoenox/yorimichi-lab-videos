@@ -1876,5 +1876,24 @@
   "superseded": [],
   "deleted": [],
   "publishAt": "2026-12-06T11:00:00Z"
+ },
+ "short_jyoya_108": {
+  "video_id": "qyceaNHazfw",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": []
+ },
+ "short_oshogatsu_ocean": {
+  "video_id": "WFefhqrxS84",
+  "url": "https://youtu.be/WFefhqrxS84",
+  "status": "scheduled",
+  "publish_at": "2026-12-12T11:00:00Z"
+ },
+ "short_hibiya_irie": {
+  "video_id": "Qx5DlWFNn1w",
+  "privacy": "private",
+  "via": "api",
+  "publishAt": "2026-12-14T11:00:00Z"
  }
 }
