@@ -1275,4 +1275,49 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
 
 
+## 2026-12-07: 新規 Shorts 4本のレンダリングと実フレーム確認（fuji / everest / winter / longest_river）
 
+### レンダリング前に必要な3つのファイル（実測）
+
+1. `shorts/<slug>/pron.json` — `make_short2.py` は `spec['pron']` のファイルを必ず開く。`to-spec` はパスを書くだけでファイルを作らない。無いと `FileNotFoundError` で停止。空 `{}` で動作する。
+2. `data/short_<slug>.json` の `scenes[].vid` — v1.2 の `bg-check` は背景動画を要求する。`to-spec` が作る `short_spec.json` には `vid` が無いので、freevideo のクリップパスをシーン数だけ振る。`art.png` は `vid` があれば開かれない。
+3. `data/short_<slug>.json` の `scenes[].claim_ids` — `to-spec` は出さないが、pre-commit の `python scripts/check_short_evidence.py <spec>` が `claim_ids` 欠落を ERROR にしてコミットを止める。`result.json` の同名シーンから写す。
+
+`data/short_fuji_height.json` は `pron` キーを繰り返し挿入して重複していた。JSON パーサは最後の値を使うため症状は出なかったが、`json.load` → `json.dump` で正規化して解消した。
+
+### 尺の実測と補正
+
+`result.json` の `duration_sec` は設計値で、VOICEVOX の実読み上げ時間とは一致しない。
+
+| slug | duration_sec（設計） | 実レンダリング | 対応 |
+|---|---:|---:|---|
+| fuji_height | 38.2 | 46.44秒 | そのまま（45秒超過気味） |
+| everest_height | 38.0 | 47.37秒 | ナレーション全160文字に短縮 → 40.07秒 |
+| winter_sun_distance | 38 | 42.17秒 | そのまま |
+| longest_river | 32.5 | 34.15秒 | そのまま |
+
+everest は 204文字→160文字（約22%削減）で 47.4→40.1秒。実時間は必ず `tools/ffmpeg/bin/ffprobe.exe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/short_<slug>.mp4` で確認する。
+
+### freevideo バッチの実測
+
+`uv run python scripts/freevideo_batch.py assets/<slug>/fv/prompts.json assets/<slug>/fv` で 5クリップ。今回の longest_river は 3122秒（約52分）で `ALL OK`、各クリップ 7.3秒。everest は 4クリップで 3714秒（clip2 が1回失敗して再試行）。失敗しても自動で入れ直すため、途中の `error` 行で止めない。**実時間は数十分単位で読む**。
+
+### 実フレーム・音声の確認手順（目視/試聴の代用として機械的に行った範囲）
+
+- コンタクトシート: `ffmpeg -y -v error -i out/short_<slug>.mp4 -vf "fps=1/8,scale=270:480,tile=6x1" -frames:v 1 <tmp>/review_<slug>.png`
+- 末尾フレーム: `-ss <duration-1.2> -frames:v 1 -vf scale=270:480`
+- 音声: `ffmpeg -i <mp4> -af volumedetect -f null -` で mean/max を確認。4本とも mean -17.2〜-17.4 dB、max -1.4〜-1.5 dB（無音ではない）。
+- ストリーム: 4本とも 1080x1920・30fps・aac 2ch。
+- 字幕: SRT の最終終了時刻が動画長より前（fuji 45.49<46.44、everest 39.12<40.07、winter 41.21<42.17、longest 33.20<34.15）。末尾フレームに結論文が出ていることを画像で確認。
+
+確認できた: 映像フレーム、字幕テキストとタイミング、音声の有無と音量、結論カード。未確認: 実機プレイヤーでの連続再生、字幕の読みやすさの主観評価、YouTube 投稿後の継続率。
+
+### 映像内容の差分（AIクリップの限界）
+
+- fuji_height の4番目のシーンは生成クリップに社殿と岩が映り、富士山山頂の資料としては不正確（字幕「日本最高峰の独立峰」は正しい）。
+- winter_sun_distance の「距離の差は僅か」の場面は冬の木の映像で、比喩としては読み取れるがデータの可視化ではない。
+- この2点は字幕と模式図で事実を伝える設計にしており、確認した範囲ではテキストのはみ出し・安全域違反は見つからなかった。生成クリップの内容まで事実として信用しないこと。
+
+### MBS 出典（shinkansen_delay）
+
+Wikipedia の脚注にある `https://www.mbs.jp/news/feature/specialist/article/2024/07/101357.shtml` は現在一般的な MBS ニュース頁へ転送され、元記事本文が無い。Wayback Machine の 2025-01-10 スナップショットで「1日に多い日で400本近く」「年間平均『遅延時間』はなんと12秒（2019年）」を確認した。`source_url` にはアーカイブ URL を書き、`evidence_note` に元 URL と転送の事情を残す。
