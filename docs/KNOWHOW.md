@@ -1,10 +1,11 @@
 # ノウハウの入口（まずこれを読む）
 
-更新日: 2026-12-03（追記あり）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+更新日: 2026-12-07（追記あり）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
 **新しいスクリプト・パイプライン・spec 生成を書く前に [`AUTHORITATIVE_IMPLEMENTATIONS.md`](AUTHORITATIVE_IMPLEMENTATIONS.md)（標準実装の権威表）を引く。** エントロピー統治の進捗・凍結一覧・未決事項は [`entropy/`](entropy/PROGRESS.md)（PROGRESS.md・TASKS.md・SURVEY・ADR・frozen_scripts.txt）。機械ゲートは `scripts/entropy_check.py`（CI: `entropy-check.yml`、pre-commit にも組込済み）。
 
 寿司長尺（private）の公開前レビュー：主張ごとの根拠と未確認範囲、公開保留の判断（2026-12-03）は [`themes/20270224_sushi/08_fact_check.md`](themes/20270224_sushi/08_fact_check.md)。
+2026-12-07 の新規 Shorts 4本（fuji / everest / winter / longest_river）のレンダリング、尺の実測と短縮、pre-commit の `claim_ids` 必須、freevideo の所要時間、実フレーム・音声の確認手順、MBS 出典のアーカイブ照合は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: 新規 Shorts 4本のレンダリングと実フレーム確認」節。
 result.json と data/short_*.json は別ゲートで、data spec を外せば CI を通せる実測（2026-12-03、PR #41）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 オープンPRが既に main に反映済みか見分ける方法と、git show の出力切り詰めで知見を消しかけた件（2026-12-03、PR #37）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 古い PR ブランチを force push なしで修復した手順と、CI の paths 触发・pre-commit の誤検知・worktree の git 管理外アセット（2026-12-03、PR #30）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「古い PR ブランチの修復」節。
