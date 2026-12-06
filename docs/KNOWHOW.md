@@ -153,3 +153,4 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 - 画像は API（`OPENAI_API_KEY`）にできれば最も安定（ブラウザは UI 変更に弱い）
 - 既存の `data/short_*.json`（旧形式）の標準形式への移行：`scripts/migrate_short_to_standard.py` で機械移行（status=needs_review、claims は空、needs_research に未確認項目を列挙）。人が出典を照合して claims を埋め status=ready に上げてから to-spec で変換する。
 - 長尺と Shorts の自動ペアリング（現在は手動）
+冬の入浴事故Short（2026-12-06）の一次資料・Windows環境の詰まり（fv_clips のPATH、ffprobe、ASR/レビューのPython、end_summary）と未確認範囲は SHORTS_PRODUCTION_NOTES.md の同名節。
