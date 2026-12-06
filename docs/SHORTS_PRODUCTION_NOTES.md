@@ -1253,3 +1253,5 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - 最終レビューで残ったのは背景の不一致（clip2 が屋外の水面、clip4 がシャワー）とスマホ実機UIの要確認のみ。事実・数字・字幕・CTA・冒頭フックは指摘なし。背景の差し替えには再生成（1本約9分）が必要。
 - 確認した範囲: 一次資料の原文、全5クリップの目視、動画のデコード、音量(-14.4 LUFS/-1.4 dBTP)、無音・静止検出、kana全文、ASR、Google AI レビュー反復。未確認: 通し視聴、全編の実聴、スマホ実機UI、公開後の視聴品質。
 - YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。- 2026-12-06のアップ時に、概要欄へ無関係な長尺（43_bukka＝物価）のリンクが入る問題も見つけた。生成specで `long_id=''` にし、アップ後の `description.txt` とYouTube説明欄をAPIで差し替えて削除した。StudioのAI注記は、ログイン中のChromeが別チャンネル(UCVaaGEdA388lGHitFY9PNSw)だったため画面確認ができず、`videos().update` で `containsSyntheticMedia=True` を設定するにとどめた（APIの読み戻しには出ないため、正しいチャンネルのStudioで要確認）。
+
+- 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
