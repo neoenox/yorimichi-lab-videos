@@ -1,0 +1,110 @@
+{
+ "title": "世界最長の川はナイル？アマゾン？",
+ "hook": "世界最長の川はどっち？ナイル川6650km、アマゾン川6516km。答えは測り方次第です。",
+ "notes": "・ナイル川の長さは6650 kmで、アフリカ北東部を概ね北へ流れ地中海に注ぐ。\n・アマゾン川の長さは6516 kmとされ、大西洋に注ぐ。\n・アマゾン川の長さは源流の定義により6299 km、6400 km、6516 kmなど複数示され、ナイル川の6650 kmないし6695 kmに近い値もある。\n・アマゾン川の流域面積は705万km²、平均流量は毎秒209000 m³で世界最大規模である。",
+ "refs": [
+  "ナイル川の長さは6650 kmで、アフリカ北東部を概ね北へ流れ地中海に注ぐ。 — https://ja.wikipedia.org/wiki/%E3%83%8A%E3%82%A4%E3%83%AB%E5%B7%9D",
+  "アマゾン川の長さは6516 kmとされ、大西洋に注ぐ。 — https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D",
+  "アマゾン川の長さは源流の定義により6299 km、6400 km、6516 kmなど複数示され、ナイル川の6650 kmないし6695 kmに近い値もある。 — https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D",
+  "アマゾン川の流域面積は705万km²、平均流量は毎秒209000 m³で世界最大規模である。 — https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D"
+ ],
+ "pron": "shorts/longest_river/pron.json",
+ "art": "assets/longest_river/art.png",
+ "scenes": [
+  {
+   "text": "世界最長の川は？ナイル川です。",
+   "big": "世界最長の川",
+   "sub": "ナイル6650km",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip1.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "ナイル川はアフリカを北へ流れ、地中海に注ぎます。",
+   "big": "北へ流れる",
+   "sub": "地中海に注ぐ",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip2.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "でもアマゾン川も、6516キロとされます。",
+   "big": "アマゾン川",
+   "sub": "6516km",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip3.mp4",
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "text": "アマゾンは源流の取り方で、6299キロから6516キロまで諸説あります。",
+   "big": "源流で値が変わる",
+   "sub": "6299〜6516km",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip4.mp4",
+   "claim_ids": [
+    "c3"
+   ]
+  },
+  {
+   "text": "流域面積705万平方キロ、流量も世界最大なのはアマゾン川です。",
+   "big": "流域705万k㎡",
+   "sub": "流量も世界最大",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip5.mp4",
+   "claim_ids": [
+    "c4"
+   ]
+  },
+  {
+   "text": "最長はナイル、規模はアマゾン。長さは測り方次第です。",
+   "big": "最長ナイル",
+   "sub": "規模アマゾン",
+   "art": "assets/longest_river/art.png",
+   "vid": "assets/longest_river/fv/clip1.mp4",
+   "claim_ids": [
+    "c1",
+    "c2",
+    "c4"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "ナイル川の長さは6650 kmで、アフリカ北東部を概ね北へ流れ地中海に注ぐ。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%82%A4%E3%83%AB%E5%B7%9D",
+   "evidence_note": "2026-12-07にWikipedia日本語版「ナイル川」を取得し、『長さは6650 km』『アフリカ大陸北東部を概ね北へと流れ地中海に注ぐ』という記述を直接確認した。"
+  },
+  {
+   "id": "c2",
+   "statement": "アマゾン川の長さは6516 kmとされ、大西洋に注ぐ。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D",
+   "evidence_note": "同日Wikipedia日本語版「アマゾン川」を取得し、infoboxの『延長 6516 km』『河口・合流先 大西洋』を直接確認した。"
+  },
+  {
+   "id": "c3",
+   "statement": "アマゾン川の長さは源流の定義により6299 km、6400 km、6516 kmなど複数示され、ナイル川の6650 kmないし6695 kmに近い値もある。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D",
+   "evidence_note": "同記事で『アマゾン川の定義は複数存在する』『6299 km、6400 km、6516 km』『これらの値はナイル川の長さである6650 kmないし6695 kmに近い』という記述を直接確認した。"
+  },
+  {
+   "id": "c4",
+   "statement": "アマゾン川の流域面積は705万km²、平均流量は毎秒209000 m³で世界最大規模である。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9E%E3%82%BE%E3%83%B3%E5%B7%9D",
+   "evidence_note": "同記事で『流域面積は705万km²』『1973年から1990年の平均流量は毎秒209000 tと推定される』『流域面積では世界最大』という記述を直接確認した。"
+  }
+ ],
+ "needs_research": []
+}
