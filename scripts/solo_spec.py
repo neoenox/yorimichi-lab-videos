@@ -5,13 +5,12 @@
 import json
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
-IDS = json.loads((R / 'data' / 'youtube_ids.json').read_text(encoding='utf8'))
 BG_NOTE = '・動画内の図(年表・比較)は自作です。背景の映像は FreeVideo(MiniMax H3)によるAI生成で、イメージです。実際の風景・史実の再現ではありません。\n'
 CREDIT = '・背景映像：FreeVideo(MiniMax H3)によるAI生成映像。イメージです。実際の風景・史実の再現ではありません\n・図・表：自作'
 T = lambda gap, ev: dict(type='timeline', gap=gap, events=ev)
 
 
-def build(slug, title, head, answer, pron, scenes, bg_plan, notes, bg_note=None, credit=None, end_vid=None, hook_text=None, hook_label=None):
+def build(slug, title, head, answer, pron, scenes, bg_plan, notes, bg_note=None, credit=None, end_vid=None, hook_text=None, hook_label=None, long_id=None, long_title=None):
     (R / 'data' / f'{slug}_pron.json').write_text(json.dumps(pron, ensure_ascii=False), encoding='utf8')
     V = lambda n: f'assets/{slug}/fv/clip{n}.mp4'
     sc = []
@@ -22,7 +21,8 @@ def build(slug, title, head, answer, pron, scenes, bg_plan, notes, bg_note=None,
         sc.append(d)
     sc.append(dict(text='', end=True, vid=(end_vid or V(1)), dim=0.7))
     o = dict(title=title, head=head, pron=f'data/{slug}_pron.json', art='assets/tohoku/bg_one.png', hook=scenes[0]['text'], notes=notes + (bg_note or BG_NOTE), answer=answer, hook_text=hook_text, hook_label=hook_label,
-             credit=(credit or CREDIT), suffix='確かめる', hook_card=False, cta=False, nolong=True, nolink=True, long_id=IDS['43_bukka']['video_id'], long_title='43_bukka', scenes=sc)
+             credit=(credit or CREDIT), suffix='確かめる', hook_card=False, cta=False,
+             nolong=long_id is None, nolink=long_id is None, long_id=long_id, long_title=long_title, scenes=sc)
     (R / 'data' / f'short_solo_{slug}.json').write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding='utf8')
     L = [f'タイトル案: {title} 約55秒で確かめる #Shorts', f'冒頭の結論(言葉のみ・カードなし): {answer}', '', '【場面ごとの台本(ナレーション)・画面の文字・図・背景の予定】']
     for i, s in enumerate(scenes):
