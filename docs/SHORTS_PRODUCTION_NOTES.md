@@ -1198,6 +1198,22 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
 
+## solo_* spec の long_id=43_bukka プレースホルダ問題（2026-12-05）
+
+- `scripts/solo_spec.py` が全 solo spec に `long_id=<43_bukkaのvideo_id>` / `long_title='43_bukka'` をスタンプしていた。`nolong=True, nolink=True` フラグは「長尺誘導なし」の意図だったが、**`make_short2.py` はこのフラグを読まず**、end:true シーンで「本編の動画／43_bukka／概要欄のリンクから」の終了カードを無条件に描画していた。公開済みの solo Shorts 約48本の終了カードに内部台帳名が出ていた可能性が高い（公開動画の最終盤フレームをブラウザでキャプチャし画素解析で確認。文字のOCRは未実施）。
+- 概要欄は無事だった: `pack_short.py` は `out/short_<slug>_description.md` を読むため、`make_short2.description()` のリンク行は入っていなかった（公開済み sakoku の概要欄に youtu.be が無いことを API で確認）。
+- 修正: `make_short2.py` が `nolong`/`nolink` を尊重するようにした（終了カードは「結論」+チャンネル名のみ、概要欄リンクも出さない）。`solo_spec.py` は `long_id`/`long_title` を引数化し、未指定なら null（bukka のIDを捏造しない）。
+- spec の placeholder 除去は `check_short_evidence.py` を通る14件のみコミット。残り35件は claims ゲートの既存不備（claims 空）でコミット不可のため placeholder が残るが、フラグ+レンダラ修正で無害化済み。`solo_ninja` の長尺接続（03_ninja_myths）も同じ理由で未コミット・要 claims 整備後。
+- 既公開動画の終了カードは焼き付き済みで直せない（再レンダリング＋差し替えが必要。assets の clip が残っていれば可能）。
+- 教訓: spec に「使わないはずのプレースホルダ値」を残すと、レンダラがそれを信じて描画する。誘導しないことを示すフラグと値はセットで設計し、レンダラ側もフラグを読むこと。
+
+## ブランチ切替と data spec の事故（2026-12-04）
+
+- shorts/* の各ブランチは main ではなく別 Shorts ブランチから分岐することがある（mochi-choke は oshogatsu-ocean のコミットを含む）。**`git checkout` でブランチを変えると、他 Shorts の `data/short_*.json`・`shorts/*/result.json` もそのブランチのコミット済み状態に戻る**。作業中の修正が未コミットだと巻き戻る。
+- 実例: oshogatsu_ocean のレビュー修正をコミット後、mochi-choke に checkout して作業したら、ocean の data spec が旧版に戻り、**旧台本で再レンダリング・旧タイトルで pack しかけた**。`make_short2.py` / `pack_short.py` の前に必ず `git branch --show-current` と spec の title/text を確認すること。
+- `out/` `upload/` `assets/` はブランチ共有（gitignore）なので、レンダリング済み mp4 はブランチをまたいで残る。危険なのは spec 側。
+
+
 ## edo_kuiki 描画・検証（2026-12-03）
 
 - VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
@@ -1234,12 +1250,14 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - **ffmpeg/ffprobe は PATH に無くてよい**。`scripts/make_short.py` の `ff()` が `tools/ffmpeg/bin` → 環境変数 → PATH の順に解決する。シェルから直接叩くときは `tools/ffmpeg/bin/ffmpeg.exe` を使う。
 - **ytkit review（Google AI 動画レビュー）の Chrome 起動競合は yt-shorts-kit 側で修正済み**（`connect_cdp` が15回・2秒間隔でリトライ。browser.py / studio.py 共通）。
 
+
 ## ytkit review（Google AI 動画レビュー）の「動画が添付されていない」連発（2026-12-04）
 
 - 症状: `ytkit.review video` が「attached」「アップロード完了」まで進むのに、Gemini の返答が「動画ファイルが添付されていない」。同日に jyoya_108・mochi_choke では成功していたのに、夕方以降 ocean/mochi の再レビューで4連続失敗。
 - 切り分け: レビュー用 Chrome（`.chrome-automation-video`）を再起動しても同じ → ブラウザのハングではない。ページには「ログイン」リンクがあるが google.com/ai のテキスト応答は匿名で動く。**動画アップロードは匿名利用の回数制限に掛かった可能性が高い**（同日7本アップロード）。
 - 対処: その Chrome プロファイルで Google に一度ログインすれば再レビュー可能。ログインしない運用なら、初回レビューの指摘対応＋機械検証＋人の目視で公開判断する。
 - Chrome がハングした場合の復旧: `chrome-automation-video` を使う chrome.exe を全て kill してから review を再実行（`_ensure_chrome` が自動で再起動する）。ただし `REVIEW_VIDEO_CDP_PORT` を指定しないと毎回ランダムポートになるので、既存 Chrome に繋ぎたいときはポートを env で固定する。
+
 
 ## 2026-12-06: 冬の入浴事故Short（solo_bath_accident）と Windows 環境の詰まりどころ
 
@@ -1255,3 +1273,6 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。- 2026-12-06のアップ時に、概要欄へ無関係な長尺（43_bukka＝物価）のリンクが入る問題も見つけた。生成specで `long_id=''` にし、アップ後の `description.txt` とYouTube説明欄をAPIで差し替えて削除した。StudioのAI注記は、ログイン中のChromeが別チャンネル(UCVaaGEdA388lGHitFY9PNSw)だったため画面確認ができず、`videos().update` で `containsSyntheticMedia=True` を設定するにとどめた（APIの読み戻しには出ないため、正しいチャンネルのStudioで要確認）。
 
 - 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
+
+
+
