@@ -1,0 +1,111 @@
+{
+ "title": "地球は冬に太陽へ近づくのに、なぜ日本は寒いのか？",
+ "hook": "地球は冬に太陽へ近づくのに、なぜ日本は寒いのか？季節は距離ではなく地軸の傾きで決まります。",
+ "notes": "・地球が太陽に最も近い位置（近日点）に達するのは1月、最も遠い位置（遠日点）に達するのは7月である。\n・地球と太陽の距離の遠近によって生じる温度差は僅かで、地球が一年を通して受ける日光量は約7%しか変動しない。\n・季節は、地球の自転軸が公転面に対して約23.4度傾いているために生じ、太陽高度の変化によってもたらされる。\n・北半球では6月に最も日射量が多く、12月に最も少なくなる。",
+ "refs": [
+  "地球が太陽に最も近い位置（近日点）に達するのは1月、最も遠い位置（遠日点）に達するのは7月である。 — https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+  "地球と太陽の距離の遠近によって生じる温度差は僅かで、地球が一年を通して受ける日光量は約7%しか変動しない。 — https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+  "季節は、地球の自転軸が公転面に対して約23.4度傾いているために生じ、太陽高度の変化によってもたらされる。 — https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+  "北半球では6月に最も日射量が多く、12月に最も少なくなる。 — https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80"
+ ],
+ "pron": "shorts/winter_sun_distance/pron.json",
+ "art": "assets/winter_sun_distance/art.png",
+ "scenes": [
+  {
+   "text": "冬に太陽へ近づくのに寒い？なぜ？",
+   "big": "冬に太陽へ近づくのに",
+   "sub": "寒いのはなぜ？",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c3"
+   ]
+  },
+  {
+   "text": "季節は地軸の傾きで決まります。",
+   "big": "季節は地軸の傾きで",
+   "sub": "決まります。",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c3"
+   ]
+  },
+  {
+   "text": "地球は1月に太陽へ最も近づき、7月に最も遠ざかります。",
+   "big": "1月に太陽へ最接近",
+   "sub": "7月に最遠",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "しかし距離による温度差は僅かで、年間の日光量変動は約7%しかありません。",
+   "big": "距離の差は僅か",
+   "sub": "日光量は約7%変動",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "text": "季節の本当の原因は、地軸が公転面に対して約23.4度傾いていることです。",
+   "big": "原因は地軸の傾き",
+   "sub": "約23.4度",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c3"
+   ]
+  },
+  {
+   "text": "北半球では6月に日射量が最も多く、12月に最も少なくなります。",
+   "big": "6月に日射量最多",
+   "sub": "12月に最少",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c4"
+   ]
+  },
+  {
+   "text": "だから日本は、太陽に近づく冬でも寒いのです。これが季節の仕組みです。",
+   "big": "冬でも寒い理由",
+   "sub": "地軸の傾き",
+   "art": "assets/winter_sun_distance/art.png",
+   "claim_ids": [
+    "c3"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "地球が太陽に最も近い位置（近日点）に達するのは1月、最も遠い位置（遠日点）に達するのは7月である。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+   "evidence_note": "2026-12-06にWikipedia日本語版「季節」記事を取得し、『地球が太陽に最も近い位置（近日点）に達するのは1月であり、最も遠い位置（遠日点）に達するのは7月である』という記述を直接確認した。"
+  },
+  {
+   "id": "c2",
+   "statement": "地球と太陽の距離の遠近によって生じる温度差は僅かで、地球が一年を通して受ける日光量は約7%しか変動しない。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+   "evidence_note": "2026-12-06に同記事を取得し、『太陽光の熱量は非常に大きく、常に太陽系全体に放射されており、それに比べると、地球と太陽の距離の遠近によって生じる温度差は僅かである』『地球が一年を通して受ける日光量は約7%しか変動せず』という記述を直接確認した。"
+  },
+  {
+   "id": "c3",
+   "statement": "季節は、地球の自転軸が公転面に対して約23.4度傾いているために生じ、太陽高度の変化によってもたらされる。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+   "evidence_note": "2026-12-06に同記事を取得し、『季節は、地球の自転軸がその公転面に対して約23.4度傾いているために生じる』『地軸の傾きの影響は、1年を通して日の長さや正午の太陽の高さとして観察できる』という記述を直接確認した。"
+  },
+  {
+   "id": "c4",
+   "statement": "北半球では6月に最も日射量が多く、12月に最も少なくなる。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AD%A3%E7%AF%80",
+   "evidence_note": "2026-12-06に同記事を取得し、『北半球では、5月から7月にかけて最も多くの太陽光が降り注ぎ』『北半球では6月から8月が最も暑く』『北半球では6月21日ごろに最大の露出が達する』という記述を直接確認した。briefの「6月に最も日射量が多く」はこの記述に基づく要約である。"
+  }
+ ],
+ "needs_research": []
+}

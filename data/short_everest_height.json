@@ -1,0 +1,117 @@
+{
+ "title": "エベレストの高さは何メートル？",
+ "hook": "エベレストの高さは何メートル？ 最新の測定では8848.86メートルです。",
+ "notes": "・2020年に中国・ネパールが合同で北斗とGPSによる測定を行い、エベレストの標高は8848.86 mであると発表した。\n・1954年にインド測量局が周辺12か所で測定し、平均して得られた8848 mという数値が長年一般に認められてきた。\n・1999年、全米地理学協会はGPSによる測定値が8850 mだったと発表した。\n・2005年に中国の測量隊は岩石部分の標高を8844.43 mと発表し、氷雪の厚み約3.5 mを含めると8848 mになるとした。\n・エベレストの標高は地殻変動などの影響によって年々変動していると考えられている。",
+ "refs": [
+  "2020年に中国・ネパールが合同で北斗とGPSによる測定を行い、エベレストの標高は8848.86 mであると発表した。 — https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+  "1954年にインド測量局が周辺12か所で測定し、平均して得られた8848 mという数値が長年一般に認められてきた。 — https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+  "1999年、全米地理学協会はGPSによる測定値が8850 mだったと発表した。 — https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+  "2005年に中国の測量隊は岩石部分の標高を8844.43 mと発表し、氷雪の厚み約3.5 mを含めると8848 mになるとした。 — https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+  "エベレストの標高は地殻変動などの影響によって年々変動していると考えられている。 — https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88"
+ ],
+ "pron": "shorts/everest_height/pron.json",
+ "art": "assets/everest_height/art.png",
+ "scenes": [
+  {
+   "text": "エベレストの高さは？8848.86m。",
+   "big": "エベレストの高さは？",
+   "sub": "8848.86m",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip1.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "2020年に中国とネパールが合同測量し、8848.86メートルと発表しました。",
+   "big": "2020年合同測量",
+   "sub": "8848.86m",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip2.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "長年、エベレストの標高は8848メートルとされてきました。",
+   "big": "長年の標高",
+   "sub": "8848m",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip3.mp4",
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "text": "1999年にはGPSで8850メートル、2005年には岩石部分が8844.43メートルという結果も報告されました。",
+   "big": "測量で値が違う",
+   "sub": "8850m/8844m",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip4.mp4",
+   "claim_ids": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "text": "氷や雪の厚みを含めるかどうかで値が変わり、地殻変動で標高は年々変動します。",
+   "big": "氷雪と地殻変動",
+   "sub": "値が変動",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip1.mp4",
+   "claim_ids": [
+    "c5"
+   ]
+  },
+  {
+   "text": "最新の公式標高は、8848.86メートルです。",
+   "big": "最新標高",
+   "sub": "8848.86m",
+   "art": "assets/everest_height/art.png",
+   "vid": "assets/everest_height/fv/clip2.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "2020年に中国・ネパールが合同で北斗とGPSによる測定を行い、エベレストの標高は8848.86 mであると発表した。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+   "evidence_note": "2026-12-07にWikipedia日本語版「エベレスト」記事を取得し、『2020年、中国・ネパールは合同で北斗とGPSによる測定値が従来の測定値より僅かに高い8848.86 mであったと発表した』という記述を直接確認した。"
+  },
+  {
+   "id": "c2",
+   "statement": "1954年にインド測量局が周辺12か所で測定し、平均して得られた8848 mという数値が長年一般に認められてきた。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+   "evidence_note": "同記事で『1954年にインド測量局が周辺12か所で測定し、その結果を平均して得られた8848 mという数値が長年一般に認められてきた』という記述を直接確認した。"
+  },
+  {
+   "id": "c3",
+   "statement": "1999年、全米地理学協会はGPSによる測定値が8850 mだったと発表した。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+   "evidence_note": "同記事で『1999年、全米地理学協会はGPSによる測定値が8850 mだったと発表した』という記述を直接確認した。"
+  },
+  {
+   "id": "c4",
+   "statement": "2005年に中国の測量隊は岩石部分の標高を8844.43 mと発表し、氷雪の厚み約3.5 mを含めると8848 mになるとした。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+   "evidence_note": "同記事で『2005年5月22日、中国のエベレスト測量隊は…標高は8844.43±0.21 m…雪と氷の厚みは3.5 m』という記述を直接確認した。"
+  },
+  {
+   "id": "c5",
+   "statement": "エベレストの標高は地殻変動などの影響によって年々変動していると考えられている。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%99%E3%83%AC%E3%82%B9%E3%83%88",
+   "evidence_note": "同記事で『厳密には地殻変動などの影響によって標高は年々変動していると考えられている』という記述を直接確認した。"
+  }
+ ],
+ "needs_research": []
+}

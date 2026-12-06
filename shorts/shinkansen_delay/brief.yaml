@@ -1,0 +1,11 @@
+topic: 新幹線の遅延は、平均で何秒？
+viewer_question: 新幹線の遅延は、平均で何秒？
+audience: 一般視聴者・予備知識なし
+source_urls:
+  - https://ja.wikipedia.org/wiki/新幹線
+verified_facts:
+  - 1日最大400本近くの列車が運転される東海道新幹線でも年間平均遅延時間は12秒に留まる（2019年）
+caveats:
+  - 2019年のデータであり、現在の遅延時間は異なる可能性がある
+  - MBSニュースの元記事が現在見つからないため、Wikipedia の記述を根拠として扱う
+visual_assets: "AI生成の新幹線映像（背景動画）+ 遅延時間の比較図（前景フリップ）"

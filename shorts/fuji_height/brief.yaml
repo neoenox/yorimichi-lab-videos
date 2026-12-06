@@ -1,0 +1,12 @@
+topic: 富士山の高さは何メートル？
+viewer_question: 富士山の高さは何メートル？
+audience: 一般視聴者・予備知識なし
+source_urls:
+  - https://ja.wikipedia.org/wiki/富士山
+verified_facts:
+  - 富士山の標高は 3776.12 m（山頂の最高点）
+  - 富士山は日本の最高峰（独立峰）
+caveats:
+  - 標高は測量方法や時点により異なる値が報告されている場合がある
+  - Wikipedia の記述を根拠として扱う
+visual_assets: "AI生成の富士山映像（背景動画）+ 標高比較図（前景フリップ）"
