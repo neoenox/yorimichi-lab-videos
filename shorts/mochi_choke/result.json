@@ -1,0 +1,119 @@
+{
+ "title": "お餅の窒息は高齢者だけ？ 9割が高齢者、残りに子どもも",
+ "hook": "お餅の窒息は高齢者だけ？ 9割は高齢者。でも残りがいます。",
+ "duration_sec": 40,
+ "status": "ready",
+ "scenes": [
+  {
+   "start": 0,
+   "end": 3,
+   "narration": "お餅の窒息は、高齢者だけ？",
+   "caption": [
+    "お餅の窒息は高齢者だけ？"
+   ],
+   "visual": "お正月の食卓に並ぶお雑煮と餅を思わせる背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_tfd_401"
+   ]
+  },
+  {
+   "start": 3,
+   "end": 10,
+   "narration": "答えは9割が65歳以上。でも残りに子どももいます",
+   "caption": [
+    "9割は65歳以上",
+    "残り1割に子どもも"
+   ],
+   "visual": "お雑煮を食べる高齢者の手元と、離れた場所で遊ぶ子供を思わせる背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_tfd_401",
+    "c_tfd_age"
+   ]
+  },
+  {
+   "start": 10,
+   "end": 18,
+   "narration": "東京消防庁のデータで、5年で401人が搬送。9割は65歳以上です",
+   "caption": [
+    "5年で401人が搬送",
+    "65歳以上が約9割"
+   ],
+   "visual": "救急車と消防署を思わせる街の背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_tfd_401"
+   ]
+  },
+  {
+   "start": 18,
+   "end": 26,
+   "narration": "内訳は0歳から14歳が5人、15歳から64歳が29人。高齢者だけではない",
+   "caption": [
+    "0〜14歳が5人",
+    "15〜64歳が29人"
+   ],
+   "visual": "年代別の人数を示す棒グラフを思わせる背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_tfd_age"
+   ]
+  },
+  {
+   "start": 26,
+   "end": 33,
+   "narration": "お餅は冷えると硬くなり、くっつきやすくなります。事故は1月に集中します",
+   "caption": [
+    "冷えると硬くくっつく",
+    "事故は1月に集中"
+   ],
+   "visual": "餅が冷えて固くなる様子と、お正月の雪景色の背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_mochi",
+    "c_tfd_401"
+   ]
+  },
+  {
+   "start": 33,
+   "end": 40,
+   "narration": "高齢者が最多。でも子どもにも注意。小さく切ってゆっくり噛んで",
+   "caption": [
+    "高齢者が最多",
+    "子どもも注意"
+   ],
+   "visual": "餅を小さく切る手元と、お茶を飲む様子の背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_tfd_401",
+    "c_caa_r6"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "c_tfd_401",
+   "statement": "東京消防庁のデータ（消費者庁資料に掲載）: 平成29年〜令和3年の5年間で「餅などを喉に詰まらせた」救急搬送は401人。65歳以上が約9割で、月別は1月159人・12月59人。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+   "evidence_note": "消費者庁「高齢者の事故に関するデータとアドバイス等」PDFを確認（2026-12-05）。「平成29年から令和3年までの5年間で401人」「1月が159人、12月が59人」「65歳以上の高齢者が約9割」と明記。"
+  },
+  {
+   "id": "c_tfd_age",
+   "statement": "同データの年齢別内訳: 0〜14歳5人（1.2%）、15〜64歳29人（7.2%）、65〜79歳124人（30.9%）、80歳以上243人（60.6%）（n=401）。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf",
+   "evidence_note": "同PDF図8「年齢別救急搬送人員」の数値を確認（2026-12-05）。0〜14歳5人・15〜64歳29人・65〜79歳124人・80歳以上243人。"
+  },
+  {
+   "id": "c_mochi",
+   "statement": "餅は温度が下がると硬さと付着性（くっつきやすさ）が増す性質があり、加齢で噛む力・飲み込む力・咳で押し返す力が弱くなる。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf",
+   "evidence_note": "消費者庁2025-12-23ニュースリリースPDFを確認（2026-12-05）。「餅は、温度が下がるにしたがって硬さが増す」「付着性も増す」と明記。"
+  },
+  {
+   "id": "c_caa_r6",
+   "statement": "厚生労働省「人口動態統計（令和6年）」で「気道閉塞を生じた食物の誤えん」による死亡者数は4,383人、うち65歳以上が3,992人で約91%。",
+   "source_type": "primary",
+   "source_url": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_084/assets/caution_084_251223_0002.pdf",
+   "evidence_note": "同PDFに「令和6年に4,383人」「65歳以上の方が3,992人となり約91%」と明記（2026-12-05）。食物の誤えん全般の統計で餅に限定されない点は概要欄に記載。"
+  }
+ ],
+ "needs_research": []
+}

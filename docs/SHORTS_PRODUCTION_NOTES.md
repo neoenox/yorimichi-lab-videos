@@ -1198,6 +1198,22 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
 
+## solo_* spec の long_id=43_bukka プレースホルダ問題（2026-12-05）
+
+- `scripts/solo_spec.py` が全 solo spec に `long_id=<43_bukkaのvideo_id>` / `long_title='43_bukka'` をスタンプしていた。`nolong=True, nolink=True` フラグは「長尺誘導なし」の意図だったが、**`make_short2.py` はこのフラグを読まず**、end:true シーンで「本編の動画／43_bukka／概要欄のリンクから」の終了カードを無条件に描画していた。公開済みの solo Shorts 約48本の終了カードに内部台帳名が出ていた可能性が高い（公開動画の最終盤フレームをブラウザでキャプチャし画素解析で確認。文字のOCRは未実施）。
+- 概要欄は無事だった: `pack_short.py` は `out/short_<slug>_description.md` を読むため、`make_short2.description()` のリンク行は入っていなかった（公開済み sakoku の概要欄に youtu.be が無いことを API で確認）。
+- 修正: `make_short2.py` が `nolong`/`nolink` を尊重するようにした（終了カードは「結論」+チャンネル名のみ、概要欄リンクも出さない）。`solo_spec.py` は `long_id`/`long_title` を引数化し、未指定なら null（bukka のIDを捏造しない）。
+- spec の placeholder 除去は `check_short_evidence.py` を通る14件のみコミット。残り35件は claims ゲートの既存不備（claims 空）でコミット不可のため placeholder が残るが、フラグ+レンダラ修正で無害化済み。`solo_ninja` の長尺接続（03_ninja_myths）も同じ理由で未コミット・要 claims 整備後。
+- 既公開動画の終了カードは焼き付き済みで直せない（再レンダリング＋差し替えが必要。assets の clip が残っていれば可能）。
+- 教訓: spec に「使わないはずのプレースホルダ値」を残すと、レンダラがそれを信じて描画する。誘導しないことを示すフラグと値はセットで設計し、レンダラ側もフラグを読むこと。
+
+## ブランチ切替と data spec の事故（2026-12-04）
+
+- shorts/* の各ブランチは main ではなく別 Shorts ブランチから分岐することがある（mochi-choke は oshogatsu-ocean のコミットを含む）。**`git checkout` でブランチを変えると、他 Shorts の `data/short_*.json`・`shorts/*/result.json` もそのブランチのコミット済み状態に戻る**。作業中の修正が未コミットだと巻き戻る。
+- 実例: oshogatsu_ocean のレビュー修正をコミット後、mochi-choke に checkout して作業したら、ocean の data spec が旧版に戻り、**旧台本で再レンダリング・旧タイトルで pack しかけた**。`make_short2.py` / `pack_short.py` の前に必ず `git branch --show-current` と spec の title/text を確認すること。
+- `out/` `upload/` `assets/` はブランチ共有（gitignore）なので、レンダリング済み mp4 はブランチをまたいで残る。危険なのは spec 側。
+
+
 ## edo_kuiki 描画・検証（2026-12-03）
 
 - VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
@@ -1240,3 +1256,22 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - 切り分け: レビュー用 Chrome（`.chrome-automation-video`）を再起動しても同じ → ブラウザのハングではない。ページには「ログイン」リンクがあるが google.com/ai のテキスト応答は匿名で動く。**動画アップロードは匿名利用の回数制限に掛かった可能性が高い**（同日7本アップロード）。
 - 対処: その Chrome プロファイルで Google に一度ログインすれば再レビュー可能。ログインしない運用なら、初回レビューの指摘対応＋機械検証＋人の目視で公開判断する。
 - Chrome がハングした場合の復旧: `chrome-automation-video` を使う chrome.exe を全て kill してから review を再実行（`_ensure_chrome` が自動で再起動する）。ただし `REVIEW_VIDEO_CDP_PORT` を指定しないと毎回ランダムポートになるので、既存 Chrome に繋ぎたいときはポートを env で固定する。
+
+
+## 2026-12-06: 冬の入浴事故Short（solo_bath_accident）と Windows 環境の詰まりどころ
+
+- 題材: 消费者庁コラムVol.12（厚労省「人口動態統計」令和5年=2023年を基に作成）で 65歳以上の不慮の溺死及び溺水 8,270人、うち浴槽 6,541人（家や居住施設 6,073人）、交通事故死者 2,116人（全年齢）。「溺死数はヒートショック死亡数ではない」という日赤2026-11-30の注記を守り、原因は「一因と考えられています」と書いた。URL: https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20241219/ , https://www.gov-online.go.jp/article/202111/entry-9952.html , https://www.jrc.or.jp/press/2026/1130_057201.html
+- 60歳以上向けの1要素テスト: 1文を短く区切って字幕を2行以内に固定（音声・尺は不変）。レンダラの wrap は助詞の後で切るため「情報です」が「情報で/す」に割れたが、文を短くして回避した。継続率の比較は公開後。
+- fv_clips.sh は Git Bash から実行する。PATH に .venv/Scripts を先頭に加えないと WindowsApps/python のスタブが応答して「Python DONE」だけ出て clip が1本もできない。export PATH=/e/rekishikaisetu-honnoji/.venv/Scripts:$PATH を先に置く。初回 attempt timeout が出ても ComfyUI のキューでは実行が続き、自動リトライで同じ clip が二重に走ることがある（完了は log の ALL OK と mp4 の数で確認）。
+- solo_ship.py は ffprobe を PATH から探す。サーバー再起動で PATH が消えると FileNotFoundError になるため、$env:PATH="$PWD/tools/ffmpeg/bin;$env:PATH" を付けて実行する。
+- 手元ASR (asr_kotoba.py) は .venv に torch/transformers/soundfile が無い。システム Python312 は soundfile のみ。FreeVideo の envs/unified は torch/transformers を持つので、そこに python -m pip install soundfile して実行した。ASR は 8,270→827 のように数字を落とすことがあるが、kana ファイルが正しければ読みの根拠は kana を優先する。末尾0.43秒の余尾に「ごめん」と幻覚が出ることがある。
+- 動画レビュー (script_review_video.py) は .venv に playwright が無いためシステム Python312 を使う。CDP はランダムポートだと既存プロファイルの Chrome に吸われて ECONNREFUSED になる。起動済みレビュー Chrome のポート（Get-CimInstance Win32_Process で --remote-debugging-port= を確認、今回は 65187）を REVIEW_VIDEO_CDP_PORT で明示する。
+- make_short2.py に opt-in の end_summary を追加した（既定false、他動画に影響なし）。spec に end_summary: true を入れると、無関係な本編誘導や登録誘導を出さず、結論カードだけで終わる。Google AI レビューの「43_bukka の管理ID露出」「無関係な本編への誘導」はこれで解消。
+- 最終レビューで残ったのは背景の不一致（clip2 が屋外の水面、clip4 がシャワー）とスマホ実機UIの要確認のみ。事実・数字・字幕・CTA・冒頭フックは指摘なし。背景の差し替えには再生成（1本約9分）が必要。
+- 確認した範囲: 一次資料の原文、全5クリップの目視、動画のデコード、音量(-14.4 LUFS/-1.4 dBTP)、無音・静止検出、kana全文、ASR、Google AI レビュー反復。未確認: 通し視聴、全編の実聴、スマホ実機UI、公開後の視聴品質。
+- YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。- 2026-12-06のアップ時に、概要欄へ無関係な長尺（43_bukka＝物価）のリンクが入る問題も見つけた。生成specで `long_id=''` にし、アップ後の `description.txt` とYouTube説明欄をAPIで差し替えて削除した。StudioのAI注記は、ログイン中のChromeが別チャンネル(UCVaaGEdA388lGHitFY9PNSw)だったため画面確認ができず、`videos().update` で `containsSyntheticMedia=True` を設定するにとどめた（APIの読み戻しには出ないため、正しいチャンネルのStudioで要確認）。
+
+- 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
+
+
+

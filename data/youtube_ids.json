@@ -1877,6 +1877,12 @@
   "deleted": [],
   "publishAt": "2026-12-06T11:00:00Z"
  },
+ "short_mochi_choke": {
+  "video_id": "9_oO0obvdRE",
+  "url": "https://youtu.be/9_oO0obvdRE",
+  "status": "scheduled",
+  "publish_at": "2026-12-13T11:00:00Z"
+ },
  "short_jyoya_108": {
   "video_id": "qyceaNHazfw",
   "privacy": "private",
@@ -1889,5 +1895,19 @@
   "url": "https://youtu.be/WFefhqrxS84",
   "status": "scheduled",
   "publish_at": "2026-12-12T11:00:00Z"
+ },
+ "short_hibiya_irie": {
+  "video_id": "Qx5DlWFNn1w",
+  "privacy": "private",
+  "via": "api",
+  "publishAt": "2026-12-14T11:00:00Z"
+ },
+ "short_solo_bath_accident": {
+  "video_id": "rL4KJYDg5v0",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-06T11:00:00Z"
  }
 }
