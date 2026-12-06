@@ -1,0 +1,92 @@
+{
+ "title": "富士山の高さは何メートル？",
+ "pron": "shorts/fuji_height/pron.json",
+ "hook": "富士山の高さは何メートル？ 山体の最高地点は3776.12メートルです。",
+ "notes": "・富士山は日本の活火山で、山体の最高地点の標高は3776.12 mであり、日本最高峰（剣ヶ峰）の独立峰である。\n・富士山の二等三角点「富士山」の標高は3775.56 mで、山体の最高地点はその北約12 mの岩の頂上で、比高0.61 m高い3776.12 mである。",
+ "refs": [
+  "富士山は日本の活火山で、山体の最高地点の標高は3776.12 mであり、日本最高峰（剣ヶ峰）の独立峰である。 — https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E5%B1%B1",
+  "富士山の二等三角点「富士山」の標高は3775.56 mで、山体の最高地点はその北約12 mの岩の頂上で、比高0.61 m高い3776.12 mである。 — https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E5%B1%B1"
+ ],
+ "art": "assets/fuji_height/art.png",
+ "scenes": [
+  {
+   "text": "富士山の高さは？3776.12m。",
+   "big": "富士山の高さは？",
+   "sub": "3776.12m",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip1.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "山体の最高地点は3776.12メートルです。",
+   "big": "山体の最高地点",
+   "sub": "3776.12m",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip2.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "三角点の標高は3775.56メートルで、最高地点はその北約12メートルの岩の頂上です。",
+   "big": "三角点3775.56m",
+   "sub": "最高点は北12mの岩",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip3.mp4",
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "text": "富士山は日本の最高峰の独立峰で、山梨県と静岡県にまたがる活火山です。",
+   "big": "日本最高峰の独立峰",
+   "sub": "山梨・静岡にまたがる",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip4.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "text": "測量方法や時点により、3775.56mと3776.12mの両方が報告されます。",
+   "big": "測量で値が違う",
+   "sub": "値が異なる",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip1.mp4",
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "text": "富士山の高さは、山体の最高地点で3776.12メートルです。",
+   "big": "山体最高地点",
+   "sub": "3776.12m",
+   "art": "assets/fuji_height/art.png",
+   "vid": "assets/fuji/fv/clip2.mp4",
+   "claim_ids": [
+    "c1"
+   ]
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "富士山は日本の活火山で、山体の最高地点の標高は3776.12 mであり、日本最高峰（剣ヶ峰）の独立峰である。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E5%B1%B1",
+   "evidence_note": "2026-12-06にWikipedia日本語版「富士山」記事を取得し、『富士山（ふじさん）は、日本の活火山である。標高は3775.56 m、山体の最高地点は3776.12 mで、日本最高峰（剣ヶ峰）の独立峰で…』という記述を直接確認した。また、国土地理院プレスリリース（2024年12月24日、https://www.gsi.go.jp/WNEW/PRESS-RELEASE/keikaku61003.html）で三角点「富士山」の標高が3775.56m（現行3775.51m）に改算され、最高峰の標高は3776mのまま変更なしであることを確認した。"
+  },
+  {
+   "id": "c2",
+   "statement": "富士山の二等三角点「富士山」の標高は3775.56 mで、山体の最高地点はその北約12 mの岩の頂上で、比高0.61 m高い3776.12 mである。",
+   "source_type": "primary",
+   "source_url": "https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E5%B1%B1",
+   "evidence_note": "2026-12-06に同記事の「山体の最高標高 (3776.12 m)」節を取得し、『剣ヶ峰にある二等三角点「富士山」の位置から北へ約12 m のところにある岩の頂上…比高は0.61 m…この岩の標高は3776.12 mとなり、これが富士山、および日本の最高標高である』という記述を直接確認した。"
+  }
+ ],
+ "needs_research": []
+}
