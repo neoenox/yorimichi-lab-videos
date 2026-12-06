@@ -1198,6 +1198,12 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 
 - 出典確認で文字化けする政府系ページ（国立公文書館など Shift-JIS 系）は、`curl -s <URL> | iconv -f SHIFT_JIS -t UTF-8` で本文を取得して原文照合できる。webfetch では文字化けして確認不能だったが、これで `claims` の evidence_note を「直接確認済み」に格上げできた（shorts/edo_kuiki）。
 
+## ブランチ切替と data spec の事故（2026-12-04）
+
+- shorts/* の各ブランチは main ではなく別 Shorts ブランチから分岐することがある（mochi-choke は oshogatsu-ocean のコミットを含む）。**`git checkout` でブランチを変えると、他 Shorts の `data/short_*.json`・`shorts/*/result.json` もそのブランチのコミット済み状態に戻る**。作業中の修正が未コミットだと巻き戻る。
+- 実例: oshogatsu_ocean のレビュー修正をコミット後、mochi-choke に checkout して作業したら、ocean の data spec が旧版に戻り、**旧台本で再レンダリング・旧タイトルで pack しかけた**。`make_short2.py` / `pack_short.py` の前に必ず `git branch --show-current` と spec の title/text を確認すること。
+- `out/` `upload/` `assets/` はブランチ共有（gitignore）なので、レンダリング済み mp4 はブランチをまたいで残る。危険なのは spec 側。
+
 ## edo_kuiki 描画・検証（2026-12-03）
 
 - VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
@@ -1255,3 +1261,4 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。- 2026-12-06のアップ時に、概要欄へ無関係な長尺（43_bukka＝物価）のリンクが入る問題も見つけた。生成specで `long_id=''` にし、アップ後の `description.txt` とYouTube説明欄をAPIで差し替えて削除した。StudioのAI注記は、ログイン中のChromeが別チャンネル(UCVaaGEdA388lGHitFY9PNSw)だったため画面確認ができず、`videos().update` で `containsSyntheticMedia=True` を設定するにとどめた（APIの読み戻しには出ないため、正しいチャンネルのStudioで要確認）。
 
 - 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
+
