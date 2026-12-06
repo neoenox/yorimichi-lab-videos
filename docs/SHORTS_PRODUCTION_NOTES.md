@@ -1240,3 +1240,16 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - 切り分け: レビュー用 Chrome（`.chrome-automation-video`）を再起動しても同じ → ブラウザのハングではない。ページには「ログイン」リンクがあるが google.com/ai のテキスト応答は匿名で動く。**動画アップロードは匿名利用の回数制限に掛かった可能性が高い**（同日7本アップロード）。
 - 対処: その Chrome プロファイルで Google に一度ログインすれば再レビュー可能。ログインしない運用なら、初回レビューの指摘対応＋機械検証＋人の目視で公開判断する。
 - Chrome がハングした場合の復旧: `chrome-automation-video` を使う chrome.exe を全て kill してから review を再実行（`_ensure_chrome` が自動で再起動する）。ただし `REVIEW_VIDEO_CDP_PORT` を指定しないと毎回ランダムポートになるので、既存 Chrome に繋ぎたいときはポートを env で固定する。
+
+## 2026-12-06: 冬の入浴事故Short（solo_bath_accident）と Windows 環境の詰まりどころ
+
+- 題材: 消费者庁コラムVol.12（厚労省「人口動態統計」令和5年=2023年を基に作成）で 65歳以上の不慮の溺死及び溺水 8,270人、うち浴槽 6,541人（家や居住施設 6,073人）、交通事故死者 2,116人（全年齢）。「溺死数はヒートショック死亡数ではない」という日赤2026-11-30の注記を守り、原因は「一因と考えられています」と書いた。URL: https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20241219/ , https://www.gov-online.go.jp/article/202111/entry-9952.html , https://www.jrc.or.jp/press/2026/1130_057201.html
+- 60歳以上向けの1要素テスト: 1文を短く区切って字幕を2行以内に固定（音声・尺は不変）。レンダラの wrap は助詞の後で切るため「情報です」が「情報で/す」に割れたが、文を短くして回避した。継続率の比較は公開後。
+- fv_clips.sh は Git Bash から実行する。PATH に .venv/Scripts を先頭に加えないと WindowsApps/python のスタブが応答して「Python DONE」だけ出て clip が1本もできない。export PATH=/e/rekishikaisetu-honnoji/.venv/Scripts:$PATH を先に置く。初回 attempt timeout が出ても ComfyUI のキューでは実行が続き、自動リトライで同じ clip が二重に走ることがある（完了は log の ALL OK と mp4 の数で確認）。
+- solo_ship.py は ffprobe を PATH から探す。サーバー再起動で PATH が消えると FileNotFoundError になるため、$env:PATH="$PWD/tools/ffmpeg/bin;$env:PATH" を付けて実行する。
+- 手元ASR (asr_kotoba.py) は .venv に torch/transformers/soundfile が無い。システム Python312 は soundfile のみ。FreeVideo の envs/unified は torch/transformers を持つので、そこに python -m pip install soundfile して実行した。ASR は 8,270→827 のように数字を落とすことがあるが、kana ファイルが正しければ読みの根拠は kana を優先する。末尾0.43秒の余尾に「ごめん」と幻覚が出ることがある。
+- 動画レビュー (script_review_video.py) は .venv に playwright が無いためシステム Python312 を使う。CDP はランダムポートだと既存プロファイルの Chrome に吸われて ECONNREFUSED になる。起動済みレビュー Chrome のポート（Get-CimInstance Win32_Process で --remote-debugging-port= を確認、今回は 65187）を REVIEW_VIDEO_CDP_PORT で明示する。
+- make_short2.py に opt-in の end_summary を追加した（既定false、他動画に影響なし）。spec に end_summary: true を入れると、無関係な本編誘導や登録誘導を出さず、結論カードだけで終わる。Google AI レビューの「43_bukka の管理ID露出」「無関係な本編への誘導」はこれで解消。
+- 最終レビューで残ったのは背景の不一致（clip2 が屋外の水面、clip4 がシャワー）とスマホ実機UIの要確認のみ。事実・数字・字幕・CTA・冒頭フックは指摘なし。背景の差し替えには再生成（1本約9分）が必要。
+- 確認した範囲: 一次資料の原文、全5クリップの目視、動画のデコード、音量(-14.4 LUFS/-1.4 dBTP)、無音・静止検出、kana全文、ASR、Google AI レビュー反復。未確認: 通し視聴、全編の実聴、スマホ実機UI、公開後の視聴品質。
+- YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。
