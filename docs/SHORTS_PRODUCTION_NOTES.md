@@ -1321,3 +1321,12 @@ everest は 204文字→160文字（約22%削減）で 47.4→40.1秒。実時�
 ### MBS 出典（shinkansen_delay）
 
 Wikipedia の脚注にある `https://www.mbs.jp/news/feature/specialist/article/2024/07/101357.shtml` は現在一般的な MBS ニュース頁へ転送され、元記事本文が無い。Wayback Machine の 2025-01-10 スナップショットで「1日に多い日で400本近く」「年間平均『遅延時間』はなんと12秒（2019年）」を確認した。`source_url` にはアーカイブ URL を書き、`evidence_note` に元 URL と転送の事情を残す。
+
+
+### YouTube API アップロードの日次クォータ（2026-12-07 実測）
+
+4本の投稿パックを `uv run python scripts/yt_api.py upload short_<slug>` で連続投稿しようとしたが、4本すべて `ResumableUploadError: <HttpError 429>` で失敗した。メッセージは `Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:422172260509'`。
+
+- `--dry` は4本すべて成功（タイトル・概要欄・タグの検証は通過）。
+- `data/youtube_ids.json` に新規キーは増えていない（266件のまま）。**部分アップロードや二重投稿は発生していない**。
+- リトライはしない。クォータが回復するまで待つか、オーナーが Studio から手動でアップロードする。
