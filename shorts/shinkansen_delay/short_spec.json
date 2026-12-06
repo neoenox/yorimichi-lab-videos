@@ -1,0 +1,60 @@
+{
+ "title": "新幹線の遅延は、平均で何秒？",
+ "hook": "新幹線の遅延、平均は何秒？ 東海道新幹線では年間平均12秒です。",
+ "notes": "・こうした技術投入の結果、定時性が極めて高く、1日最大400本近くの列車が運転される東海道新幹線でも年間平均遅延時間は12秒に留まる（2019年）。",
+ "refs": [
+  "こうした技術投入の結果、定時性が極めて高く、1日最大400本近くの列車が運転される東海道新幹線でも年間平均遅延時間は12秒に留まる（2019年）。 — https://web.archive.org/web/20250110121532/https://www.mbs.jp/news/feature/specialist/article/2024/07/101357.shtml"
+ ],
+ "pron": "shorts/shinkansen_delay/pron.json",
+ "art": "assets/shinkansen_delay/art.png",
+ "scenes": [
+  {
+   "text": "新幹線の遅延、平均は何秒？12秒です。",
+   "big": "新幹線の遅延",
+   "sub": "平均は何秒？",
+   "art": "assets/shinkansen_delay/art.png"
+  },
+  {
+   "text": "東海道新幹線の話です。1日最大400本近く走ります。",
+   "big": "東海道新幹線",
+   "sub": "1日最大400本近く",
+   "art": "assets/shinkansen_delay/art.png"
+  },
+  {
+   "text": "それだけ多くの本数が走っていても、年間の平均遅延時間は12秒に留まります。",
+   "big": "年間平均遅延",
+   "sub": "12秒に留まる",
+   "art": "assets/shinkansen_delay/art.png"
+  },
+  {
+   "text": "新幹線には多くの技術が投入され、その結果、定時性が極めて高いのです。",
+   "big": "技術投入の結果",
+   "sub": "定時性が極めて高い",
+   "art": "assets/shinkansen_delay/art.png"
+  },
+  {
+   "text": "ただし、この12秒は2019年のデータです。現在の遅延時間は異なる可能性があります。",
+   "big": "2019年のデータ",
+   "sub": "現在は異なるかも",
+   "art": "assets/shinkansen_delay/art.png"
+  },
+  {
+   "text": "結論です。新幹線の遅延は平均12秒。2019年時点の話です。",
+   "big": "平均12秒",
+   "sub": "2019年時点",
+   "art": "assets/shinkansen_delay/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "こうした技術投入の結果、定時性が極めて高く、1日最大400本近くの列車が運転される東海道新幹線でも年間平均遅延時間は12秒に留まる（2019年）。",
+   "source_type": "primary",
+   "source_url": "https://web.archive.org/web/20250110121532/https://www.mbs.jp/news/feature/specialist/article/2024/07/101357.shtml",
+   "evidence_note": "2026-12-07にMBSニュース（毎日放送）2024年7月25日記事『新幹線が動かない！もし自分の身に起きたら... でも「遅延時間」は年間平均12秒！？やっぱりスゴい日本の新幹線』をWayback Machineのアーカイブで原文照合し、『東海道新幹線は1日に多い日で400本近く』『年間平均「遅延時間」はなんと12秒（2019年）』という記述を直接確認した。元URL https://www.mbs.jp/news/feature/specialist/article/2024/07/101357.shtml は現在一般的なMBSニュースページへ転送されるため、アーカイブURLを根拠として指定する。2019年以降の最新値・遅延の定義・他路線の数値は本動画では扱わず、台本内でも2019年時点の数値として明示している。"
+  }
+ ],
+ "needs_research": []
+}
