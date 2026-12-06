@@ -98,6 +98,7 @@ def main():
     for i, ids in enumerate([['c1', 'c3'], ['c2'], ['c4'], ['c5']]):
         spec['scenes'][i]['claim_ids'] = ids
     spec['end_summary'] = True   # 無関係な本編誘導を出さず、結論で終わる
+    spec['long_id'] = ''         # 物価の長尺への無関係な概要欄リンクを入れない
     spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 
