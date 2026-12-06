@@ -50,6 +50,7 @@ secrets/
 # ローカルツール（インストール物）
 .kilo/
 # ローカルツール・計測用
+.playwright-mcp/
 .benchmarks/
 .freebuff/
 # 使い捨てのキュー/再生成シェル（一時パスを参照するため再現できない。再生成は make_spec_*.py → vp.py / make_short2.py）
