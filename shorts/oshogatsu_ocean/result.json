@@ -1,50 +1,94 @@
 {
- "title": "年末年始に人口は何人動く？ 鉄道だけで約1250万人",
- "hook": "年末年始、日本の人口は何人動く？ 鉄道だけで約1250万人です。",
+ "title": "年末年始に人口は何人動く？ JR3社だけで約1250万人",
+ "hook": "年末年始、日本の人口は何人動く？ JR3社だけで約1250万人です。",
  "duration_sec": 41,
  "status": "ready",
  "scenes": [
   {
-   "start": 0, "end": 3,
+   "start": 0,
+   "end": 3,
    "narration": "年末年始、人口は何人動く？",
-   "caption": ["年末年始、人口は何人動く？"],
+   "caption": [
+    "年末年始、人口は何人動く？"
+   ],
    "visual": "大晦日の街並みとカレンダーがめくれる背景動画（AI生成イメージ）",
-   "claim_ids": []
+   "claim_ids": [
+    "c_jreast",
+    "c_jrc",
+    "c_jrw"
+   ]
   },
   {
-   "start": 3, "end": 10,
-   "narration": "答えは、鉄道だけで約1250万人。JR3社の発表を合計しました",
-   "caption": ["鉄道だけで約1250万人", "JR3社の発表を合計"],
+   "start": 3,
+   "end": 10,
+   "narration": "答えはJR3社だけで約1250万人。各社の発表です",
+   "caption": [
+    "JR3社だけで約1250万人",
+    "各社の発表を合計"
+   ],
    "visual": "新幹線の車窓や駅のホームを走る背景動画（AI生成イメージ）",
-   "claim_ids": ["c_jreast", "c_jrc", "c_jrw"]
+   "claim_ids": [
+    "c_jreast",
+    "c_jrc",
+    "c_jrw"
+   ]
   },
   {
-   "start": 10, "end": 19,
-   "narration": "東日本477.8万、東海460.7万、西日本318.9万人。12月26日から1月4日の10日間です",
-   "caption": ["JR東日本・東海・西日本", "10日間で約1250万人"],
+   "start": 10,
+   "end": 19,
+   "narration": "東日本477.8万人、東海460.7万人、西日本318.9万人。年末年始10日間です",
+   "caption": [
+    "JR東日本・東海・西日本",
+    "10日間で約1250万人"
+   ],
    "visual": "JR各社の路線図を思わせる背景動画（AI生成イメージ）",
-   "claim_ids": ["c_jreast", "c_jrc", "c_jrw"]
+   "claim_ids": [
+    "c_jreast",
+    "c_jrc",
+    "c_jrw"
+   ]
   },
   {
-   "start": 19, "end": 27,
-   "narration": "航空国内線は、ANA約170万人、JAL約110万人。合わせて約280万人です",
-   "caption": ["ANA国内線 約170万人", "JAL国内線 約110万人"],
+   "start": 19,
+   "end": 27,
+   "narration": "航空国内線はANA約170万人、JAL約110万人。合わせて約280万人です",
+   "caption": [
+    "ANA国内線 約170万人",
+    "JAL国内線 約110万人"
+   ],
    "visual": "飛行機の離陸や空港の保安検査場の背景動画（AI生成イメージ）",
-   "claim_ids": ["c_ana", "c_jal"]
+   "claim_ids": [
+    "c_ana",
+    "c_jal"
+   ]
   },
   {
-   "start": 27, "end": 34,
-   "narration": "行きのピークは12月27日。帰りは1月3日から4日。連休で帰りが遅れます",
-   "caption": ["行きのピークは12月27日", "帰りは1月3〜4日"],
+   "start": 27,
+   "end": 34,
+   "narration": "行きのピークは12月27日、帰りは1月3日から4日",
+   "caption": [
+    "行きのピークは12月27日",
+    "帰りは1月3〜4日"
+   ],
    "visual": "カレンダーの日付がめくれ、駅の改札を人が行き交う背景動画（AI生成イメージ）",
-   "claim_ids": ["c_jrw", "c_ana", "c_jal"]
+   "claim_ids": [
+    "c_jrw",
+    "c_ana",
+    "c_jal"
+   ]
   },
   {
-   "start": 34, "end": 41,
-   "narration": "これは延べの輸送人員で、自家用車は含みません。それでも桁違いの大移動です",
-   "caption": ["延べの輸送人員", "自家用車は含まない"],
-   "visual": "夜の高速道路に並ぶ車の列を思わせる背景動画（AI生成イメージ）",
-   "claim_ids": []
+   "start": 34,
+   "end": 41,
+   "narration": "延べの輸送人員で、自家用車は含みません。それでも大移動です",
+   "caption": [
+    "延べの輸送人員",
+    "自家用車は含まない"
+   ],
+   "visual": "夜の駅構内を行き交う人々のシルエットを思わせる背景動画（AI生成イメージ）",
+   "claim_ids": [
+    "c_method"
+   ]
   }
  ],
  "claims": [
@@ -82,6 +126,13 @@
    "source_type": "primary",
    "source_url": "https://press.jal.co.jp/ja/items/uploads/eb5407d3041c7f9b625d2108909e9ed40c49b673.pdf",
    "evidence_note": "JAL公式プレスリリースPDFを確認（2026-12-05）。「国内線（JAL、J-AIR、JAC、HAC、JTA、RAC各社合計）総旅客数1,099,465人（前年比99.6%）」と明記。"
+  },
+  {
+   "id": "c_method",
+   "statement": "各社発表の数字は期間中の延べ輸送人員（同一人物の重複利用を含む）であり、自家用車・高速バス・路面電車・船など他の交通機関は含まない。",
+   "source_type": "primary",
+   "source_url": "https://www.jreast.co.jp/press/2025/20260105_ho01.pdf",
+   "evidence_note": "JR東日本発表は『新幹線・在来線特急列車のご利用状況』のみを集計しており、鉄道各社・航空各社の発表も各社の輸送実績に限定される。自家用車等を含まないことは集計範囲から確認（2026-12-05）。"
   }
  ],
  "needs_research": []
