@@ -1250,6 +1250,7 @@ jyoya_108 制作で起きた失敗への恒久対策。
 - **ffmpeg/ffprobe は PATH に無くてよい**。`scripts/make_short.py` の `ff()` が `tools/ffmpeg/bin` → 環境変数 → PATH の順に解決する。シェルから直接叩くときは `tools/ffmpeg/bin/ffmpeg.exe` を使う。
 - **ytkit review（Google AI 動画レビュー）の Chrome 起動競合は yt-shorts-kit 側で修正済み**（`connect_cdp` が15回・2秒間隔でリトライ。browser.py / studio.py 共通）。
 
+
 ## ytkit review（Google AI 動画レビュー）の「動画が添付されていない」連発（2026-12-04）
 
 - 症状: `ytkit.review video` が「attached」「アップロード完了」まで進むのに、Gemini の返答が「動画ファイルが添付されていない」。同日に jyoya_108・mochi_choke では成功していたのに、夕方以降 ocean/mochi の再レビューで4連続失敗。
