@@ -1203,3 +1203,62 @@ PR head が古くて CONFLICTING でも、中身が既に main に取り込ま�
 - shorts/* の各ブランチは main ではなく別 Shorts ブランチから分岐することがある（mochi-choke は oshogatsu-ocean のコミットを含む）。**`git checkout` でブランチを変えると、他 Shorts の `data/short_*.json`・`shorts/*/result.json` もそのブランチのコミット済み状態に戻る**。作業中の修正が未コミットだと巻き戻る。
 - 実例: oshogatsu_ocean のレビュー修正をコミット後、mochi-choke に checkout して作業したら、ocean の data spec が旧版に戻り、**旧台本で再レンダリング・旧タイトルで pack しかけた**。`make_short2.py` / `pack_short.py` の前に必ず `git branch --show-current` と spec の title/text を確認すること。
 - `out/` `upload/` `assets/` はブランチ共有（gitignore）なので、レンダリング済み mp4 はブランチをまたいで残る。危険なのは spec 側。
+
+## edo_kuiki 描画・検証（2026-12-03）
+
+- VOICEVOX が停止していたため `tools/voicevox/windows-cpu/run.exe --host 127.0.0.1 --port 50021 --cpu_num_threads 4` をバックグラウンド起動してから `PYTHONUTF8=1 <Python312> scripts/make_short2.py edo_kuiki` を実行。`narration 45.2 s`、`out/short_edo_kuiki.mp4`（1080x1920 / h264+aac / 45.2秒 / 約30MB）、`_description.md`・`_subtitles.srt`・`_kana.txt` を生成。
+- ffmpeg の rawvideo `Broken pipe` は v2〜v10 と同じ既知の stderr。出力のストリーム・尺は正常。
+- 機械検証: `blackdetect`（0.5秒・pix_th=0.10）で長い黒画面なし、`freezedetect`（2秒）で凍結なし、`volumedetect` は mean -17.1 dB / max -1.4 dB で無音でない。字幕SRTの時刻はナレーションタイムラインと整合。5点（3/12/22/33/43秒）のフレームは各約1MBで単調な静止画ではない。
+- **未確認**: フレームの目視（この環境では画像を表示できない）、連続再生、実聴、スマホ実機。公開可否はオーナーの目視レビュー後。`pack_short.py edo_kuiki --tags=江戸時代,江戸,朱引,地図,東京,歴史,雑学,検証` で `upload/short_edo_kuiki/` に投稿パック作成済み。
+
+## edo_kuiki 改訂：sub カード廃止＋朱引模式図（2026-12-03 オーナー指示）
+
+- **下の小カード（sub）を全シーン廃止**: `sub` は result.json の `caption[1]` 由来。`caption` を1要素にして `to-spec` → `data/short_edo_kuiki.json` の各 scene から `sub` キーを除去すれば `make_short2.py` はパネルを描かない（`if sc.get('sub')` が falsy）。`big`（caption[0]）は残る。
+- **地図は flip シーンで出す**: `scenes[i].flip: true` + `art: <png>`。ただし `background()` は `vid` を最優先するため、**flip にする場面は `vid` を必ず外す**（残すと動画が優先され地図が出ない）。bg-check は flip を免除する。flip_panel は静止画を暗い下地の中央カードとして置くだけで Ken Burns なし → このシーンは約11.6秒の静止になる。
+- **区界ポリゴンの出所**: niiyz/JapanCityGeoJson の `geojson/custom/tokyo23.json`（国土数値情報 N03 由来・23区 MultiPolygon・約900KB）を `assets/edo_kuiki/tokyo23_wards.geojson` に保存。scripts/make_edo_kuiki_map.py がメルカトル投影で 1080x1280 の模式図を生成（朱引内=金・一部=淡金・圏外=暗、朱引線=赤ポリライン、河川ラベル・凡例・出典注記入り）。
+- **朱引線は模式図**: 実測ではなく主要河川（荒川・中川≈旧中川/新宿川・目黒川・神田上水・石神井川下流）の概略ポリライン。画像内と概要欄に「模式図」と明記済み。正確な測量図ではない。
+- **to-spec の出力先は `shorts/<slug>/short_spec.json`**（data/ ではない）。data spec は従来どおり手動で vid/flip/claim_ids を足す。claim_ids 復元は result.json の scenes 順で対応付ける。
+- **上部タイトルは長いと見切れる（修正済み）**: `draw_scene` は `spec['title']` を font 56 固定で中央描画していたため、「江戸の範囲は、今の東京のどこまで？ 朱引線で確かめる」（1414px）は左右にはみ出した。font を 1000px に収まるまで縮める処理を追加（最小30）。修正後は約38px・x=62〜1010 に収まることを画素検査で確認。既存の完了済み動画には影響しない（再レンダリング時のみ有効）。
+
+## jyoya_108 Google AI レビュー対応（2026-12-04）
+
+- `ytkit.review video out/short_jyoya_108.mp4 --slug jyoya_108` で Gemini に動画レビューさせたところ「修正必要」。指摘9件のうち採用3件・不採用6件。
+- **採用1: フリップカードが字幕に隠れる（実害）**。字幕ボックスは y=1326〜1540（2行時）だが、flip_panel のカードは中央配置で下端 y=1600 まで伸びる。`assets/jyoya_108/compare.png` の内容を画像 y≤960 に圧縮し、下部約320pxを背景色のままにした（字幕に潜ってよい領域）。カードの出典フッターも y=955 に移動。`scripts/make_joya_compare.py` も同じレイアウトに更新済み。**今後フリップ画像を作るときは「内容の下端が表示y≈1300を超えない」ように設計すること**。
+- **採用2: clip4 の崩れた漢字・clip5 の不自然な僧侶構図**。`freevideo_api.py add-file` で人物なし・建物の文字が出にくい鐘クローズアップ系プロンプトに差し替えて再生成。旧版は `assets/jyoya_108/video/old/` に退避。**AI背景に人物を入れると構図破綻しやすいので、説明系Shortsでは人物なしプロンプトが安全**。
+- **不採用**: 冒頭疑問形（shorts-standard の必須構造どおり）、特定寺院と汎用映像の不一致（概要欄にAI生成と明記済み・既存作と同じ扱い）、UIセーフゾーン（字幕は下端内）。
+- 再レンダリング後の機械検証: blackdetect なし、freezedetect は 29.1〜33.8秒の約4.8秒（比較カードの静止フリップで想定内）、音量 mean -17.1dB / max -1.5dB。
+
+## 失敗の再発防止ガード（2026-12-04 整備）
+
+jyoya_108 制作で起きた失敗への恒久対策。
+
+- **長時間ジョブの監視は `scripts/watch_freevideo.py` を使う**。`freevideo_api.py add-file` が保存する `*.jobs.json`（name→prompt_id）を読んで `/history/<id>` をポーリングし、成功した mp4 を `--out` ディレクトリへ自動コピーする。既存ファイルは `old/` へ退避。使い方:
+  `python scripts/watch_freevideo.py shorts/<slug>/freevideo_video_prompts.jobs.json --out assets/<slug>/video`
+  バックグラウンド実行してログを残すこと（`> /tmp/watch.log 2>&1`）。完了通知は来ないので、ターンを終える前に `get_output` かログで確認する。
+- **フリップ画像と字幕の重なりは `bg-check` が検査する**。`scenes[].flip` の `art` 画像について、四隅の背景色と異なる最下行を「内容の下端」として表示座標系（1080x1920）に換算し、y>1300（字幕帯）に掛かれば WARN。画像自体がキャンバスより下まで伸びていても、下部が背景色だけなら潜ってよいので WARN にならない。フリップ画像を作るときは**内容を表示y≈1300より上に収める**こと。
+- **素材ファイルの誤コミットは pre-commit が止める**。`*.png/*.jpg/*.mp4/*.wav` などの新規追加（`git add -f` 含む）と `.playwright-mcp/`・`out/`・`upload/`・`secrets/` を検出したらコミットを拒否する。本当に必要なら `git commit --no-verify`。`git add -A` は未追跡の作業途中ファイルまで巻き込むので、コミットは対象ファイルを明示して add する。
+- **ffmpeg/ffprobe は PATH に無くてよい**。`scripts/make_short.py` の `ff()` が `tools/ffmpeg/bin` → 環境変数 → PATH の順に解決する。シェルから直接叩くときは `tools/ffmpeg/bin/ffmpeg.exe` を使う。
+- **ytkit review（Google AI 動画レビュー）の Chrome 起動競合は yt-shorts-kit 側で修正済み**（`connect_cdp` が15回・2秒間隔でリトライ。browser.py / studio.py 共通）。
+
+## ytkit review（Google AI 動画レビュー）の「動画が添付されていない」連発（2026-12-04）
+
+- 症状: `ytkit.review video` が「attached」「アップロード完了」まで進むのに、Gemini の返答が「動画ファイルが添付されていない」。同日に jyoya_108・mochi_choke では成功していたのに、夕方以降 ocean/mochi の再レビューで4連続失敗。
+- 切り分け: レビュー用 Chrome（`.chrome-automation-video`）を再起動しても同じ → ブラウザのハングではない。ページには「ログイン」リンクがあるが google.com/ai のテキスト応答は匿名で動く。**動画アップロードは匿名利用の回数制限に掛かった可能性が高い**（同日7本アップロード）。
+- 対処: その Chrome プロファイルで Google に一度ログインすれば再レビュー可能。ログインしない運用なら、初回レビューの指摘対応＋機械検証＋人の目視で公開判断する。
+- Chrome がハングした場合の復旧: `chrome-automation-video` を使う chrome.exe を全て kill してから review を再実行（`_ensure_chrome` が自動で再起動する）。ただし `REVIEW_VIDEO_CDP_PORT` を指定しないと毎回ランダムポートになるので、既存 Chrome に繋ぎたいときはポートを env で固定する。
+
+## 2026-12-06: 冬の入浴事故Short（solo_bath_accident）と Windows 環境の詰まりどころ
+
+- 題材: 消费者庁コラムVol.12（厚労省「人口動態統計」令和5年=2023年を基に作成）で 65歳以上の不慮の溺死及び溺水 8,270人、うち浴槽 6,541人（家や居住施設 6,073人）、交通事故死者 2,116人（全年齢）。「溺死数はヒートショック死亡数ではない」という日赤2026-11-30の注記を守り、原因は「一因と考えられています」と書いた。URL: https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20241219/ , https://www.gov-online.go.jp/article/202111/entry-9952.html , https://www.jrc.or.jp/press/2026/1130_057201.html
+- 60歳以上向けの1要素テスト: 1文を短く区切って字幕を2行以内に固定（音声・尺は不変）。レンダラの wrap は助詞の後で切るため「情報です」が「情報で/す」に割れたが、文を短くして回避した。継続率の比較は公開後。
+- fv_clips.sh は Git Bash から実行する。PATH に .venv/Scripts を先頭に加えないと WindowsApps/python のスタブが応答して「Python DONE」だけ出て clip が1本もできない。export PATH=/e/rekishikaisetu-honnoji/.venv/Scripts:$PATH を先に置く。初回 attempt timeout が出ても ComfyUI のキューでは実行が続き、自動リトライで同じ clip が二重に走ることがある（完了は log の ALL OK と mp4 の数で確認）。
+- solo_ship.py は ffprobe を PATH から探す。サーバー再起動で PATH が消えると FileNotFoundError になるため、$env:PATH="$PWD/tools/ffmpeg/bin;$env:PATH" を付けて実行する。
+- 手元ASR (asr_kotoba.py) は .venv に torch/transformers/soundfile が無い。システム Python312 は soundfile のみ。FreeVideo の envs/unified は torch/transformers を持つので、そこに python -m pip install soundfile して実行した。ASR は 8,270→827 のように数字を落とすことがあるが、kana ファイルが正しければ読みの根拠は kana を優先する。末尾0.43秒の余尾に「ごめん」と幻覚が出ることがある。
+- 動画レビュー (script_review_video.py) は .venv に playwright が無いためシステム Python312 を使う。CDP はランダムポートだと既存プロファイルの Chrome に吸われて ECONNREFUSED になる。起動済みレビュー Chrome のポート（Get-CimInstance Win32_Process で --remote-debugging-port= を確認、今回は 65187）を REVIEW_VIDEO_CDP_PORT で明示する。
+- make_short2.py に opt-in の end_summary を追加した（既定false、他動画に影響なし）。spec に end_summary: true を入れると、無関係な本編誘導や登録誘導を出さず、結論カードだけで終わる。Google AI レビューの「43_bukka の管理ID露出」「無関係な本編への誘導」はこれで解消。
+- 最終レビューで残ったのは背景の不一致（clip2 が屋外の水面、clip4 がシャワー）とスマホ実機UIの要確認のみ。事実・数字・字幕・CTA・冒頭フックは指摘なし。背景の差し替えには再生成（1本約9分）が必要。
+- 確認した範囲: 一次資料の原文、全5クリップの目視、動画のデコード、音量(-14.4 LUFS/-1.4 dBTP)、無音・静止検出、kana全文、ASR、Google AI レビュー反復。未確認: 通し視聴、全編の実聴、スマホ実機UI、公開後の視聴品質。
+- YouTube Studio の提案タブ由来の「65歳以上が視聴回数の約26%」は、このリポジトリには記録がない（台帳にタイトル欄は無く、年齢データも無い）。最適化の根拠にする前に Studio の「視聴者」タブで読み直すこと。- 2026-12-06のアップ時に、概要欄へ無関係な長尺（43_bukka＝物価）のリンクが入る問題も見つけた。生成specで `long_id=''` にし、アップ後の `description.txt` とYouTube説明欄をAPIで差し替えて削除した。StudioのAI注記は、ログイン中のChromeが別チャンネル(UCVaaGEdA388lGHitFY9PNSw)だったため画面確認ができず、`videos().update` で `containsSyntheticMedia=True` を設定するにとどめた（APIの読み戻しには出ないため、正しいチャンネルのStudioで要確認）。
+
+- 公開結果(2026-12-06 20:05確認): short_solo_bath_accident = rL4KJYDg5v0 は public、予約None、再生0・コメント0。check_published.py は台帳キー `short_solo_bath_accident`（`solo_bath_accident` ではない）で実行する。Ask Studio は CDP 9333 のChromeが無く ECONNREFUSED で取得不可（年齢・継続率は未取得）。StudioのAI注記も別チャンネルログインで画面確認不可。X紹介投稿も @kuraberu_biyori でログイン中のため未実施。
+

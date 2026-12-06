@@ -1,0 +1,103 @@
+{
+ "title": "日比谷は昔、開けた海だった？ いいえ、海苔を育てる浅い入り江でした",
+ "hook": "日比谷は昔、開けた海だった？ いいえ、海苔を育てる浅い入り江でした。",
+ "notes": "・国立国会図書館「錦絵と写真でめぐる日本の名所・日比谷」: 日比谷はもともと東京湾の入江で海苔養殖の中心。天正18年（1590年）徳川家康江戸入府後に埋め立てられ諸大名の屋敷地となった。地名は海苔養殖用の「ひび（篠竹や木を海中にさしたもの）」に由来する。\n・東京都都市整備局「江戸の広がり」（東京の成り立ち資料）: 旧平川河口部に日比谷入江、その東に江戸前島（現在の銀座から日本橋）、東側に江戸湊が位置。慶長8年（1603年）に日比谷入江が埋め立てられ市街地が拡大した。",
+ "refs": [
+  "国立国会図書館「錦絵と写真でめぐる日本の名所・日比谷」: 日比谷はもともと東京湾の入江で海苔養殖の中心。天正18年（1590年）徳川家康江戸入府後に埋め立てられ諸大名の屋敷地となった。地名は海苔養殖用の「ひび（篠竹や木を海中にさしたもの）」に由来する。 — https://www.ndl.go.jp/landmarks/sights/hibiya",
+  "東京都都市整備局「江戸の広がり」（東京の成り立ち資料）: 旧平川河口部に日比谷入江、その東に江戸前島（現在の銀座から日本橋）、東側に江戸湊が位置。慶長8年（1603年）に日比谷入江が埋め立てられ市街地が拡大した。 — https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_keikaku_chousa_singikai_pdf_tokyotoshizukuri_0_01"
+ ],
+ "pron": "shorts/hibiya_irie/pron.json",
+ "art": "assets/hibiya_irie/art.png",
+ "scenes": [
+  {
+   "text": "日比谷は、昔、開けた海だった？",
+   "big": "日比谷は昔、開けた海だった？",
+   "sub": "",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip1.mp4",
+   "claim_ids": [
+    "c_ndl",
+    "c_tokyo"
+   ],
+   "src_small": "出典: 国立国会図書館・東京都都市整備局"
+  },
+  {
+   "text": "いいえ、海苔を育てる浅い入り江、「日比谷入江」でした",
+   "big": "海苔を育てる浅い入江",
+   "sub": "「日比谷入江」",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip2.mp4",
+   "claim_ids": [
+    "c_ndl"
+   ],
+   "src_small": "出典: 国立国会図書館「日比谷」"
+  },
+  {
+   "text": "地名の由来は「ひび」。海にさした竹や木のことで、海苔を育てる目印でした",
+   "big": "地名は「ひび」が由来",
+   "sub": "海にさした竹や木",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip3.mp4",
+   "claim_ids": [
+    "c_ndl"
+   ],
+   "src_small": "出典: 国立国会図書館「日比谷」"
+  },
+  {
+   "text": "その東には、今の銀座から日本橋にあたる「江戸前島」という砂州がありました",
+   "big": "東の「江戸前島」",
+   "sub": "今の銀座〜日本橋",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip4.mp4",
+   "claim_ids": [
+    "c_tokyo"
+   ],
+   "src_small": "出典: 東京都都市整備局「江戸の広がり」"
+  },
+  {
+   "text": "徳川家康の江戸入府のあと、1603年に日比谷入江の埋め立てが行われ、大名屋敷になりました",
+   "big": "家康入府後に埋め立て",
+   "sub": "大名屋敷へ",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip5.mp4",
+   "claim_ids": [
+    "c_ndl",
+    "c_tokyo"
+   ],
+   "src_small": "出典: 東京都都市整備局「江戸の広がり」"
+  },
+  {
+   "text": "海から入江、そして大名屋敷、ビジネス街へ。日比谷は海苔を育てる浅い入り江だったのです",
+   "big": "海苔を育てる浅い入江だった",
+   "sub": "今はビジネス街",
+   "art": "assets/hibiya_irie/art.png",
+   "vid": "assets/hibiya_irie/video/clip6.mp4",
+   "claim_ids": [
+    "c_ndl"
+   ],
+   "src_small": "出典: 国立国会図書館・東京都都市整備局"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_ndl",
+   "statement": "国立国会図書館「錦絵と写真でめぐる日本の名所・日比谷」: 日比谷はもともと東京湾の入江で海苔養殖の中心。天正18年（1590年）徳川家康江戸入府後に埋め立てられ諸大名の屋敷地となった。地名は海苔養殖用の「ひび（篠竹や木を海中にさしたもの）」に由来する。",
+   "source_type": "primary",
+   "source_url": "https://www.ndl.go.jp/landmarks/sights/hibiya",
+   "evidence_note": "国立国会図書館の電子展示会ページを直接確認（2026-12-05）。上記記述を原文で確認済み。"
+  },
+  {
+   "id": "c_tokyo",
+   "statement": "東京都都市整備局「江戸の広がり」（東京の成り立ち資料）: 旧平川河口部に日比谷入江、その東に江戸前島（現在の銀座から日本橋）、東側に江戸湊が位置。慶長8年（1603年）に日比谷入江が埋め立てられ市街地が拡大した。",
+   "source_type": "primary",
+   "source_url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_keikaku_chousa_singikai_pdf_tokyotoshizukuri_0_01",
+   "evidence_note": "東京都都市整備局のPDFを直接取得し本文抽出で確認（2026-12-05）。「慶長8（1603）年、日比谷入江が埋め立てられ、市街地が拡大しました」と明記。"
+  }
+ ],
+ "needs_research": [],
+ "long_id": "OrGGevmW-tU",
+ "long_title": "東京の日比谷は、昔は海だった？ 日比谷入江と埋め立ての歴史",
+ "credit": "背景: AI生成動画（FreeVideo）。出典: 国立国会図書館・東京都都市整備局。"
+}

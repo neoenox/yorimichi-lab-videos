@@ -126,6 +126,10 @@ def draw_scene(im, sc, spec, a):
         d.text((60, 300), sc['src_small'], font=font(26), fill=DIM + (A,))
     col = COLS.get(sc.get('col', 'gold'), GOLD)
     if sc.get('end'):
+        if spec.get('end_summary'):
+            # opt-in: 本編誘導・チャンネル名を出さず、結論の一文だけで終わる
+            panel(d, (60, 470, 1020, 470), '結論', spec.get('answer') or spec['title'], 52, hi=True, alpha=A)
+            return
         if spec.get('platform') == 'tiktok':
             draw_tiktok_end(d, spec, A)
             return
