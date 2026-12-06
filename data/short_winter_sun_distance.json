@@ -16,6 +16,7 @@
    "big": "冬に太陽へ近づくのに",
    "sub": "寒いのはなぜ？",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip1.mp4",
    "claim_ids": [
     "c3"
    ]
@@ -25,6 +26,7 @@
    "big": "季節は地軸の傾きで",
    "sub": "決まります。",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip2.mp4",
    "claim_ids": [
     "c3"
    ]
@@ -34,6 +36,7 @@
    "big": "1月に太陽へ最接近",
    "sub": "7月に最遠",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip3.mp4",
    "claim_ids": [
     "c1"
    ]
@@ -43,6 +46,7 @@
    "big": "距離の差は僅か",
    "sub": "日光量は約7%変動",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip4.mp4",
    "claim_ids": [
     "c2"
    ]
@@ -52,6 +56,7 @@
    "big": "原因は地軸の傾き",
    "sub": "約23.4度",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip5.mp4",
    "claim_ids": [
     "c3"
    ]
@@ -61,6 +66,7 @@
    "big": "6月に日射量最多",
    "sub": "12月に最少",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip1.mp4",
    "claim_ids": [
     "c4"
    ]
@@ -70,6 +76,7 @@
    "big": "冬でも寒い理由",
    "sub": "地軸の傾き",
    "art": "assets/winter_sun_distance/art.png",
+   "vid": "assets/winter_sun_distance/fv/clip2.mp4",
    "claim_ids": [
     "c3"
    ]
