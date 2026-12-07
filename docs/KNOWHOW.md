@@ -7,6 +7,7 @@
 寿司長尺（private）の公開前レビュー：主張ごとの根拠と未確認範囲、公開保留の判断（2026-12-03）は [`themes/20270224_sushi/08_fact_check.md`](themes/20270224_sushi/08_fact_check.md)。
 2026-12-07 に Ask Studio へ戦略を聞き、Studio画面確認値とAI回答を分離して戦略文書へ反映した経緯は [`CHANNEL_STRATEGY_20261207.md`](CHANNEL_STRATEGY_20261207.md)。入力プロンプトは [`research/20261207_ask_studio_strategy_prompt.md`](research/20261207_ask_studio_strategy_prompt.md)。
 2026-12-07 の新規 Shorts 4本（fuji / everest / winter / longest_river）のレンダリング、尺の実測と短縮、pre-commit の `claim_ids` 必須、freevideo の所要時間、実フレーム・音声の確認手順、MBS 出典のアーカイブ照合は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: 新規 Shorts 4本のレンダリングと実フレーム確認」節。
+2026-12-07 に APIクォータ(429)とトークン失効で API 投稿が不可になり、Chrome/CDP 9333 の Studio 画面から4本を投稿・字幕・予約した手順（contenteditable への type、日付ピッカー、字幕の file chooser、空字幕ワーニングの再試行）と4本のID・予約は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: APIを使わずStudioから4本を投稿・字幕・予約」節。
 result.json と data/short_*.json は別ゲートで、data spec を外せば CI を通せる実測（2026-12-03、PR #41）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 オープンPRが既に main に反映済みか見分ける方法と、git show の出力切り詰めで知見を消しかけた件（2026-12-03、PR #37）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 古い PR ブランチを force push なしで修復した手順と、CI の paths 触发・pre-commit の誤検知・worktree の git 管理外アセット（2026-12-03、PR #30）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「古い PR ブランチの修復」節。

@@ -23,7 +23,7 @@
 | 16 | `yt_api` の importlib 迂回を残り4本も sys.path 方式に統一 + entropy_check に WARN 追加 | done (2026-12-03) | B7 |
 | 17 | `check_ledger.py` 新設（台帳の offline + `--api` 全件突合）。初回実行で BUG-7 を検出 | done (2026-12-03) | B7 |
 | 18 | BUG-7 の台帳データ修正: islands/moon は replace 記録と一致する新IDに、lightning はオーナー判断で fv2 版に修正。`check_ledger --api` 全件問題なし | done (2026-12-03) | — |
-| 19 | `vp.py` のテスト穴: `tests/` に spec→still の軽量テストを追加（vp.py は60日で13回変更のホットスポットだが pytest 対象のテストなし） | pending | — |
+| 19 | `vp.py` のテスト穴: `tests/` に spec→still の軽量テストを追加（vp.py は60日で13回変更のホットスポットだが pytest 対象のテストなし） | deferred | 2026-12-07: オーナー優先度が低いため保留。vp.py は長尺描画のホットスポットで、spec->still の軽量テストを tests/ に追加する。 |
 | 20 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*・_chain_* 等約20本）の棚卸し | done (2026-12-03): 全件が 2026-10-21〜11-04 の日付つき一回限りで、対象作業は台帳・マーカー（short_cta_done.json 等）と整合。再実行しない。凍結済み | — |
 | 21 | detour-lab `build_dark_sky.py` の確認 | done (2026-12-03): 別リポジトリで shorts_pipeline 移行済み・entropy phase3 成果物コミット済み。対象外 | — |
 
