@@ -14,7 +14,6 @@
   {
    "text": "冬に太陽へ近づくのに寒い？なぜ？",
    "big": "冬に太陽へ近づくのに",
-   "sub": "寒いのはなぜ？",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip1.mp4",
    "claim_ids": [
@@ -24,7 +23,6 @@
   {
    "text": "季節は地軸の傾きで決まります。",
    "big": "季節は地軸の傾きで",
-   "sub": "決まります。",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip2.mp4",
    "claim_ids": [
@@ -34,7 +32,6 @@
   {
    "text": "地球は1月に太陽へ最も近づき、7月に最も遠ざかります。",
    "big": "1月に太陽へ最接近",
-   "sub": "7月に最遠",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip3.mp4",
    "claim_ids": [
@@ -44,7 +41,6 @@
   {
    "text": "しかし距離による温度差は僅かで、年間の日光量変動は約7%しかありません。",
    "big": "距離の差は僅か",
-   "sub": "日光量は約7%変動",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip4.mp4",
    "claim_ids": [
@@ -54,7 +50,6 @@
   {
    "text": "季節の本当の原因は、地軸が公転面に対して約23.4度傾いていることです。",
    "big": "原因は地軸の傾き",
-   "sub": "約23.4度",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip5.mp4",
    "claim_ids": [
@@ -64,7 +59,6 @@
   {
    "text": "北半球では6月に日射量が最も多く、12月に最も少なくなります。",
    "big": "6月に日射量最多",
-   "sub": "12月に最少",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip1.mp4",
    "claim_ids": [
@@ -74,7 +68,6 @@
   {
    "text": "だから日本は、太陽に近づく冬でも寒いのです。これが季節の仕組みです。",
    "big": "冬でも寒い理由",
-   "sub": "地軸の傾き",
    "art": "assets/winter_sun_distance/art.png",
    "vid": "assets/winter_sun_distance/fv/clip2.mp4",
    "claim_ids": [

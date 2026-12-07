@@ -12,7 +12,6 @@
   {
    "text": "富士山の高さは？3776.12m。",
    "big": "富士山の高さは？",
-   "sub": "3776.12m",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip1.mp4",
    "claim_ids": [
@@ -22,7 +21,6 @@
   {
    "text": "山体の最高地点は3776.12メートルです。",
    "big": "山体の最高地点",
-   "sub": "3776.12m",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip2.mp4",
    "claim_ids": [
@@ -32,7 +30,6 @@
   {
    "text": "三角点3775.56m。最高地点は北12mの岩の頂上です。",
    "big": "三角点3775.56m",
-   "sub": "最高点は北12mの岩",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip3.mp4",
    "claim_ids": [
@@ -42,7 +39,6 @@
   {
    "text": "日本最高峰の独立峰で、山梨と静岡にまたがります。",
    "big": "日本最高峰の独立峰",
-   "sub": "山梨・静岡にまたがる",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip4.mp4",
    "claim_ids": [
@@ -52,7 +48,6 @@
   {
    "text": "測量方法で3775.56mと3776.12mの両方が報告されます。",
    "big": "測量で値が違う",
-   "sub": "値が異なる",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip1.mp4",
    "claim_ids": [
@@ -62,7 +57,6 @@
   {
    "text": "山体最高地点は3776.12メートルです。",
    "big": "山体最高地点",
-   "sub": "3776.12m",
    "art": "assets/fuji_height/art.png",
    "vid": "assets/fuji/fv/clip2.mp4",
    "claim_ids": [
