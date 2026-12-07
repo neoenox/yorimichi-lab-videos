@@ -1,0 +1,84 @@
+{
+ "title": "月は自転しているのに、なぜ同じ面しか見えない？",
+ "hook": "月は自転しているのに、なぜ同じ面？答えは公転と自転が同じ速さだからです。",
+ "notes": "・月は地球の周りを公転するのと同じ速さで自転しており（同期回転）、同じ半球が常に地球を向いている。\n・月は約27日で地球を一周し、同じ時間で1回自転する。\n・地球も動くため、地球から見た月の周期は約29日に見える。\n・地球から見えない側をダークサイドと呼ぶのは誤解を招く。太陽光の当たり方は軌道上で変わる。",
+ "refs": [
+  "月は地球の周りを公転するのと同じ速さで自転しており（同期回転）、同じ半球が常に地球を向いている。 — https://science.nasa.gov/moon/facts/",
+  "月は約27日で地球を一周し、同じ時間で1回自転する。 — https://science.nasa.gov/moon/facts/",
+  "地球も動くため、地球から見た月の周期は約29日に見える。 — https://science.nasa.gov/moon/facts/",
+  "地球から見えない側をダークサイドと呼ぶのは誤解を招く。太陽光の当たり方は軌道上で変わる。 — https://science.nasa.gov/moon/facts/"
+ ],
+ "pron": "shorts/moon_synchronous/pron.json",
+ "art": "assets/moon_synchronous/art.png",
+ "scenes": [
+  {
+   "text": "月は自転してるのに同じ面？同期回転。",
+   "big": "月は自転してるのに",
+   "sub": "同じ面？同期回転",
+   "art": "assets/moon_synchronous/art.png"
+  },
+  {
+   "text": "月は約27日で地球を一周し、同じ時間で1回自転します。",
+   "big": "約27日で一周",
+   "sub": "同じ時間で自転",
+   "art": "assets/moon_synchronous/art.png"
+  },
+  {
+   "text": "つまり公転と自転がぴったり一致して、同じ半球が地球を向きます。",
+   "big": "公転と自転が一致",
+   "sub": "同じ半球が向く",
+   "art": "assets/moon_synchronous/art.png"
+  },
+  {
+   "text": "地球も動くので、地球から見た月の周期は約29日になります。",
+   "big": "地球から見ると",
+   "sub": "約29日",
+   "art": "assets/moon_synchronous/art.png"
+  },
+  {
+   "text": "見えない側をダークサイドと呼ぶのは誤解です。太陽光は当たります。",
+   "big": "ダークサイドは誤解",
+   "sub": "裏側も日が当たる",
+   "art": "assets/moon_synchronous/art.png"
+  },
+  {
+   "text": "同じ面なのは、月が私たちと同じ速さで回っているからです。",
+   "big": "同じ速さで回る",
+   "sub": "だから同じ面",
+   "art": "assets/moon_synchronous/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c1",
+   "statement": "月は地球の周りを公転するのと同じ速さで自転しており（同期回転）、同じ半球が常に地球を向いている。",
+   "source_type": "primary",
+   "source_url": "https://science.nasa.gov/moon/facts/",
+   "evidence_note": "2026-12-07にNASA Science「Moon Facts」を取得し、『The Moon is rotating at the same rate that it revolves around Earth (called synchronous rotation), so the same hemisphere faces Earth all the time.』という原文を直接確認した。"
+  },
+  {
+   "id": "c2",
+   "statement": "月は約27日で地球を一周し、同じ時間で1回自転する。",
+   "source_type": "primary",
+   "source_url": "https://science.nasa.gov/moon/facts/",
+   "evidence_note": "同ページの『The Moon makes a complete orbit around Earth in 27 Earth days and rotates or spins at that same rate, or in that same amount of time.』を直接確認した。"
+  },
+  {
+   "id": "c3",
+   "statement": "地球も動くため、地球から見た月の周期は約29日に見える。",
+   "source_type": "primary",
+   "source_url": "https://science.nasa.gov/moon/facts/",
+   "evidence_note": "同ページの『Because Earth is moving as well ... from our perspective, the Moon appears to orbit us every 29 days.』を直接確認した。"
+  },
+  {
+   "id": "c4",
+   "statement": "地球から見えない側をダークサイドと呼ぶのは誤解を招く。太陽光の当たり方は軌道上で変わる。",
+   "source_type": "primary",
+   "source_url": "https://science.nasa.gov/moon/facts/",
+   "evidence_note": "同ページの『Some people call the far side – the hemisphere we never see from Earth – the \"dark side\", but that's misleading. As the Moon orbits Earth, different parts are in sunlight or darkness at different times.』を直接確認した。"
+  }
+ ],
+ "needs_research": []
+}
