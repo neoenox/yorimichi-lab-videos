@@ -15,7 +15,6 @@
   {
    "text": "エベレストの高さは？8848.86m。",
    "big": "エベレストの高さは？",
-   "sub": "8848.86m",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip1.mp4",
    "claim_ids": [
@@ -25,7 +24,6 @@
   {
    "text": "2020年、中国とネパールが合同で8848.86メートルと発表しました。",
    "big": "2020年合同測量",
-   "sub": "8848.86m",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip2.mp4",
    "claim_ids": [
@@ -35,7 +33,6 @@
   {
    "text": "長年の標高は8848メートルでした。",
    "big": "長年の標高",
-   "sub": "8848m",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip3.mp4",
    "claim_ids": [
@@ -45,7 +42,6 @@
   {
    "text": "1999年はGPSで8850メートル、2005年は岩石部分8844.43メートルでした。",
    "big": "測量で値が違う",
-   "sub": "8850m/8844m",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip4.mp4",
    "claim_ids": [
@@ -56,7 +52,6 @@
   {
    "text": "氷雪の厚みや地殻変動で標高は変わります。",
    "big": "氷雪と地殻変動",
-   "sub": "値が変動",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip1.mp4",
    "claim_ids": [
@@ -66,7 +61,6 @@
   {
    "text": "最新の公式標高は、8848.86メートルです。",
    "big": "最新標高",
-   "sub": "8848.86m",
    "art": "assets/everest_height/art.png",
    "vid": "assets/everest_height/fv/clip2.mp4",
    "claim_ids": [
