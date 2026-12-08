@@ -1,12 +1,17 @@
 # ノウハウの入口（まずこれを読む）
 
-更新日: 2026-12-07（追記あり・戦略文書追加）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
+更新日: 2026-12-09（戦略文書追加・ask_studio.py の照合修正）。**制作で分かったことは必ず git に残す**（AGENTS.md）。この文書は「どこに何が書いてあるか」の索引。
 
 **新しいスクリプト・パイプライン・spec 生成を書く前に [`AUTHORITATIVE_IMPLEMENTATIONS.md`](AUTHORITATIVE_IMPLEMENTATIONS.md)（標準実装の権威表）を引く。** エントロピー統治の進捗・凍結一覧・未決事項は [`entropy/`](entropy/PROGRESS.md)（PROGRESS.md・TASKS.md・SURVEY・ADR・frozen_scripts.txt）。機械ゲートは `scripts/entropy_check.py`（CI: `entropy-check.yml`、pre-commit にも組込済み）。
 
 寿司長尺（private）の公開前レビュー：主張ごとの根拠と未確認範囲、公開保留の判断（2026-12-03）は [`themes/20270224_sushi/08_fact_check.md`](themes/20270224_sushi/08_fact_check.md)。
 2026-12-07 に Ask Studio へ戦略を聞き、Studio画面確認値とAI回答を分離して戦略文書へ反映した経緯は [`CHANNEL_STRATEGY_20261207.md`](CHANNEL_STRATEGY_20261207.md)。入力プロンプトは [`research/20261207_ask_studio_strategy_prompt.md`](research/20261207_ask_studio_strategy_prompt.md)。
+2026-12-09 の戦略更新は [`CHANNEL_STRATEGY_20261209.md`](CHANNEL_STRATEGY_20261209.md)。画面確認値（4.2万回・132.2時間・登録65）と Ask Studio 回答（継続率・流入元）を分離し、**流入元が画面カード（検索54%）とAI回答（ショートフィード93.75%）で食い違う**点を未解決として記録した。のちに詳細モードのトラフィック ソース表（ショート フィード 40,213＝93.8% / 検索 1,813＝4.2%）で**AIの数字が正しい**と確定した。プロンプトは [`research/20261209_ask_studio_strategy_prompt.md`](research/20261209_ask_studio_strategy_prompt.md)。`scripts/ask_studio.py` は複数行の質問で本文照合に失敗していたため、空白正規化して照合するよう修正（Playwright は 1.65.3 へ更新。1.58 は Chrome 158 の `Browser.setDownloadBehavior` 変更で `connect_over_cdp` が失敗する）。**1.65.3 でも Chrome 158 では同じエラーになるため、`ask_studio.py` は `launch_persistent_context` に自動で切り替える**（CDP 用 Chrome は閉じておく）。
+計測台帳の作り方と10分ルーティンは [`SHORT_METRICS_LEDGER.md`](SHORT_METRICS_LEDGER.md)（`scripts/yt_api.py stats --csv data/short_ledger.csv` → `due48` → `audit`。手入力列は video_id で引き継ぐ。アップロード プレイリストの重複は video_id で除去）。台帳に `publishAt` が無いのに公開済みだった2本（`short_jyoya_108` 272回・`shitsugyoritsu_2026_10` 126回）をこの作業で修正した。
+非公開77本の分類（予約済み12 / 未公開40 / 台帳に無い9 / 旧版7 / superseded 5 / 公開後に非公開化4）と、12/12 に3本・うち2本が 00:00 予約という枠外の実例は [`PRIVATE_VIDEO_AUDIT_20261209.md`](PRIVATE_VIDEO_AUDIT_20261209.md)。
+12/15〜12/21 の題材14本（江戸4 / 統計3 / お金3 / 天文2 / 地理2、冒頭数字つき、一次資料の当たり）は [`TOPICS_20261215.md`](TOPICS_20261215.md)。数字の確認済み・未確認を列で分けてある。
 2026-12-07 の新規 Shorts 4本（fuji / everest / winter / longest_river）のレンダリング、尺の実測と短縮、pre-commit の `claim_ids` 必須、freevideo の所要時間、実フレーム・音声の確認手順、MBS 出典のアーカイブ照合は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: 新規 Shorts 4本のレンダリングと実フレーム確認」節。
+2026-12-07 に APIクォータ(429)とトークン失効で API 投稿が不可になり、Chrome/CDP 9333 の Studio 画面から4本を投稿・字幕・予約した手順（contenteditable への type、日付ピッカー、字幕の file chooser、空字幕ワーニングの再試行）と4本のID・予約は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: APIを使わずStudioから4本を投稿・字幕・予約」節。
 result.json と data/short_*.json は別ゲートで、data spec を外せば CI を通せる実測（2026-12-03、PR #41）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 オープンPRが既に main に反映済みか見分ける方法と、git show の出力切り詰めで知見を消しかけた件（2026-12-03、PR #37）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の同名節。
 古い PR ブランチを force push なしで修復した手順と、CI の paths 触发・pre-commit の誤検知・worktree の git 管理外アセット（2026-12-03、PR #30）は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「古い PR ブランチの修復」節。

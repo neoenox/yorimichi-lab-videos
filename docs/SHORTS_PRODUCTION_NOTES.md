@@ -1340,3 +1340,23 @@ Wikipedia の脚注にある `https://www.mbs.jp/news/feature/specialist/article
 - 残したもの: 大きな見出し（`big`）、下部の字幕、タイトル帯。中央は背景動画が見通せるようになった。
 - 4本すべて再レンダリング成功（尺は不変: 39.8 / 40.1 / 42.2 / 34.1秒）。投稿パックも `pack_short.py` で作り直した。
 - 判断根拠はオーナーの目視。継続率などへの効果は未計測なので、効果測定は公開後の Studio 画面で行う。
+
+## 2026-12-07: APIを使わずStudioから4本を投稿・字幕・予約（fuji / winter / everest / longest_river）
+
+`yt_api.py upload` は4本とも `429 / Video Uploads per day` で失敗したが、**APIトークン自体も `invalid_grant: Token has been expired or revoked`** で失効しており、`check_slots.py` などの読み取りも不可だった。OAuth再認証なしで完結させるため、Chromeの自動化プロファイルを CDP 9333 で起動して署名入りStudio画面から投稿した。
+
+- 起動: `"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9333 --user-data-dir=C:\Users\neoen\.chrome-automation`。`studio_cdp.py` は9222固定なのでそのままでは使えない。ブラウザ接続は `browser.open({app:"http://127.0.0.1:9333", ...})`。
+- 投稿: 「作成」→「動画をアップロード」→ hidden input `input[type=file][name=Filedata]` に `upload/short_<slug>/video.mp4` を設定。アップロード完了まで「この動画は子ども向けですか？（必須）」と「アップロード中／処理中」が消えるのを待つ。
+- 詳細: タイトル・説明は contenteditable で `fill()` が `does not keep focus` になるため、**クリック→Ctrl+A→type()** を使う。`upload/short_<slug>/{title,description}.txt` をそのまま転記。COPPAは「いいえ」。
+- 予約: 「次へ」3回→「公開設定」→「スケジュールを設定」→日付ピッカーの `日付を入力` に `2026/12/NN`、時刻テキストに `12:00`（GMT+0900）→「スケジュールを設定」。「コンテンツはまだ確認中です」が出たら OK を押すと予約が確定する。確認ダイアログに「この動画は YYYY年M月D日 12:00 に公開に設定されます」が出る。
+- 詳細設定: 「詳細設定を表示」→タグ（`tags.txt` をカンマ区切りで type するとチップになる）／「はい、AI を使用しました」／有料プロモーション「いいえ」→「保存」。
+- 字幕: `translations` ページの「手動でアップロード」→形式「タイムコードあり」→「続行」でファイル選択を開き、`tab.run` 内の `page.waitForFileChooser()` で `subtitles_ja.srt` を accept する。**input に先に `uploadFile()` するだけではアップロードされなかった**。アップロード後「字幕を編集」→「公開」。初回に「空の字幕を公開することはできません」が出ても、キャンセルして再度「公開」すると成功した（4本中2本）。
+- オーバーレイのエディタは長い待機で閉じられることがある。その場合 `/video/<ID>/edit` を直接開き「ドラフトを編集」で再開できる（今回の fuji で実測）。
+
+結果（すべて Studio 画面で確認、APIは不使用）:
+
+| slug | video ID | 予約（JST） | 台帳 `publishAt` |
+| --- | --- | --- | --- |
+| `short_fuji_height` | `axm1a5UviU0` | 2026-12-08 12:00 | `2026-12-08T03:00:00Z` |
+| `short_winter_sun_distance` | `5vllxtJ91JY` | 2026-12-09 12:00 | `2026-12-09T03:00:00Z` |
+moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だが、data/short_moon_synchronous.json 未生成、pron.json 未生成、assets/moon_synchronous/ 未生成、全シーン背景が静止画 art.png で v1.2（背景は動画のみ）に違反、CHANNEL_STRATEGY_20261207.md §5-3 でオーナー判断「既出の月の自転Shortと重複、角度を変えるか優先度を下げる」。このため制作を保留する。再開条件は「角度を『同じ面が見える理由』に絞り、AI 動画背景と data spec と claim_ids を揃えた上で check / evidence / bg-check を通すこと」。

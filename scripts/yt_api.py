@@ -7,6 +7,8 @@
   python scripts/yt_api.py schedule <動画ID> "2026-10-23 19:00"   # 公開予約（日本時間。許可を得てから）
   python scripts/yt_api.py delete-superseded    # 作り直しで不要になった旧版（非公開のものだけ）を削除
   python scripts/yt_api.py list                 # チャンネルの動画と公開状態
+  python scripts/yt_api.py stats --csv data/short_ledger.csv   # 計測台帳 CSV を更新（手入力列は保持）
+  python scripts/yt_api.py due48                # 48時間の継続率を記入する時期に来た動画を列挙
 
 方針: このスクリプトは公開しない（privacyStatus は常に private）。公開は人が Studio で行う。
 認証情報は secrets/（git管理外）。アップロード済みは data/youtube_ids.json に記録し、二重投稿を防ぐ。
@@ -90,7 +92,7 @@ def save_ids_atomic(ids):
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode='w', encoding='utf8', dir=IDS.parent,
+            mode='w', encoding='utf8', newline='\n', dir=IDS.parent,
             prefix=IDS.name + '.', suffix='.tmp', delete=False
         ) as temp:
             temp_name = temp.name
@@ -278,8 +280,64 @@ def cmd_list():
         print(v['id'], v['status']['privacyStatus'], v['snippet']['title'])
 
 
-def cmd_stats():
-    """全動画の公開予約日時(日本時間)・再生数・高評価・長さを、公開日順に表示する。"""
+MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'headline_num', 'note')
+
+
+def _duration_sec(iso):
+    """PT41S / PT1M7S → 秒。"""
+    import re
+    m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$', iso or '')
+    if not m:
+        return ''
+    h, mi, s = (float(x) if x else 0 for x in m.groups())
+    return int(round(h * 3600 + mi * 60 + s))
+
+
+def write_ledger_csv(rows, path):
+    """計測台帳 CSV を書く。手入力の列（MANUAL_COLS）は video_id で引き継ぐ。"""
+    import csv, datetime
+    path = Path(path)
+    manual = {}
+    prev = {}
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                vid = r.get('video_id')
+                if vid:
+                    manual[vid] = {c: r.get(c, '') for c in MANUAL_COLS}
+                    prev[vid] = r
+    ids = load_ids()
+    slug = {}
+    for k, rec in ids.items():
+        slug.setdefault(rec.get('video_id'), k)
+    cols = ['slug', 'video_id', 'published_jst', 'privacy', 'duration_sec', 'views',
+            'likes', 'title', *MANUAL_COLS, 'measured_at']
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    kept = 0
+    with path.open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in sorted(rows, key=lambda z: z['published']):
+            m = manual.get(r['id'], {})
+            kept += sum(1 for c in MANUAL_COLS if m.get(c))
+            new = {'slug': slug.get(r['id'], ''), 'video_id': r['id'],
+                   'published_jst': r['published'], 'privacy': r['privacy'],
+                   'duration_sec': _duration_sec(r['duration']), 'views': r['views'],
+                   'likes': r['likes'], 'title': r['title'],
+                   **{c: m.get(c, '') for c in MANUAL_COLS}}
+            old = prev.get(r['id']) or {}
+            same = all(str(old.get(c, '')) == str(new[c]) for c in new if c != 'slug')
+            new['measured_at'] = (old.get('measured_at') or now) if same else now
+            w.writerow(new)
+    print(f'台帳を書きました: {path}（{len(rows)}本 / 手入力の値を{kept}件引き継ぎ）')
+
+
+def cmd_stats(csv_path=None):
+    """全動画の公開予約日時(日本時間)・再生数・高評価・長さを、公開日順に表示する。
+
+    `--csv <path>` を付けると計測台帳 CSV も書く（retention_48h など手入力の列は保持）。
+    """
     import datetime
     yt = service()
     up = yt.channels().list(part='contentDetails', mine=True).execute()['items'][0]['contentDetails']['relatedPlaylists']['uploads']
@@ -288,14 +346,111 @@ def cmd_stats():
         r = yt.playlistItems().list(part='contentDetails', playlistId=up, maxResults=50, pageToken=tok).execute()
         ids += [i['contentDetails']['videoId'] for i in r['items']]; tok = r.get('nextPageToken')
         if not tok: break
+    ids = list(dict.fromkeys(ids))  # アップロード プレイリストに同じ動画が重複して入ることがある
     rows = []
     for k in range(0, len(ids), 50):
         for v in yt.videos().list(part='snippet,status,statistics,contentDetails', id=','.join(ids[k:k + 50])).execute()['items']:
             t = v['status'].get('publishAt') or v['snippet']['publishedAt']
             jst = datetime.datetime.strptime(t[:16], '%Y-%m-%dT%H:%M') + datetime.timedelta(hours=9)
             st = v.get('statistics', {})
-            rows.append((jst.strftime('%Y-%m-%d %H:%M'), v['status']['privacyStatus'], st.get('viewCount', '-'), st.get('likeCount', '-'), v['contentDetails']['duration'], v['id'], v['snippet']['title']))
-    for r in sorted(rows): print(*r, sep=' | ')
+            rows.append(dict(published=jst.strftime('%Y-%m-%d %H:%M'), privacy=v['status']['privacyStatus'],
+                             views=st.get('viewCount', '-'), likes=st.get('likeCount', '-'),
+                             duration=v['contentDetails']['duration'], id=v['id'], title=v['snippet']['title']))
+    if csv_path:
+        write_ledger_csv(rows, csv_path)
+    for r in sorted(rows, key=lambda z: z['published']):
+        print(r['published'], r['privacy'], r['views'], r['likes'], r['duration'], r['id'], r['title'], sep=' | ')
+
+
+def cmd_due48(csv_path='data/short_ledger.csv', done_after=48, late_after=168):
+    """48時間の継続率を記入する時期に来た動画を、計測台帳から列挙する。
+
+    `stats --csv` が書いた CSV を読み、公開から48時間を過ぎても
+    retention_48h が空の行を「記入待ち」として出す。7日を過ぎた行は
+    「取り逃し」に分ける（48時間時点の値は後から取れない）。
+    """
+    import csv, datetime
+    path = Path(csv_path)
+    if not path.exists():
+        sys.exit(f'{path} がありません。先に `stats --csv {csv_path}` を実行してください')
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).replace(tzinfo=None)
+    due, late, waiting = [], [], []
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            if r.get('privacy') != 'public':
+                continue
+            try:
+                pub = datetime.datetime.strptime(r['published_jst'], '%Y-%m-%d %H:%M')
+            except (KeyError, ValueError):
+                continue
+            h = (now - pub).total_seconds() / 3600
+            if h < done_after:
+                waiting.append((h, r))
+            elif r.get('retention_48h', '').strip():
+                continue
+            elif h <= late_after:
+                due.append((h, r))
+            else:
+                late.append((h, r))
+
+    def show(title, items):
+        print(f'{title}: {len(items)}本')
+        for h, r in sorted(items, key=lambda x: x[0], reverse=True):
+            print(f"  {r['published_jst']} | {h:5.1f}h | {r.get('slug') or '-'} | "
+                  f"{r.get('duration_sec')}s | {r.get('views')}v | {r.get('title', '')[:34]}")
+
+    print(f'基準時刻: {now.strftime("%Y-%m-%d %H:%M")} JST / {path}')
+    show('記入待ち（48時間を過ぎた）', due)
+    show('取り逃し（7日超過・48時間値は取得不可）', late)
+    print(f'まだ早い（48時間未満）: {len(waiting)}本')
+
+
+def cmd_audit(csv_path='data/short_ledger.csv'):
+    """非公開動画を分類して出す（削除はしない）。棚卸しの入口。"""
+    import csv, datetime, collections
+    path = Path(csv_path)
+    if not path.exists():
+        sys.exit(f'{path} がありません。先に `stats --csv {csv_path}` を実行してください')
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).replace(tzinfo=None)
+    rows = list(csv.DictReader(path.open(encoding='utf-8-sig', newline='')))
+    sup = {}
+    for k, rec in load_ids().items():
+        for s in (rec.get('superseded') or []):
+            sup[s] = k
+    public_titles = {r['title'] for r in rows if r.get('privacy') == 'public'}
+    labels = {'S': '予約済み', 'A': '公開後に非公開化', 'B': 'superseded',
+              'C': '台帳に無い', 'D': '旧版（公開済みと同タイトル）', 'E': '未公開のまま'}
+    groups = collections.defaultdict(list)
+    for r in rows:
+        if r.get('privacy') == 'public':
+            continue
+        try:
+            pub = datetime.datetime.strptime(r['published_jst'], '%Y-%m-%d %H:%M')
+        except (KeyError, ValueError):
+            pub = None
+        if pub and pub > now:
+            k = 'S'
+        elif r.get('views') not in ('0', '', None):
+            k = 'A'
+        elif r.get('video_id') in sup:
+            k = 'B'
+        elif not r.get('slug'):
+            k = 'C'
+        elif r.get('title') in public_titles:
+            k = 'D'
+        else:
+            k = 'E'
+        groups[k].append(r)
+    print(f'非公開 {sum(len(v) for v in groups.values())}本 / {path}')
+    for k in 'SABCDE':
+        print(f'{labels[k]}: {len(groups[k])}本')
+    for k in 'SABCD':
+        if not groups[k]:
+            continue
+        print(f'\n== {labels[k]} ({len(groups[k])})')
+        for r in sorted(groups[k], key=lambda x: x['published_jst']):
+            print(f"  {r['published_jst']} | {r['duration_sec']}s | {r['views']}v | "
+                  f"{r['slug'] or '(no slug)'} | {r['video_id']} | {r['title'][:38]}")
 
 
 def cmd_redesc(pack):
@@ -315,4 +470,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)
-    {'auth': cmd_auth, 'whoami': cmd_whoami, 'list': cmd_list, 'stats': cmd_stats, 'delete-superseded': cmd_delete_superseded, 'schedule': lambda: cmd_schedule(a[1], a[2]), 'redesc': lambda: cmd_redesc(a[1]), 'finish': lambda: cmd_finish(a[1], a[2], a[3] if len(a) > 3 else None)}.get(a[0], lambda: cmd_upload(a[1], '--dry' in a, '--new-version' in a) if a[0] == 'upload' else sys.exit(__doc__))()
+    {'auth': cmd_auth, 'whoami': cmd_whoami, 'list': cmd_list,
+     'stats': lambda: cmd_stats(a[a.index('--csv') + 1] if '--csv' in a and a.index('--csv') + 1 < len(a) else None), 'due48': lambda: cmd_due48(a[1] if len(a) > 1 else 'data/short_ledger.csv'), 'audit': lambda: cmd_audit(a[1] if len(a) > 1 else 'data/short_ledger.csv'), 'delete-superseded': cmd_delete_superseded, 'schedule': lambda: cmd_schedule(a[1], a[2]), 'redesc': lambda: cmd_redesc(a[1]), 'finish': lambda: cmd_finish(a[1], a[2], a[3] if len(a) > 3 else None)}.get(a[0], lambda: cmd_upload(a[1], '--dry' in a, '--new-version' in a) if a[0] == 'upload' else sys.exit(__doc__))()

@@ -3,6 +3,9 @@
 前提:
     自動化プロファイルの Chrome を CDP で起動し、寄り道ラボにログイン済みであること。
     既定の接続先は http://127.0.0.1:9333 （STUDIO_CDP_PORT で変更可）。
+    Chrome 158 以降は connect_over_cdp が失敗するため、その場合は
+    C:\Users\neoen\.chrome-automation を Playwright が直接起動する
+    （STUDIO_PROFILE で変更可。CDP 用の Chrome は閉じておくこと）。
 
 usage:
     python scripts/ask_studio.py "チャンネルの調子を教えて" --slug growth
@@ -40,11 +43,25 @@ def safe_eval(page, expression, arg=None):
     raise RuntimeError('Studio page kept reloading')
 
 def connect():
+    """CDP の Chrome につなぐ。Chrome 158 + Playwright 1.65 では
+    `connect_over_cdp` が `Browser.setDownloadBehavior` で失敗するので、
+    その場合は同じプロファイルを直接起動する（CDP 用 Chrome は閉じておくこと）。
+    """
     from playwright.sync_api import sync_playwright
     port = os.environ.get('STUDIO_CDP_PORT', '9333')
+    profile = os.environ.get('STUDIO_PROFILE', r'C:\Users\neoen\.chrome-automation')
     pw = sync_playwright().start()
-    browser = pw.chromium.connect_over_cdp('http://127.0.0.1:%s' % port)
-    ctx = browser.contexts[0]
+    try:
+        browser = pw.chromium.connect_over_cdp('http://127.0.0.1:%s' % port)
+        ctx = browser.contexts[0]
+    except Exception as e:
+        msg = str(e)
+        if 'setDownloadBehavior' not in msg and 'Browser context' not in msg:
+            raise
+        print('[info] connect_over_cdp が使えないため、プロファイルを直接起動します', file=sys.stderr)
+        ctx = pw.chromium.launch_persistent_context(
+            profile, headless=False, channel='chrome',
+            args=['--no-first-run', '--no-default-browser-check'])
     page = next((p for p in ctx.pages if CHANNEL_ID in p.url), None)
     if page is None:
         page = ctx.new_page()
@@ -61,6 +78,11 @@ def check_channel(page):
     safe_eval(page, "() => document.body.textContent.includes('寄り道ラボ')")
 
 
+def norm(s):
+    """Studio collapses newlines in the message bubble; compare on whitespace-normalized text."""
+    return ' '.join((s or '').split())
+
+
 def ask(page, question):
     for _ in range(3):
         if page.locator(INPUT_SELECTOR).count():
@@ -71,20 +93,23 @@ def ask(page, question):
     box.first.wait_for(state='visible', timeout=30000)
     box.first.fill(question)
     box.first.press('Enter')
+    q = norm(question)
     for _ in range(2):
         try:
             page.wait_for_function(
-                """q => { const t = document.body.innerText || '';
+                """q => { const t = (document.body.innerText || '').replace(/\\s+/g, ' ').trim();
                            const i = t.lastIndexOf(q);
                            return i >= 0 && t.slice(i + q.length).length > 600; }""",
-                arg=question, timeout=90000)
+                arg=q, timeout=90000)
             break
         except Exception as e:
             if 'Execution context was destroyed' not in str(e) and 'Navigation' not in str(e):
                 raise
-    text = safe_eval(page, 'document.body.innerText')
-    i = text.rfind(question)
-    answer = text[i + len(question):].split(DISCLAIMER)[0].strip()
+    text = norm(safe_eval(page, 'document.body.innerText'))
+    i = text.rfind(q)
+    if i < 0:
+        raise RuntimeError('question not found in page text (answer not captured)')
+    answer = text[i + len(q):].split(norm(DISCLAIMER))[0].strip()
     return answer
 
 

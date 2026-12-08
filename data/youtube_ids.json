@@ -1867,7 +1867,8 @@
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": []
+  "deleted": [],
+  "publishAt": "2026-12-01T03:00:00Z"
  },
  "short_solo_earliest_sunrise": {
   "video_id": "YyJJZDxiR6g",
@@ -1888,7 +1889,8 @@
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": []
+  "deleted": [],
+  "publishAt": "2026-12-07T11:00:00Z"
  },
  "short_oshogatsu_ocean": {
   "video_id": "WFefhqrxS84",
@@ -1909,5 +1911,45 @@
   "superseded": [],
   "deleted": [],
   "publishAt": "2026-12-06T11:00:00Z"
+ },
+ "short_fuji_height": {
+  "video_id": "axm1a5UviU0",
+  "privacy": "private",
+  "via": "studio",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-08T03:00:00Z"
+ },
+ "short_winter_sun_distance": {
+  "video_id": "5vllxtJ91JY",
+  "privacy": "private",
+  "via": "studio",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-09T03:00:00Z"
+ },
+ "short_everest_height": {
+  "video_id": "1RVQnlRReUc",
+  "privacy": "private",
+  "via": "studio",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-10T03:00:00Z"
+ },
+ "short_longest_river": {
+  "video_id": "daYfFHWG3BA",
+  "privacy": "private",
+  "via": "studio",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-11T03:00:00Z"
+ },
+ "short_moon_synchronous": {
+  "video_id": "pf5iG1Ifaaw",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": [],
+  "publishAt": "2026-12-12T03:00:00Z"
  }
 }
