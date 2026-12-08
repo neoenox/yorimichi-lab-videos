@@ -296,12 +296,14 @@ def write_ledger_csv(rows, path):
     import csv, datetime
     path = Path(path)
     manual = {}
+    prev = {}
     if path.exists():
         with path.open(encoding='utf-8-sig', newline='') as f:
             for r in csv.DictReader(f):
                 vid = r.get('video_id')
                 if vid:
                     manual[vid] = {c: r.get(c, '') for c in MANUAL_COLS}
+                    prev[vid] = r
     ids = load_ids()
     slug = {}
     for k, rec in ids.items():
@@ -317,12 +319,15 @@ def write_ledger_csv(rows, path):
         for r in sorted(rows, key=lambda z: z['published']):
             m = manual.get(r['id'], {})
             kept += sum(1 for c in MANUAL_COLS if m.get(c))
-            w.writerow({'slug': slug.get(r['id'], ''), 'video_id': r['id'],
-                        'published_jst': r['published'], 'privacy': r['privacy'],
-                        'duration_sec': _duration_sec(r['duration']), 'views': r['views'],
-                        'likes': r['likes'], 'title': r['title'],
-                        **{c: m.get(c, '') for c in MANUAL_COLS},
-                        'measured_at': now})
+            new = {'slug': slug.get(r['id'], ''), 'video_id': r['id'],
+                   'published_jst': r['published'], 'privacy': r['privacy'],
+                   'duration_sec': _duration_sec(r['duration']), 'views': r['views'],
+                   'likes': r['likes'], 'title': r['title'],
+                   **{c: m.get(c, '') for c in MANUAL_COLS}}
+            old = prev.get(r['id']) or {}
+            same = all(str(old.get(c, '')) == str(new[c]) for c in new if c != 'slug')
+            new['measured_at'] = (old.get('measured_at') or now) if same else now
+            w.writerow(new)
     print(f'台帳を書きました: {path}（{len(rows)}本 / 手入力の値を{kept}件引き継ぎ）')
 
 
