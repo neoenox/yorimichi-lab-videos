@@ -28,7 +28,7 @@
 | 投稿済み判定・ローカル整理 | `scripts/cleanup_posted_media.py`（題名照合。`cleanup_uploaded.py` は台帳キー一致のみで取りこぼす） | — |
 | 認証・チャンネル確認 | `scripts/yt_api.py whoami` / `auth`。channel ID は `yt_api.py` の `CHANNEL_ID` が正本 | — |
 | 台帳（`data/youtube_ids.json`）の整合性 | `scripts/check_ledger.py`（既定はオフライン検査。`--api` で YouTube 全件突合・読み取りのみ。`privacy` 欄はアップロード時点の記録で公開後は更新しない設計） | `check_published.py` は公開予約の個別確認用 |
-| 計測台帳（尺・再生・48時間の継続率） | `scripts/yt_api.py stats --csv data/short_ledger.csv`（API で自動取得し、手入力列は保持）。手順と列の意味は [`SHORT_METRICS_LEDGER.md`](SHORT_METRICS_LEDGER.md) | `collect_stats.py` は `out/codex/browser_uploads.txt` 依存で 2026-10 以降更新が止まっている |
+| 計測台帳（尺・再生・48時間の継続率） | `scripts/yt_api.py stats --csv data/short_ledger.csv`（API で自動取得し、手入力列は保持）、`due48`（48時間値の記入待ち）、`audit`（非公開動画の分類）。手順と列の意味は [`SHORT_METRICS_LEDGER.md`](SHORT_METRICS_LEDGER.md) | `collect_stats.py` は `out/codex/browser_uploads.txt` 依存で 2026-10 以降更新が止まっている |
 
 ## 素材生成
 
