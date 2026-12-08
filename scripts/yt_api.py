@@ -278,8 +278,59 @@ def cmd_list():
         print(v['id'], v['status']['privacyStatus'], v['snippet']['title'])
 
 
-def cmd_stats():
-    """全動画の公開予約日時(日本時間)・再生数・高評価・長さを、公開日順に表示する。"""
+MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'headline_num', 'note')
+
+
+def _duration_sec(iso):
+    """PT41S / PT1M7S → 秒。"""
+    import re
+    m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$', iso or '')
+    if not m:
+        return ''
+    h, mi, s = (float(x) if x else 0 for x in m.groups())
+    return int(round(h * 3600 + mi * 60 + s))
+
+
+def write_ledger_csv(rows, path):
+    """計測台帳 CSV を書く。手入力の列（MANUAL_COLS）は video_id で引き継ぐ。"""
+    import csv, datetime
+    path = Path(path)
+    manual = {}
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                vid = r.get('video_id')
+                if vid:
+                    manual[vid] = {c: r.get(c, '') for c in MANUAL_COLS}
+    ids = load_ids()
+    slug = {}
+    for k, rec in ids.items():
+        slug.setdefault(rec.get('video_id'), k)
+    cols = ['slug', 'video_id', 'published_jst', 'privacy', 'duration_sec', 'views',
+            'likes', 'title', *MANUAL_COLS, 'measured_at']
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    kept = 0
+    with path.open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in sorted(rows, key=lambda z: z['published']):
+            m = manual.get(r['id'], {})
+            kept += sum(1 for c in MANUAL_COLS if m.get(c))
+            w.writerow({'slug': slug.get(r['id'], ''), 'video_id': r['id'],
+                        'published_jst': r['published'], 'privacy': r['privacy'],
+                        'duration_sec': _duration_sec(r['duration']), 'views': r['views'],
+                        'likes': r['likes'], 'title': r['title'],
+                        **{c: m.get(c, '') for c in MANUAL_COLS},
+                        'measured_at': now})
+    print(f'台帳を書きました: {path}（{len(rows)}本 / 手入力の値を{kept}件引き継ぎ）')
+
+
+def cmd_stats(csv_path=None):
+    """全動画の公開予約日時(日本時間)・再生数・高評価・長さを、公開日順に表示する。
+
+    `--csv <path>` を付けると計測台帳 CSV も書く（retention_48h など手入力の列は保持）。
+    """
     import datetime
     yt = service()
     up = yt.channels().list(part='contentDetails', mine=True).execute()['items'][0]['contentDetails']['relatedPlaylists']['uploads']
@@ -294,8 +345,13 @@ def cmd_stats():
             t = v['status'].get('publishAt') or v['snippet']['publishedAt']
             jst = datetime.datetime.strptime(t[:16], '%Y-%m-%dT%H:%M') + datetime.timedelta(hours=9)
             st = v.get('statistics', {})
-            rows.append((jst.strftime('%Y-%m-%d %H:%M'), v['status']['privacyStatus'], st.get('viewCount', '-'), st.get('likeCount', '-'), v['contentDetails']['duration'], v['id'], v['snippet']['title']))
-    for r in sorted(rows): print(*r, sep=' | ')
+            rows.append(dict(published=jst.strftime('%Y-%m-%d %H:%M'), privacy=v['status']['privacyStatus'],
+                             views=st.get('viewCount', '-'), likes=st.get('likeCount', '-'),
+                             duration=v['contentDetails']['duration'], id=v['id'], title=v['snippet']['title']))
+    if csv_path:
+        write_ledger_csv(rows, csv_path)
+    for r in sorted(rows, key=lambda z: z['published']):
+        print(r['published'], r['privacy'], r['views'], r['likes'], r['duration'], r['id'], r['title'], sep=' | ')
 
 
 def cmd_redesc(pack):
@@ -315,4 +371,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)
-    {'auth': cmd_auth, 'whoami': cmd_whoami, 'list': cmd_list, 'stats': cmd_stats, 'delete-superseded': cmd_delete_superseded, 'schedule': lambda: cmd_schedule(a[1], a[2]), 'redesc': lambda: cmd_redesc(a[1]), 'finish': lambda: cmd_finish(a[1], a[2], a[3] if len(a) > 3 else None)}.get(a[0], lambda: cmd_upload(a[1], '--dry' in a, '--new-version' in a) if a[0] == 'upload' else sys.exit(__doc__))()
+    {'auth': cmd_auth, 'whoami': cmd_whoami, 'list': cmd_list,
+     'stats': lambda: cmd_stats(a[a.index('--csv') + 1] if '--csv' in a and a.index('--csv') + 1 < len(a) else None), 'delete-superseded': cmd_delete_superseded, 'schedule': lambda: cmd_schedule(a[1], a[2]), 'redesc': lambda: cmd_redesc(a[1]), 'finish': lambda: cmd_finish(a[1], a[2], a[3] if len(a) > 3 else None)}.get(a[0], lambda: cmd_upload(a[1], '--dry' in a, '--new-version' in a) if a[0] == 'upload' else sys.exit(__doc__))()

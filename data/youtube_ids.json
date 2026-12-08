@@ -1867,7 +1867,8 @@
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": []
+  "deleted": [],
+  "publishAt": "2026-12-01T03:00:00Z"
  },
  "short_solo_earliest_sunrise": {
   "video_id": "YyJJZDxiR6g",
@@ -1888,7 +1889,8 @@
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": []
+  "deleted": [],
+  "publishAt": "2026-12-07T11:00:00Z"
  },
  "short_oshogatsu_ocean": {
   "video_id": "WFefhqrxS84",
