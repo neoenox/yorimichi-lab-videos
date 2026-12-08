@@ -90,7 +90,7 @@ def save_ids_atomic(ids):
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode='w', encoding='utf8', dir=IDS.parent,
+            mode='w', encoding='utf8', newline='\n', dir=IDS.parent,
             prefix=IDS.name + '.', suffix='.tmp', delete=False
         ) as temp:
             temp_name = temp.name
