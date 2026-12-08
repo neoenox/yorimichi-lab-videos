@@ -61,6 +61,11 @@ def check_channel(page):
     safe_eval(page, "() => document.body.textContent.includes('寄り道ラボ')")
 
 
+def norm(s):
+    """Studio collapses newlines in the message bubble; compare on whitespace-normalized text."""
+    return ' '.join((s or '').split())
+
+
 def ask(page, question):
     for _ in range(3):
         if page.locator(INPUT_SELECTOR).count():
@@ -71,20 +76,23 @@ def ask(page, question):
     box.first.wait_for(state='visible', timeout=30000)
     box.first.fill(question)
     box.first.press('Enter')
+    q = norm(question)
     for _ in range(2):
         try:
             page.wait_for_function(
-                """q => { const t = document.body.innerText || '';
+                """q => { const t = (document.body.innerText || '').replace(/\\s+/g, ' ').trim();
                            const i = t.lastIndexOf(q);
                            return i >= 0 && t.slice(i + q.length).length > 600; }""",
-                arg=question, timeout=90000)
+                arg=q, timeout=90000)
             break
         except Exception as e:
             if 'Execution context was destroyed' not in str(e) and 'Navigation' not in str(e):
                 raise
-    text = safe_eval(page, 'document.body.innerText')
-    i = text.rfind(question)
-    answer = text[i + len(question):].split(DISCLAIMER)[0].strip()
+    text = norm(safe_eval(page, 'document.body.innerText'))
+    i = text.rfind(q)
+    if i < 0:
+        raise RuntimeError('question not found in page text (answer not captured)')
+    answer = text[i + len(q):].split(norm(DISCLAIMER))[0].strip()
     return answer
 
 
