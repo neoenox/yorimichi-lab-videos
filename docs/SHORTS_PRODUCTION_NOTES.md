@@ -1377,3 +1377,10 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
 - 原因: 00:00 になっていた2本は `data/youtube_ids.json` に無い**手動アップロードの作り直し**（台帳の `slug` が空）。アップロード時に枠を指定していないと 00:00 になる。
 - 注意: Studio 画面の日時ピッカーを自動操作しようとすると `完了` ボタンが disabled のままで詰まる（`#time-of-day-container input` に 12:00 を入れても `doneDisabled: true`、日付を変えると enabled になる）。画面操作より API の方が速くて確実。
 - 修正後の枠（2026-12-09 09:12 時点）: 12/12 12:00 `8ZZZsZBZ9Ms` / 20:00 `WFefhqrxS84`、12/13 12:00 `IyQZd2l76kg` / 20:00 `9_oO0obvdRE`、12/14 20:00 `Qx5DlWFNn1w`（**12/14 12:00 は空**）。2027-01-01 09:00 `BwubprCuzao` は枠外だが New Year 用の据え置きとして未変更。
+
+## 2026-12-09: ask_studio.py が起動しない2つの原因（修正済み）
+
+- 症状1: `python scripts/ask_studio.py ...` が `SyntaxError: (unicode error) 'unicodeescape' codec can't decode ... truncated \UXXXXXXXX escape` で即死。docstring に `C:\Users\neoen\.chrome-automation` と書いたため `\U` がエスケープ扱いになった。**docstring 内のバックスラッシュは二重化する**（`C:\\Users\\...`）。
+- 症状2: CDP の Chrome が起動していないと `connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333` で落ちる。フォールバック条件が `setDownloadBehavior` / `Browser context` しか見ていなかった。`ECONNREFUSED` と `connect_over_cdp` も対象に追加し、同じプロファイルの `launch_persistent_context` へ落ちるようにした。
+- 実行環境: **`.venv` には playwright が入っていない**。`C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe` を使う（3.12.10 + playwright 3.11/3.12 系で動作確認）。
+- 副産物: Studio の **詳細モードは自動操作で開ける**（クリック後の URL は `.../analytics/hub_overview/explore?...&dimension=VIDEO&t_metrics=...`）。ただし `/analytics/advanced` を直接開くと「エラーが発生しました。」になる。指標の追加と CSV エクスポートは未確認（人が1分で確かめられる）。

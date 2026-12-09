@@ -4,7 +4,7 @@
     自動化プロファイルの Chrome を CDP で起動し、寄り道ラボにログイン済みであること。
     既定の接続先は http://127.0.0.1:9333 （STUDIO_CDP_PORT で変更可）。
     Chrome 158 以降は connect_over_cdp が失敗するため、その場合は
-    C:\Users\neoen\.chrome-automation を Playwright が直接起動する
+    C:\\Users\\neoen\\.chrome-automation を Playwright が直接起動する
     （STUDIO_PROFILE で変更可。CDP 用の Chrome は閉じておくこと）。
 
 usage:
@@ -56,7 +56,8 @@ def connect():
         ctx = browser.contexts[0]
     except Exception as e:
         msg = str(e)
-        if 'setDownloadBehavior' not in msg and 'Browser context' not in msg:
+        # CDP がそもそも起動していない（ECONNREFUSED）場合も、同じプロファイルの直接起動で代替する。
+        if not any(k in msg for k in ('setDownloadBehavior', 'Browser context', 'ECONNREFUSED', 'connect_over_cdp')):
             raise
         print('[info] connect_over_cdp が使えないため、プロファイルを直接起動します', file=sys.stderr)
         ctx = pw.chromium.launch_persistent_context(
