@@ -1,0 +1,110 @@
+{
+  "title": "日本の人口は1億2千万人を切った？ 1億2243万人でまだ超えています",
+  "hook": "人口は1億2千万人を切った？ 切っていません。1億2243万人です。",
+  "notes": "・2026年11月1日現在の概算値で、日本の総人口は1億2243万人\n・前年同月に比べ53万人（0.43%）の減少\n・2026年6月1日現在の確定値では総人口1億2259万8千人\n・65歳以上は3615万5千人で29.5%、15歳未満は1312万2千人で10.7%、75歳以上は2147万9千人で17.5%（2026年6月1日現在・確定値）",
+  "refs": [
+    "2026年11月1日現在の概算値で、日本の総人口は1億2243万人 — https://www.stat.go.jp/data/jinsui/new.html",
+    "前年同月に比べ53万人（0.43%）の減少 — https://www.stat.go.jp/data/jinsui/new.html",
+    "2026年6月1日現在の確定値では総人口1億2259万8千人 — https://www.stat.go.jp/data/jinsui/new.html",
+    "65歳以上は3615万5千人で29.5%、15歳未満は1312万2千人で10.7%、75歳以上は2147万9千人で17.5%（2026年6月1日現在・確定値） — https://www.stat.go.jp/data/jinsui/new.html"
+  ],
+  "pron": "shorts/population_2026/pron.json",
+  "art": "assets/population_2026/art.png",
+  "scenes": [
+    {
+      "text": "人口は、1億2千万人を切った？",
+      "big": "1億2千万人を切った？",
+      "sub": "",
+      "art": "assets/population_2026/art.png",
+      "claim_ids": [
+        "c_pop_est"
+      ],
+      "vid": "assets/population_2026/video/clip1.mp4"
+    },
+    {
+      "text": "切っていません。1億2243万人です。出典は総務省統計局の人口推計です。",
+      "big": "切っていません",
+      "sub": "1億2243万人",
+      "art": "assets/population_2026/art.png",
+      "claim_ids": [
+        "c_pop_est"
+      ],
+      "vid": "assets/population_2026/video/clip2.mp4"
+    },
+    {
+      "text": "前の年の同じ月より、53万人減りました。率にして0.43%の減少です。",
+      "big": "前年同月比 53万人減",
+      "sub": "0.43%減",
+      "art": "assets/population_2026/art.png",
+      "claim_ids": [
+        "c_pop_diff"
+      ],
+      "vid": "assets/population_2026/video/clip3.mp4"
+    },
+    {
+      "text": "概算ではなく確定値では、2026年6月1日時点で1億2259万8千人でした。",
+      "big": "確定値は1億2259万8千人",
+      "sub": "2026年6月1日時点",
+      "art": "assets/population_2026/art.png",
+      "claim_ids": [
+        "c_pop_conf"
+      ],
+      "vid": "assets/population_2026/video/clip4.mp4"
+    },
+    {
+      "text": "内訳は65歳以上が29.5%、75歳以上が17.5%。15歳未満は10.7%です。",
+      "big": "65歳以上 29.5%",
+      "sub": "75歳以上 17.5%",
+      "art": "assets/population_2026/fig_age.png",
+      "claim_ids": [
+        "c_pop_age"
+      ],
+      "flip": true
+    },
+    {
+      "text": "減ってはいますが、まだ1億2千万人を超えています。減る速さは、年に53万人です。",
+      "big": "1億2千万人を超えている",
+      "sub": "減る速さは年に53万人",
+      "art": "assets/population_2026/art.png",
+      "claim_ids": [
+        "c_pop_est",
+        "c_pop_diff"
+      ],
+      "vid": "assets/population_2026/video/clip5.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_pop_est",
+      "statement": "2026年11月1日現在の概算値で、日本の総人口は1億2243万人",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "総務省統計局「人口推計」2026年11月20日公表のページを取得し、「2026年11月1日現在（概算値）...総人口は1億2243万人」の記述を確認した"
+    },
+    {
+      "id": "c_pop_diff",
+      "statement": "前年同月に比べ53万人（0.43%）の減少",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同じページの「前年同月に比べ 53万人（0.43%）減」の記述を確認した。概算どうしの比較である旨も同ページに注記あり"
+    },
+    {
+      "id": "c_pop_conf",
+      "statement": "2026年6月1日現在の確定値では総人口1億2259万8千人",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同じページの「2026年6月1日現在（確定値）...1億2259万8千人」の記述を確認した"
+    },
+    {
+      "id": "c_pop_age",
+      "statement": "65歳以上は3615万5千人で29.5%、15歳未満は1312万2千人で10.7%、75歳以上は2147万9千人で17.5%（2026年6月1日現在・確定値）",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同じページの年齢別内訳（15歳未満10.7%、15〜64歳59.8%、65歳以上29.5%、75歳以上17.5%）の記述を確認した"
+    }
+  ],
+  "needs_research": [],
+  "created_at": "2026-12-09"
+}

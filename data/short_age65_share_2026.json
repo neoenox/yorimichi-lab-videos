@@ -1,0 +1,118 @@
+{
+  "title": "65歳以上は日本の何割？ 29.5%で3人に1人に迫る",
+  "hook": "65歳以上は、日本の何割？ 29.5%。3人に1人が65歳以上です。",
+  "notes": "・2026年6月1日現在の確定値で、65歳以上は3615万5千人、総人口の29.5%\n・75歳以上は2147万9千人で17.5%（65歳以上全体の約59%）\n・15〜64歳は7332万1千人で59.8%\n・15歳未満は1312万2千人で10.7%\n・2026年11月1日現在の概算値で総人口は1億2243万人",
+  "refs": [
+    "2026年6月1日現在の確定値で、65歳以上は3615万5千人、総人口の29.5% — https://www.stat.go.jp/data/jinsui/new.html",
+    "75歳以上は2147万9千人で17.5%（65歳以上全体の約59%） — https://www.stat.go.jp/data/jinsui/new.html",
+    "15〜64歳は7332万1千人で59.8% — https://www.stat.go.jp/data/jinsui/new.html",
+    "15歳未満は1312万2千人で10.7% — https://www.stat.go.jp/data/jinsui/new.html",
+    "2026年11月1日現在の概算値で総人口は1億2243万人 — https://www.stat.go.jp/data/jinsui/new.html"
+  ],
+  "pron": "shorts/age65_share_2026/pron.json",
+  "art": "assets/age65_share_2026/art.png",
+  "scenes": [
+    {
+      "text": "65歳以上は、日本の何割？",
+      "big": "65歳以上は何割？",
+      "sub": "",
+      "art": "assets/age65_share_2026/art.png",
+      "claim_ids": [
+        "c_age65"
+      ],
+      "vid": "assets/age65_share_2026/video/clip1.mp4"
+    },
+    {
+      "text": "29.5%です。3人に1人が65歳以上という水準です。出典は総務省統計局。",
+      "big": "29.5%",
+      "sub": "3人に1人という水準",
+      "art": "assets/age65_share_2026/art.png",
+      "claim_ids": [
+        "c_age65"
+      ],
+      "vid": "assets/age65_share_2026/video/clip2.mp4"
+    },
+    {
+      "text": "そのうち75歳以上が17.5%。65歳以上の6割近くが75歳以上です。",
+      "big": "75歳以上 17.5%",
+      "sub": "65歳以上の6割近く",
+      "art": "assets/age65_share_2026/art.png",
+      "claim_ids": [
+        "c_age75"
+      ],
+      "vid": "assets/age65_share_2026/video/clip3.mp4"
+    },
+    {
+      "text": "15歳から64歳は7332万1千人で59.8%。65歳以上とほぼ2対1です。",
+      "big": "15〜64歳 59.8%",
+      "sub": "65歳以上とほぼ2対1",
+      "art": "assets/age65_share_2026/art.png",
+      "claim_ids": [
+        "c_work"
+      ],
+      "vid": "assets/age65_share_2026/video/clip4.mp4"
+    },
+    {
+      "text": "15歳未満は1312万2千人で10.7%。高齢者の割合は、子どもの約3倍です。",
+      "big": "15歳未満 10.7%",
+      "sub": "高齢者は子どもの約3倍",
+      "art": "assets/age65_share_2026/fig_age65.png",
+      "claim_ids": [
+        "c_child"
+      ],
+      "flip": true
+    },
+    {
+      "text": "総人口1億2243万人のうち、3人に1人が65歳以上。これがいまの日本の構成です。",
+      "big": "1億2243万人のうち",
+      "sub": "3人に1人が65歳以上",
+      "art": "assets/age65_share_2026/art.png",
+      "claim_ids": [
+        "c_age65",
+        "c_pop"
+      ],
+      "vid": "assets/age65_share_2026/video/clip5.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_age65",
+      "statement": "2026年6月1日現在の確定値で、65歳以上は3615万5千人、総人口の29.5%",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "総務省統計局「人口推計」のページで「65歳以上人口は3615万5千人、総人口に占める割合は29.5%」を確認した"
+    },
+    {
+      "id": "c_age75",
+      "statement": "75歳以上は2147万9千人で17.5%（65歳以上全体の約59%）",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同ページの「75歳以上人口は2147万9千人、割合は17.5%」を確認。65歳以上中の比率は 2147.9/3615.5 の計算値（約59%）"
+    },
+    {
+      "id": "c_work",
+      "statement": "15〜64歳は7332万1千人で59.8%",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同ページの「15〜64歳人口は7332万1千人、割合は59.8%」を確認。65歳以上との比（約2.03倍）は計算値"
+    },
+    {
+      "id": "c_child",
+      "statement": "15歳未満は1312万2千人で10.7%",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同ページの「15歳未満人口は1312万2千人、割合は10.7%」を確認。29.5/10.7の約2.76倍は計算値"
+    },
+    {
+      "id": "c_pop",
+      "statement": "2026年11月1日現在の概算値で総人口は1億2243万人",
+      "source_type": "primary",
+      "source_url": "https://www.stat.go.jp/data/jinsui/new.html",
+      "evidence_note": "同ページの「2026年11月1日現在（概算値）総人口は1億2243万人」を確認した"
+    }
+  ],
+  "needs_research": [],
+  "created_at": "2026-12-09"
+}
