@@ -24,7 +24,7 @@
     {
       "text": "切っていません。1億2243万人です。出典は総務省統計局。",
       "big": "切っていません",
-      "sub": "1億2243万人",
+      "sub": "",
       "art": "assets/population_2026/art.png",
       "claim_ids": [
         "c_pop_est"
@@ -34,7 +34,7 @@
     {
       "text": "前の年より53万人減りました。率にして0.43%です。",
       "big": "前年同月比 53万人減",
-      "sub": "0.43%減",
+      "sub": "",
       "art": "assets/population_2026/art.png",
       "claim_ids": [
         "c_pop_diff"
@@ -44,7 +44,7 @@
     {
       "text": "確定値は、2026年6月1日で1億2259万8千人。",
       "big": "確定値は1億2259万8千人",
-      "sub": "2026年6月1日時点",
+      "sub": "",
       "art": "assets/population_2026/art.png",
       "claim_ids": [
         "c_pop_conf"
@@ -64,7 +64,7 @@
     {
       "text": "減ってはいますが、まだ1億2千万人を超えています。減る速さは、年に53万人です。",
       "big": "1億2千万人を超えている",
-      "sub": "減る速さは年に53万人",
+      "sub": "",
       "art": "assets/population_2026/art.png",
       "claim_ids": [
         "c_pop_est",
@@ -106,5 +106,6 @@
     }
   ],
   "needs_research": [],
-  "created_at": "2026-12-09"
+  "created_at": "2026-12-09",
+  "head": "日本の人口は1億2千万人を切った？"
 }

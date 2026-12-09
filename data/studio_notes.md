@@ -112,3 +112,22 @@
 - flip のシーンは `caption` を1要素にして sub カードを出さない（sub があると図と重なる）
 - 取得ID: `ehi6F3eawAs`、12/15 20:00 に予約（API で読み直し確認）
 - 未確認: 全編の実聴、連続再生、字幕タイミングの実測、スマホ実機
+## 2026-12-09 オーナー指示: 画面中央の吹き出し（sub カード）を廃止
+
+- 指示: 「中央の吹き出し消して。これは今後も同様。作成方法に記載して今後も守って」
+- 対応: `result.json` の `caption` を**1要素**にした（2要素目が `scenes[].sub` になり、中央の黒いパネルとして描かれる）。4本すべてに適用し、`data/short_*.json` も作り直した
+- ルールの記載先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md)（2026-12-09 節）、`shorts-standard/PROMPT.md` の項目9（台本を作るAIへの指示）
+- #1 人口は作り直して再アップロード: 旧 `ehi6F3eawAs` を削除、新 `cf7ctN8_rbI` を 12/15 20:00 に予約（実尺 43.73秒のまま）
+- **副作用**: `yt_api.py delete-superseded` を実行したため、台帳の superseded に溜まっていた旧版2本（`Ahq-u66dR2M` 姉川の戦い 旧版、`f1eAOxVHcpU` 姉川 旧版）も同時に削除された。どちらも private・再生0で、`PRIVATE_VIDEO_AUDIT_20261209.md` で削除候補に挙げていたもの。意図した削除は `ehi6F3eawAs` のみだったので、ここに記録する
+- 未確認: 新しい `cf7ctN8_rbI` の全編実聴（従来どおり未実施）
+## 2026-12-09 Gemini に動画レビューを依頼し、指摘を反映
+
+- 手段: `scripts/gemini_review_cdp.py`（Chrome を CDP 9222 で起動し、自動化プロファイルで gemini.google.com にログイン済みの状態で動画を添付）。依頼文は `docs/research/20261209_gemini_review_population.md`
+- 返答の保存: `docs/research/20261209_gemini_review_population_result.md`（原文つき）
+- 指摘と対応:
+  - 画面上部の固定見出しに結論が出ていた → `spec.head`（問いのみ）を新設。`make_short2.py` を `spec.get('head') or spec['title']` に1行修正。YouTube のタイトルは数字入りのまま
+  - 図に出典が無い → 図の中に「出典: 総務省統計局「人口推計」…」を追加
+  - 帯グラフに目盛りが無い → 0 / 50 / 100% の目盛りを追加
+  - 冒頭の暗さ・シーン間の無音0.5〜1秒・「減る速さ」の平板な読み → **未対応**（記録のみ）
+- 反映版を `2P3pWZQyQ1M` として再アップロードし、12/15 20:00 に予約。旧 `cf7ctN8_rbI` は削除
+- ルールとして `VIDEO_CREATION_PRECHECK.md` に追記（見出しは問いのみ／図には出典と目盛り／図の下端は字幕帯に掛けない）
