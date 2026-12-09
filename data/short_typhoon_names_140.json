@@ -42,14 +42,14 @@
       "vid": "assets/typhoon_names_140/video/clip3.mp4"
     },
     {
-      "text": "140個のうち、日本が提案したのは10個。星座の名前から選んでいます。",
+      "text": "140個のうち、日本が提案したのは10個。コイヌ、カジキ、クジラ。すべて星座の名前です。",
       "big": "日本から10個",
       "sub": "",
-      "art": "assets/typhoon_names_140/art.png",
+      "art": "assets/typhoon_names_140/fig_jp_names.png",
       "claim_ids": [
         "c_tjp"
       ],
-      "vid": "assets/typhoon_names_140/video/clip4.mp4"
+      "flip": true
     },
     {
       "text": "名前は9文字以内で発音しやすく、特定の会社や地名を避けて選ばれます。",
@@ -59,7 +59,7 @@
       "claim_ids": [
         "c_trule"
       ],
-      "vid": "assets/typhoon_names_140/video/clip5.mp4"
+      "vid": "assets/typhoon_names_140/video/clip4.mp4"
     },
     {
       "text": "台風の名前は140個。決まった順番で使われています。",
@@ -69,7 +69,7 @@
       "claim_ids": [
         "c_t140"
       ],
-      "vid": "assets/typhoon_names_140/video/clip6.mp4"
+      "vid": "assets/typhoon_names_140/video/clip5.mp4"
     }
   ],
   "cta": false,
@@ -105,6 +105,6 @@
     }
   ],
   "needs_research": [],
-  "created_at": "2026-12-09",
-  "head": "台風の名前は、いくつある？"
+  "head": "台風の名前は、いくつある？",
+  "created_at": "2026-12-09"
 }
