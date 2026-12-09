@@ -1,0 +1,88 @@
+{
+  "title": "台風は1年に何個できる？ 平年値は25.1個",
+  "hook": "台風は、1年に何個できる？ 平年値で25.1個です。",
+  "duration_sec": 35,
+  "status": "ready",
+  "scenes": [
+    {
+      "narration": "台風は、1年に何個くらいできる？",
+      "caption": [
+        "1年に何個できる？"
+      ],
+      "visual": "赤道付近の海面を上空から見下ろす映像（AI生成動画・イメージ）。入道雲が次々に立つ",
+      "claim_ids": [
+        "c_y251"
+      ],
+      "start": 0,
+      "end": 3
+    },
+    {
+      "narration": "平年値で、25.1個です。気象庁が公表している年平均の数です。",
+      "caption": [
+        "25.1個",
+        "平年値"
+      ],
+      "visual": "積乱雲の巨大な塔を横からとらえた映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_y251"
+      ],
+      "start": 3,
+      "end": 10
+    },
+    {
+      "narration": "平均なので、年によって増えたり減ったりします。多い年も、少ない年もあります。",
+      "caption": [
+        "年によって増減する"
+      ],
+      "visual": "海面のうずが形を変えながら流れていく映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_y251"
+      ],
+      "start": 10,
+      "end": 19
+    },
+    {
+      "narration": "25.1個ずつ数えると、用意された140の名前は、およそ5〜6年で一巡します。",
+      "caption": [
+        "140個は5〜6年で一巡",
+        "25.1個 × 5〜6年"
+      ],
+      "visual": "広い海と空を同時に収めた映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_ylap"
+      ],
+      "start": 19,
+      "end": 28
+    },
+    {
+      "narration": "台風は、1年に平均して25.1個。これが日本の平年値です。",
+      "caption": [
+        "1年に平均25.1個",
+        "日本の平年値"
+      ],
+      "visual": "夕暮れの海に光が落ちる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_y251"
+      ],
+      "start": 28,
+      "end": 35
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_y251",
+      "statement": "台風の年間発生数の平年値は25.1個",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "気象庁「台風の名前」のページで「台風の年間発生数の平年値は25.1個です」を確認した"
+    },
+    {
+      "id": "c_ylap",
+      "statement": "140個のアジア名は5〜6年で一巡する",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "同ページの「おおむね5から6年で台風のアジア名が一巡する」を確認した"
+    }
+  ],
+  "needs_research": []
+}
