@@ -19,7 +19,8 @@
       "claim_ids": [
         "c_pop_est"
       ],
-      "vid": "assets/population_2026/video/clip1.mp4"
+      "vid": "assets/population_2026/video/clip1.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "切っていません。1億2243万人です。出典は総務省統計局。",
@@ -29,7 +30,8 @@
       "claim_ids": [
         "c_pop_est"
       ],
-      "vid": "assets/population_2026/video/clip2.mp4"
+      "vid": "assets/population_2026/video/clip2.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "前の年より53万人減りました。率にして0.43%です。",
@@ -39,7 +41,8 @@
       "claim_ids": [
         "c_pop_diff"
       ],
-      "vid": "assets/population_2026/video/clip3.mp4"
+      "vid": "assets/population_2026/video/clip3.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "確定値は、2026年6月1日で1億2259万8千人。",
@@ -49,7 +52,8 @@
       "claim_ids": [
         "c_pop_conf"
       ],
-      "vid": "assets/population_2026/video/clip4.mp4"
+      "vid": "assets/population_2026/video/clip4.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "65歳以上29.5%、75歳以上17.5%、15歳未満10.7%です。",
@@ -59,7 +63,8 @@
       "claim_ids": [
         "c_pop_age"
       ],
-      "flip": true
+      "flip": true,
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "減ってはいますが、まだ1億2千万人を超えています。減る速さは、年に53万人です。",
@@ -70,7 +75,8 @@
         "c_pop_est",
         "c_pop_diff"
       ],
-      "vid": "assets/population_2026/video/clip5.mp4"
+      "vid": "assets/population_2026/video/clip5.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     }
   ],
   "cta": false,

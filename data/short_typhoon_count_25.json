@@ -17,17 +17,19 @@
       "claim_ids": [
         "c_y251"
       ],
-      "vid": "assets/typhoon_count_25/video/clip1.mp4"
+      "vid": "assets/typhoon_count_25/video/clip1.mp4",
+      "src_small": "出典: 気象庁「台風の名前」"
     },
     {
-      "text": "平年値で、25.1個です。気象庁が公表している年平均の数です。",
+      "text": "平年値で、25.1個です。気象庁が公表している値です。",
       "big": "25.1個",
       "sub": "",
       "art": "assets/typhoon_count_25/art.png",
       "claim_ids": [
         "c_y251"
       ],
-      "vid": "assets/typhoon_count_25/video/clip2.mp4"
+      "vid": "assets/typhoon_count_25/video/clip2.mp4",
+      "src_small": "出典: 気象庁「台風の名前」"
     },
     {
       "text": "平均なので、年によって増えたり減ったりします。多い年も、少ない年もあります。",
@@ -37,7 +39,8 @@
       "claim_ids": [
         "c_y251"
       ],
-      "vid": "assets/typhoon_count_25/video/clip3.mp4"
+      "vid": "assets/typhoon_count_25/video/clip3.mp4",
+      "src_small": "出典: 気象庁「台風の名前」"
     },
     {
       "text": "25.1個ずつ数えると、用意された140の名前は、およそ5〜6年で一巡します。",
@@ -47,17 +50,19 @@
       "claim_ids": [
         "c_ylap"
       ],
-      "vid": "assets/typhoon_count_25/video/clip4.mp4"
+      "vid": "assets/typhoon_count_25/video/clip4.mp4",
+      "src_small": "出典: 気象庁「台風の名前」"
     },
     {
-      "text": "台風は、1年に平均して25.1個。これが日本の平年値です。",
+      "text": "台風は、1年に平均して25.1個。これが平年値です。",
       "big": "1年に平均25.1個",
       "sub": "",
       "art": "assets/typhoon_count_25/art.png",
       "claim_ids": [
         "c_y251"
       ],
-      "vid": "assets/typhoon_count_25/video/clip5.mp4"
+      "vid": "assets/typhoon_count_25/video/clip5.mp4",
+      "src_small": "出典: 気象庁「台風の名前」"
     }
   ],
   "cta": false,

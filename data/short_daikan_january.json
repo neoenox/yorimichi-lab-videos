@@ -11,8 +11,8 @@
   "art": "assets/daikan_january/art.png",
   "scenes": [
     {
-      "text": "大寒は、一年で一番寒い日？",
-      "big": "大寒は一番寒い日？",
+      "text": "大寒って、本当に一番寒い日？",
+      "big": "大寒＝一番寒い日？",
       "sub": "",
       "art": "assets/daikan_january/art.png",
       "claim_ids": [
@@ -23,7 +23,7 @@
     {
       "text": "大寒は、太陽の位置で決まる二十四節気の一つ。2027年は1月20日です。",
       "big": "二十四節気の一つ",
-      "sub": "2027年は1月20日",
+      "sub": "",
       "art": "assets/daikan_january/art.png",
       "claim_ids": [
         "c_dk_def"
@@ -32,7 +32,7 @@
     },
     {
       "text": "東京の平年値で最低気温を並べると、1月18日から28日まで、ずっと1.1度です。",
-      "big": "1月18〜28日が1.1℃",
+      "big": "最低気温1.1℃が11日間",
       "sub": "",
       "art": "assets/daikan_january/fig_jan_min.png",
       "claim_ids": [
@@ -41,7 +41,7 @@
       "flip": true
     },
     {
-      "text": "つまり寒さの底は1日ではなく、11日間つづく時期です。",
+      "text": "つまり東京の平年値では、寒さの底が11日つづきます。",
       "big": "寒さの底は11日間",
       "sub": "",
       "art": "assets/daikan_january/art.png",
@@ -61,8 +61,8 @@
       "vid": "assets/daikan_january/video/clip4.mp4"
     },
     {
-      "text": "大寒は通過点。寒さの底は、およそ10日つづきます。",
-      "big": "寒さの底は約10日",
+      "text": "大寒は通過点。寒さの底は、11日つづきます。",
+      "big": "寒さの底は11日間",
       "sub": "",
       "art": "assets/daikan_january/art.png",
       "claim_ids": [
@@ -98,6 +98,6 @@
     }
   ],
   "needs_research": [],
-  "head": "大寒は、一年で一番寒い日？",
+  "head": "大寒って、本当に一番寒い日？",
   "created_at": "2026-12-09"
 }

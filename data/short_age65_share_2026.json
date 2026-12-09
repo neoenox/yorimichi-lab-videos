@@ -20,7 +20,8 @@
       "claim_ids": [
         "c_age65"
       ],
-      "vid": "assets/age65_share_2026/video/clip1.mp4"
+      "vid": "assets/age65_share_2026/video/clip1.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "29.5%です。3人に1人が65歳以上です。出典は総務省統計局。",
@@ -30,7 +31,8 @@
       "claim_ids": [
         "c_age65"
       ],
-      "vid": "assets/age65_share_2026/video/clip2.mp4"
+      "vid": "assets/age65_share_2026/video/clip2.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "75歳以上が17.5%。65歳以上の6割近くを占めます。",
@@ -40,7 +42,8 @@
       "claim_ids": [
         "c_age75"
       ],
-      "vid": "assets/age65_share_2026/video/clip3.mp4"
+      "vid": "assets/age65_share_2026/video/clip3.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "15〜64歳は59.8%。65歳以上とほぼ2対1です。",
@@ -50,7 +53,8 @@
       "claim_ids": [
         "c_work"
       ],
-      "vid": "assets/age65_share_2026/video/clip4.mp4"
+      "vid": "assets/age65_share_2026/video/clip4.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "15歳未満は1312万人で10.7%。高齢者は子どもの約3倍です。",
@@ -60,7 +64,8 @@
       "claim_ids": [
         "c_child"
       ],
-      "flip": true
+      "flip": true,
+      "src_small": "出典: 総務省統計局「人口推計」"
     },
     {
       "text": "3人に1人が65歳以上。これがいまの日本の構成です。",
@@ -71,7 +76,8 @@
         "c_age65",
         "c_pop"
       ],
-      "vid": "assets/age65_share_2026/video/clip5.mp4"
+      "vid": "assets/age65_share_2026/video/clip5.mp4",
+      "src_small": "出典: 総務省統計局「人口推計」"
     }
   ],
   "cta": false,
