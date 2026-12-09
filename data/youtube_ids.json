@@ -1966,39 +1966,44 @@
   "deleted": []
  },
  "short_population_2026": {
-  "video_id": "2P3pWZQyQ1M",
+  "video_id": "dNiuHkGRHWI",
   "privacy": "private",
   "via": "api",
   "superseded": [
-   "cf7ctN8_rbI"
+   "cf7ctN8_rbI",
+   "2P3pWZQyQ1M"
   ],
   "deleted": [
    "ehi6F3eawAs"
   ]
  },
  "short_age65_share_2026": {
-  "video_id": "sWMVH6rOcXE",
+  "video_id": "x63gtdi327c",
   "privacy": "private",
   "via": "api",
   "superseded": [
-   "kAOzRj3-tio"
+   "kAOzRj3-tio",
+   "sWMVH6rOcXE"
   ],
   "deleted": []
  },
  "short_typhoon_names_140": {
-  "video_id": "aOpcs_JlYHQ",
+  "video_id": "tOpxWGrxwbE",
   "privacy": "private",
   "via": "api",
   "superseded": [
-   "VLWYC0OrSds"
+   "VLWYC0OrSds",
+   "aOpcs_JlYHQ"
   ],
   "deleted": []
  },
  "short_typhoon_count_25": {
-  "video_id": "DBuvdm3at7g",
+  "video_id": "e29FARzVJuQ",
   "privacy": "private",
   "via": "api",
-  "superseded": [],
+  "superseded": [
+   "DBuvdm3at7g"
+  ],
   "deleted": []
  }
 }
