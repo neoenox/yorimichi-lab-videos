@@ -1,0 +1,107 @@
+{
+  "title": "大寒は一番寒い日？ 東京の平年値では1月18〜28日が同じ寒さ",
+  "hook": "大寒は、一年で一番寒い日？ 東京では、18日から28日まで同じ寒さです。",
+  "duration_sec": 39,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "大寒は、一年で一番寒い日？",
+      "caption": [
+        "大寒は一番寒い日？"
+      ],
+      "visual": "霜の降りた住宅街の屋根を朝の光が照らす映像（AI生成動画・イメージ）。湯気の立つ窓が並ぶ",
+      "claim_ids": [
+        "c_dk_def"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 10,
+      "narration": "大寒は、太陽の位置で決まる二十四節気の一つ。2027年は1月20日です。",
+      "caption": [
+        "二十四節気の一つ",
+        "2027年は1月20日"
+      ],
+      "visual": "夜明け前の空をゆっくり流れる雲と、地平線近くの淡い光の映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dk_def"
+      ]
+    },
+    {
+      "start": 10,
+      "end": 19,
+      "narration": "東京の平年値で最低気温を並べると、1月18日から28日まで、ずっと1.1度です。",
+      "caption": [
+        "1月18〜28日が1.1℃",
+        "東京の平年値"
+      ],
+      "visual": "凍った路面に白い息が立ちのぼる街角の映像（AI生成動画・イメージ）。日別気温の図は前景のフリップで重ねる",
+      "claim_ids": [
+        "c_dk_min"
+      ]
+    },
+    {
+      "start": 19,
+      "end": 25,
+      "narration": "つまり寒さの底は1日ではなく、11日間つづく時期です。",
+      "caption": [
+        "寒さの底は11日間"
+      ],
+      "visual": "夕暮れの商店街、肩をすぼめて歩く人々の後ろ姿（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dk_min"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 33,
+      "narration": "平均気温も、1月21日と22日が5.1度で、1月で最も低くなります。",
+      "caption": [
+        "平均気温の最低は5.1℃"
+      ],
+      "visual": "雪の残る公園のベンチと、白く曇った空の映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dk_avg"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 39,
+      "narration": "大寒は通過点。寒さの底は、およそ10日つづきます。",
+      "caption": [
+        "寒さの底は約10日"
+      ],
+      "visual": "夜明けの街並みを遠景でとらえ、空がゆっくり明るくなる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dk_min",
+        "c_dk_avg"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_dk_def",
+      "statement": "大寒は太陽の黄経が300度になる二十四節気の一つで、2027年は1月20日16時30分",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html",
+      "evidence_note": "国立天文台「暦要項」令和9年(2027)の二十四節気の表で「大寒 300度 1月20日 16時30分」を確認した"
+    },
+    {
+      "id": "c_dk_min",
+      "statement": "東京の1月の最低気温の平年値は、1月18日から28日まで1.1℃で最も低い（1991〜2020年の平均）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+      "evidence_note": "気象庁「平年値（日ごとの値）」東京・1月の表で、18日〜28日の最低気温欄がすべて1.1、1日は1.8、31日は1.3であることを確認した"
+    },
+    {
+      "id": "c_dk_avg",
+      "statement": "東京の1月の平均気温の平年値は、21日と22日が5.1℃で最も低い",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+      "evidence_note": "同じ表の平均気温欄で、21日・22日が5.1、他の日は5.2以上であることを確認した"
+    }
+  ],
+  "needs_research": []
+}
