@@ -94,9 +94,11 @@
 - 注意: この方法はプロファイルを排他で使う。CDP 用の Chrome が起動しているとプロファイルがロックされるので、先に閉じる。`scripts/ask_studio.py` は CDP 接続に失敗したら自動でこの方法に切り替える。
 - 確認: 起動後に `https://studio.youtube.com/` が `channel/UCN_do9fcssctmkrNsRWOO9A` へリダイレクトされ、ダッシュボードの本文が取れた。
 
-## 2026-12-09 12/12 の公開予約が3本・うち2本が 00:00
+## 2026-12-09 12/12 の公開予約が3本・うち2本が 00:00 → 09:12 に枠へ修正済み
 
-- 2026-12-12 00:00 に `8ZZZsZBZ9Ms`（新幹線の遅延）と `IyQZd2l76kg`（月の自転）が予約されている。どちらも台帳に `slug` が無い（手動アップロードの作り直し）。
-- 2026-12-12 20:00 に `short_oshogatsu_ocean`（`WFefhqrxS84`）。12/12 は3本になる。
-- 公開枠は 12:00 / 20:00 の1日2本なので、00:00 は枠外。意図したものか確認が必要。
-- `short_moon_synchronous` の台帳は `pf5iG1Ifaaw`（12/07 22:13・非公開・再生0）を指したままで、予約済みの実体は `IyQZd2l76kg`。作り直しのときに台帳を更新していない。
+- 発見時: 2026-12-12 00:00 に `8ZZZsZBZ9Ms`（新幹線の遅延）と `IyQZd2l76kg`（月の自転）が予約され、12/12 20:00 に `short_oshogatsu_ocean`（`WFefhqrxS84`）。12/12 が3本、うち2本が 00:00 で枠外だった。
+- **修正（2026-12-09 09:12）**: `8ZZZsZBZ9Ms` → 12/12 12:00、`IyQZd2l76kg` → 12/13 12:00。これで 12/12・12/13 とも 12:00 / 20:00 の2本に揃った。
+- 方法: `.venv\Scripts\python.exe scripts/yt_api.py schedule <video_id> "2026-12-12 12:00"`。**予約済み（private + publishAt）の動画は API で日時を変更できる**（`videos.update` の `status.publishAt`）。Studio 画面の操作は不要。実行後に `videos.list(part='status')` で読み直して確認した。
+- 00:00 になったのは、どちらも台帳（`data/youtube_ids.json`）に無い手動アップロードの作り直しで、アップロード時に枠を指定していなかったため。
+- `short_moon_synchronous` の台帳は `pf5iG1Ifaaw`（12/07 22:13・非公開・再生0）を指したままで、予約済みの実体は `IyQZd2l76kg`。作り直しのときに台帳を更新していない（`slug` 空のまま）。
+- 残る穴: 12/14 12:00 が空（20:00 は `Qx5DlWFNn1w`）。

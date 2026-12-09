@@ -8,7 +8,7 @@
 2026-12-07 に Ask Studio へ戦略を聞き、Studio画面確認値とAI回答を分離して戦略文書へ反映した経緯は [`CHANNEL_STRATEGY_20261207.md`](CHANNEL_STRATEGY_20261207.md)。入力プロンプトは [`research/20261207_ask_studio_strategy_prompt.md`](research/20261207_ask_studio_strategy_prompt.md)。
 2026-12-09 の戦略更新は [`CHANNEL_STRATEGY_20261209.md`](CHANNEL_STRATEGY_20261209.md)。画面確認値（4.2万回・132.2時間・登録65）と Ask Studio 回答（継続率・流入元）を分離し、**流入元が画面カード（検索54%）とAI回答（ショートフィード93.75%）で食い違う**点を未解決として記録した。のちに詳細モードのトラフィック ソース表（ショート フィード 40,213＝93.8% / 検索 1,813＝4.2%）で**AIの数字が正しい**と確定した。プロンプトは [`research/20261209_ask_studio_strategy_prompt.md`](research/20261209_ask_studio_strategy_prompt.md)。`scripts/ask_studio.py` は複数行の質問で本文照合に失敗していたため、空白正規化して照合するよう修正（Playwright は 1.65.3 へ更新。1.58 は Chrome 158 の `Browser.setDownloadBehavior` 変更で `connect_over_cdp` が失敗する）。**1.65.3 でも Chrome 158 では同じエラーになるため、`ask_studio.py` は `launch_persistent_context` に自動で切り替える**（CDP 用 Chrome は閉じておく）。
 計測台帳の作り方と10分ルーティンは [`SHORT_METRICS_LEDGER.md`](SHORT_METRICS_LEDGER.md)（`scripts/yt_api.py stats --csv data/short_ledger.csv` → `due48` → `audit`。手入力列は video_id で引き継ぐ。アップロード プレイリストの重複は video_id で除去）。台帳に `publishAt` が無いのに公開済みだった2本（`short_jyoya_108` 272回・`shitsugyoritsu_2026_10` 126回）をこの作業で修正した。
-非公開77本の分類（予約済み12 / 未公開40 / 台帳に無い9 / 旧版7 / superseded 5 / 公開後に非公開化4）と、12/12 に3本・うち2本が 00:00 予約という枠外の実例は [`PRIVATE_VIDEO_AUDIT_20261209.md`](PRIVATE_VIDEO_AUDIT_20261209.md)。
+非公開77本の分類（予約済み12 / 未公開40 / 台帳に無い9 / 旧版7 / superseded 5 / 公開後に非公開化4）は [`PRIVATE_VIDEO_AUDIT_20261209.md`](PRIVATE_VIDEO_AUDIT_20261209.md)。12/12 に3本・うち2本が 00:00 予約だった枠外の実例もここにあり、**2026-12-09 09:12 に API で 12/12 12:00 / 12/13 12:00 へ移して解決済み**（方法は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「予約済み Shorts の公開日時は API で変更できる」節）。
 12/15〜12/21 の題材14本（江戸4 / 統計3 / お金3 / 天文2 / 地理2、冒頭数字つき、一次資料の当たり）は [`TOPICS_20261215.md`](TOPICS_20261215.md)。数字の確認済み・未確認を列で分けてある。
 2026-12-07 の新規 Shorts 4本（fuji / everest / winter / longest_river）のレンダリング、尺の実測と短縮、pre-commit の `claim_ids` 必須、freevideo の所要時間、実フレーム・音声の確認手順、MBS 出典のアーカイブ照合は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: 新規 Shorts 4本のレンダリングと実フレーム確認」節。
 2026-12-07 に APIクォータ(429)とトークン失効で API 投稿が不可になり、Chrome/CDP 9333 の Studio 画面から4本を投稿・字幕・予約した手順（contenteditable への type、日付ピッカー、字幕の file chooser、空字幕ワーニングの再試行）と4本のID・予約は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「2026-12-07: APIを使わずStudioから4本を投稿・字幕・予約」節。
@@ -134,6 +134,7 @@ h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査�
 
 ### 公開
 - API は**常に private** でアップロード。公開は Studio（または `studio_cdp.py publish`）
+- **予約済み（`private` + `publishAt`）の公開日時は後から API で変えられる**。`python scripts/yt_api.py schedule <video_id> "YYYY-MM-DD HH:MM"`（日本時間）→ `videos.list(part='status')` で読み直して確認。Studio の日時ピッカー自動操作は `完了` が disabled で詰まりやすいので使わない（2026-12-09 実測）
 - 公開判定は `https://www.youtube.com/oembed?url=...&format=json` が **200/403** で確認できる
 - API クォータは**残量で落ち方が変わる**（captions 400 units が落ちても videos.update 50 units は通ることがある）
 - 1日のクォータ回復は太平洋時間の深夜（日本時間の夕方ごろ）
