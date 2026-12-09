@@ -1384,3 +1384,11 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
 - 症状2: CDP の Chrome が起動していないと `connect_over_cdp: connect ECONNREFUSED 127.0.0.1:9333` で落ちる。フォールバック条件が `setDownloadBehavior` / `Browser context` しか見ていなかった。`ECONNREFUSED` と `connect_over_cdp` も対象に追加し、同じプロファイルの `launch_persistent_context` へ落ちるようにした。
 - 実行環境: **`.venv` には playwright が入っていない**。`C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe` を使う（3.12.10 + playwright 3.11/3.12 系で動作確認）。
 - 副産物: Studio の **詳細モードは自動操作で開ける**（クリック後の URL は `.../analytics/hub_overview/explore?...&dimension=VIDEO&t_metrics=...`）。ただし `/analytics/advanced` を直接開くと「エラーが発生しました。」になる。指標の追加と CSV エクスポートは未確認（人が1分で確かめられる）。
+
+## 2026-12-09: ask_studio.py が "element is inert" で落ちる
+
+- 症状: `box.first.fill(question)` が `Locator.fill: element is inert` で失敗し、20回リトライして落ちる。
+- 原因1: Ask Studio のパネルは開いてから入力欄が出るまで**10〜20秒**かかる。従来は2秒×3回しか待っていなかった。
+- 原因2: パネル開閉のアニメーション中は祖先要素に `inert` が付き、`visible` でも入力できない。
+- 対処: 入力欄が出るまで最大30秒ポーリング（5回に1回「Ask Studio」ボタンを押す）。出た後も `closest('[inert]')` が外れるまで最大10秒待ってから `fill` する。
+- 確認: 2026-12-09 の2回の質問（公開計画・次の4本）が通った。

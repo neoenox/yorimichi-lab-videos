@@ -85,13 +85,26 @@ def norm(s):
 
 
 def ask(page, question):
-    for _ in range(3):
+    # Ask Studio のパネルは開いてから入力欄が出るまで数秒かかる（10〜20秒かかることもある）。
+    for i in range(30):
         if page.locator(INPUT_SELECTOR).count():
             break
-        page.get_by_role('button', name='Ask Studio').first.click(timeout=30000)
-        page.wait_for_timeout(2000)
+        if i % 5 == 0:
+            try:
+                page.get_by_role('button', name='Ask Studio').first.click(timeout=15000)
+            except Exception:
+                pass  # すでに開いている場合はボタンが無い
+        page.wait_for_timeout(1000)
     box = page.locator(INPUT_SELECTOR)
     box.first.wait_for(state='visible', timeout=30000)
+    # パネル開閉のアニメーション中は祖先に inert が付き、fill が "element is inert" で落ちる。
+    for _ in range(20):
+        inert = page.evaluate(
+            "s => { const e = document.querySelector(s); return !e || e.closest('[inert]') !== null; }",
+            INPUT_SELECTOR)
+        if not inert:
+            break
+        page.wait_for_timeout(500)
     box.first.fill(question)
     box.first.press('Enter')
     q = norm(question)
