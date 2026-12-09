@@ -290,7 +290,7 @@ def cmd_list():
         print(v['id'], v['status']['privacyStatus'], v['snippet']['title'])
 
 
-MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'api_avg_view_48h', 'headline_num', 'note')
+MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'api_avg_view_48h', 'studio_retention', 'headline_num', 'note')
 
 
 def _duration_sec(iso):
