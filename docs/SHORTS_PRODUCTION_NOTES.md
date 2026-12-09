@@ -1360,3 +1360,20 @@ Wikipedia の脚注にある `https://www.mbs.jp/news/feature/specialist/article
 | `short_fuji_height` | `axm1a5UviU0` | 2026-12-08 12:00 | `2026-12-08T03:00:00Z` |
 | `short_winter_sun_distance` | `5vllxtJ91JY` | 2026-12-09 12:00 | `2026-12-09T03:00:00Z` |
 moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だが、data/short_moon_synchronous.json 未生成、pron.json 未生成、assets/moon_synchronous/ 未生成、全シーン背景が静止画 art.png で v1.2（背景は動画のみ）に違反、CHANNEL_STRATEGY_20261207.md §5-3 でオーナー判断「既出の月の自転Shortと重複、角度を変えるか優先度を下げる」。このため制作を保留する。再開条件は「角度を『同じ面が見える理由』に絞り、AI 動画背景と data spec と claim_ids を揃えた上で check / evidence / bg-check を通すこと」。
+
+## 2026-12-09: 予約済み Shorts の公開日時は API で変更できる（12/12 の 00:00 を枠へ修正）
+
+- 症状: 12/12 に3本（00:00 / 00:00 / 20:00）予約されていた。公開枠は 12:00 / 20:00 の2本なので 2本が枠外。
+- 前提の誤り: 「予約変更は API ではできず Studio 画面での操作になる」は**誤り**。`private` + `publishAt` の動画は `videos.update(part='status')` で日時を書き換えられる。既存の `scripts/yt_api.py schedule` がそのまま使える。
+- 実行（日本時間で指定。UTC へ自動変換される）:
+
+  ```powershell
+  .venv\Scripts\python.exe scripts/yt_api.py schedule 8ZZZsZBZ9Ms "2026-12-12 12:00"
+  .venv\Scripts\python.exe scripts/yt_api.py schedule IyQZd2l76kg "2026-12-13 12:00"
+  ```
+
+- 出力は `8ZZZsZBZ9Ms private 公開予約(日本時間): 2026-12-12 12:00 -> 2026-12-12T03:00:00Z`。確認は `videos().list(part='status', id=...)` で `publishAt` を読み直す（API の応答を信じず、読み直しで確かめる）。
+- クォータ: `videos.update` は1本50 units。2本で100 units。
+- 原因: 00:00 になっていた2本は `data/youtube_ids.json` に無い**手動アップロードの作り直し**（台帳の `slug` が空）。アップロード時に枠を指定していないと 00:00 になる。
+- 注意: Studio 画面の日時ピッカーを自動操作しようとすると `完了` ボタンが disabled のままで詰まる（`#time-of-day-container input` に 12:00 を入れても `doneDisabled: true`、日付を変えると enabled になる）。画面操作より API の方が速くて確実。
+- 修正後の枠（2026-12-09 09:12 時点）: 12/12 12:00 `8ZZZsZBZ9Ms` / 20:00 `WFefhqrxS84`、12/13 12:00 `IyQZd2l76kg` / 20:00 `9_oO0obvdRE`、12/14 20:00 `Qx5DlWFNn1w`（**12/14 12:00 は空**）。2027-01-01 09:00 `BwubprCuzao` は枠外だが New Year 用の据え置きとして未変更。
