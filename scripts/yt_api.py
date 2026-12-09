@@ -13,7 +13,11 @@
 方針: このスクリプトは公開しない（privacyStatus は常に private）。公開は人が Studio で行う。
 認証情報は secrets/（git管理外）。アップロード済みは data/youtube_ids.json に記録し、二重投稿を防ぐ。
 """
+import json
 import socket as _socket
+import sys
+from pathlib import Path
+
 _orig_gai = _socket.getaddrinfo
 
 
@@ -24,9 +28,6 @@ def _gai_v6_first(*a, **k):
 
 
 _socket.getaddrinfo = _gai_v6_first
-
-import json, sys
-from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 SEC = R / 'secrets'
@@ -40,8 +41,8 @@ CATEGORY = '27'  # Education
 
 
 def creds():
-    from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
     c = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
     if c and c.expired and c.refresh_token:
         c.refresh(Request())
@@ -76,7 +77,7 @@ def cmd_whoami():
     for it in items:
         print(it['id'], it['snippet']['title'])
     if not any(it['id'] == CHANNEL_ID for it in items):
-        print('!! 寄り道ラボ(%s)ではありません。個人チャンネルへは上げません。auth をやり直してください' % CHANNEL_ID)
+        print(f'!! 寄り道ラボ({CHANNEL_ID})ではありません。個人チャンネルへは上げません。auth をやり直してください')
 
 
 def load_ids():
@@ -130,10 +131,10 @@ def cmd_upload(pack, dry=False, new_version=False):
     yt = service()
     if not any(it['id'] == CHANNEL_ID for it in mine(yt)):
         sys.exit('認証中のチャンネルが寄り道ラボではありません。中止')
-    body = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=CATEGORY,
-                             defaultLanguage='ja', defaultAudioLanguage='ja'),
-                status=dict(privacyStatus='private', selfDeclaredMadeForKids=False,
-                            containsSyntheticMedia=False, embeddable=True, license='youtube'))
+    body = {'snippet': {'title': title, 'description': desc, 'tags': tags, 'categoryId': CATEGORY,
+                             'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'},
+                'status': {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False,
+                            'containsSyntheticMedia': False, 'embeddable': True, 'license': 'youtube'}}
     req = yt.videos().insert(part='snippet,status', body=body,
                              media_body=MediaFileUpload(str(d / 'video.mp4'), chunksize=8 * 1024 * 1024, resumable=True))
     resp = None
@@ -156,16 +157,16 @@ def cmd_upload(pack, dry=False, new_version=False):
     vid = resp['id']
     print('video id', vid, resp['status']['privacyStatus'])
     previous = ids.get(pack, {})
-    ids[pack] = dict(video_id=vid, privacy=resp['status']['privacyStatus'], via='api',
-                     superseded=previous.get('superseded', []) + ([previous['video_id']] if previous.get('video_id') else []),
-                     deleted=previous.get('deleted', []))
+    ids[pack] = {'video_id': vid, 'privacy': resp['status']['privacyStatus'], 'via': 'api',
+                     'superseded': previous.get('superseded', []) + ([previous['video_id']] if previous.get('video_id') else []),
+                     'deleted': previous.get('deleted', [])}
     # アップロード済みIDを失わないよう原子的に記録する（失敗時は表示したIDを手動で復旧）。
     save_ids_atomic(ids)
     if (d / 'thumbnail.jpg').exists():
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(d / 'thumbnail.jpg'))).execute()
         print('thumbnail ok')
     if (d / 'subtitles_ja.srt').exists():
-      yt.captions().insert(part='snippet', body=dict(snippet=dict(videoId=vid, language='ja', name='', isDraft=False)),
+      yt.captions().insert(part='snippet', body={'snippet': {'videoId': vid, 'language': 'ja', 'name': '', 'isDraft': False}},
                          media_body=MediaFileUpload(str(d / 'subtitles_ja.srt'), mimetype='application/octet-stream')).execute()
       print('captions ok')
 
@@ -183,28 +184,31 @@ def cmd_finish(pack, vid, at=None):
         sys.exit('認証中のチャンネルが寄り道ラボではありません。中止')
     ids = load_ids()
     old = ids.get(pack, {}).get('video_id')
-    status = dict(privacyStatus='private', selfDeclaredMadeForKids=False, embeddable=True, license='youtube')
+    status = {'privacyStatus': 'private', 'selfDeclaredMadeForKids': False, 'embeddable': True, 'license': 'youtube'}
     if at:
         import datetime as dt
         t = dt.datetime.strptime(at, '%Y-%m-%d %H:%M') - dt.timedelta(hours=9)
         status['publishAt'] = t.strftime('%Y-%m-%dT%H:%M:00Z')
     else:   # 予約済みの動画に finish しても、公開予約を消さない
         cur = yt.videos().list(part='status', id=vid).execute()['items'][0]['status']
-        if cur.get('publishAt'): status['publishAt'] = cur['publishAt']
-    yt.videos().update(part='snippet,status', body=dict(id=vid, snippet=dict(title=title, description=desc, tags=tags, categoryId=CATEGORY,
-                       defaultLanguage='ja', defaultAudioLanguage='ja'), status=status)).execute()
+        if cur.get('publishAt'):
+            status['publishAt'] = cur['publishAt']
+    yt.videos().update(part='snippet,status', body={'id': vid, 'snippet': {'title': title, 'description': desc, 'tags': tags, 'categoryId': CATEGORY,
+                       'defaultLanguage': 'ja', 'defaultAudioLanguage': 'ja'}, 'status': status}).execute()
     print('metadata ok', status.get('publishAt', ''))
     if (d / 'thumbnail.jpg').exists():
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(d / 'thumbnail.jpg'))).execute(); print('thumbnail ok')
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(d / 'thumbnail.jpg'))).execute()
+        print('thumbnail ok')
     if (d / 'subtitles_ja.srt').exists():
-        yt.captions().insert(part='snippet', body=dict(snippet=dict(videoId=vid, language='ja', name='', isDraft=False)),
-                             media_body=MediaFileUpload(str(d / 'subtitles_ja.srt'), mimetype='application/octet-stream')).execute(); print('captions ok')
+        yt.captions().insert(part='snippet', body={'snippet': {'videoId': vid, 'language': 'ja', 'name': '', 'isDraft': False}},
+                             media_body=MediaFileUpload(str(d / 'subtitles_ja.srt'), mimetype='application/octet-stream')).execute()
+        print('captions ok')
 
     # API の全工程が完了するまで旧版を削除候補にしない。
     if old != vid:
-        ids[pack] = dict(video_id=vid, privacy='private', via='browser',
-                         superseded=ids.get(pack, {}).get('superseded', []) + ([old] if old else []),
-                         deleted=ids.get(pack, {}).get('deleted', []))
+        ids[pack] = {'video_id': vid, 'privacy': 'private', 'via': 'browser',
+                         'superseded': ids.get(pack, {}).get('superseded', []) + ([old] if old else []),
+                         'deleted': ids.get(pack, {}).get('deleted', [])}
         save_ids_atomic(ids)
         print('ledger', pack, old, '->', vid)
 
@@ -220,7 +224,7 @@ def cmd_delete_superseded():
     ids = load_ids()
     pending = []
     quota_exceeded = False
-    for pack, rec in ids.items():
+    for rec in ids.values():
         for vid in list(rec.get('superseded', [])):
             try:
                 items = yt.videos().list(part='status,snippet', id=vid).execute().get('items', [])
@@ -271,9 +275,9 @@ def cmd_schedule(video_id, when, synthetic=None):
     if not any(it.get('id') == CHANNEL_ID for it in mine(yt)):
         sys.exit('認証中のチャンネルが寄り道ラボではありません。中止')
     cur = yt.videos().list(part='status', id=video_id).execute()['items'][0]['status']
-    body = dict(id=video_id, status=dict(privacyStatus='private', publishAt=utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
-                                         selfDeclaredMadeForKids=cur.get('selfDeclaredMadeForKids', False), embeddable=cur.get('embeddable', True),
-                                         license=cur.get('license', 'youtube'), containsSyntheticMedia=(cur.get('containsSyntheticMedia', False) if synthetic is None else synthetic)))
+    body = {'id': video_id, 'status': {'privacyStatus': 'private', 'publishAt': utc.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                                         'selfDeclaredMadeForKids': cur.get('selfDeclaredMadeForKids', False), 'embeddable': cur.get('embeddable', True),
+                                         'license': cur.get('license', 'youtube'), 'containsSyntheticMedia': (cur.get('containsSyntheticMedia', False) if synthetic is None else synthetic)}}
     r = yt.videos().update(part='status', body=body).execute()
     print(video_id, r['status']['privacyStatus'], '公開予約(日本時間):', when, '->', r['status'].get('publishAt'))
 
@@ -301,7 +305,8 @@ def _duration_sec(iso):
 
 def write_ledger_csv(rows, path):
     """計測台帳 CSV を書く。手入力の列（MANUAL_COLS）は video_id で引き継ぐ。"""
-    import csv, datetime
+    import csv
+    import datetime
     path = Path(path)
     manual = {}
     prev = {}
@@ -350,8 +355,10 @@ def cmd_stats(csv_path=None):
     ids, tok = [], None
     while True:
         r = yt.playlistItems().list(part='contentDetails', playlistId=up, maxResults=50, pageToken=tok).execute()
-        ids += [i['contentDetails']['videoId'] for i in r['items']]; tok = r.get('nextPageToken')
-        if not tok: break
+        ids += [i['contentDetails']['videoId'] for i in r['items']]
+        tok = r.get('nextPageToken')
+        if not tok:
+            break
     ids = list(dict.fromkeys(ids))  # アップロード プレイリストに同じ動画が重複して入ることがある
     rows = []
     for k in range(0, len(ids), 50):
@@ -359,9 +366,9 @@ def cmd_stats(csv_path=None):
             t = v['status'].get('publishAt') or v['snippet']['publishedAt']
             jst = datetime.datetime.strptime(t[:16], '%Y-%m-%dT%H:%M') + datetime.timedelta(hours=9)
             st = v.get('statistics', {})
-            rows.append(dict(published=jst.strftime('%Y-%m-%d %H:%M'), privacy=v['status']['privacyStatus'],
-                             views=st.get('viewCount', '-'), likes=st.get('likeCount', '-'),
-                             duration=v['contentDetails']['duration'], id=v['id'], title=v['snippet']['title']))
+            rows.append({'published': jst.strftime('%Y-%m-%d %H:%M'), 'privacy': v['status']['privacyStatus'],
+                             'views': st.get('viewCount', '-'), 'likes': st.get('likeCount', '-'),
+                             'duration': v['contentDetails']['duration'], 'id': v['id'], 'title': v['snippet']['title']})
     if csv_path:
         write_ledger_csv(rows, csv_path)
     for r in sorted(rows, key=lambda z: z['published']):
@@ -375,7 +382,8 @@ def cmd_due48(csv_path='data/short_ledger.csv', done_after=48, late_after=168):
     retention_48h が空の行を「記入待ち」として出す。7日を過ぎた行は
     「取り逃し」に分ける（48時間時点の値は後から取れない）。
     """
-    import csv, datetime
+    import csv
+    import datetime
     path = Path(csv_path)
     if not path.exists():
         sys.exit(f'{path} がありません。先に `stats --csv {csv_path}` を実行してください')
@@ -413,7 +421,9 @@ def cmd_due48(csv_path='data/short_ledger.csv', done_after=48, late_after=168):
 
 def cmd_audit(csv_path='data/short_ledger.csv'):
     """非公開動画を分類して出す（削除はしない）。棚卸しの入口。"""
-    import csv, datetime, collections
+    import collections
+    import csv
+    import datetime
     path = Path(csv_path)
     if not path.exists():
         sys.exit(f'{path} がありません。先に `stats --csv {csv_path}` を実行してください')
@@ -464,12 +474,14 @@ def cmd_redesc(pack):
     yt = service()
     if not any(it.get('id') == CHANNEL_ID for it in mine(yt)):
         sys.exit('認証中のチャンネルが寄り道ラボではありません。中止')
-    ids = load_ids(); vid = ids[pack]['video_id']
+    ids = load_ids()
+    vid = ids[pack]['video_id']
     v = yt.videos().list(part='snippet', id=vid).execute()['items'][0]
     desc = (R / 'upload' / pack / 'description.txt').read_text(encoding='utf8').strip()
     assert len(desc) <= 5000 and '<' not in desc and '>' not in desc
     v['snippet']['description'] = desc
-    yt.videos().update(part='snippet', body=dict(id=vid, snippet=v['snippet'])).execute(); print('description updated', pack, vid)
+    yt.videos().update(part='snippet', body={'id': vid, 'snippet': v['snippet']}).execute()
+    print('description updated', pack, vid)
 
 
 if __name__ == '__main__':
