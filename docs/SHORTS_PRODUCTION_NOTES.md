@@ -1392,3 +1392,21 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
 - 原因2: パネル開閉のアニメーション中は祖先要素に `inert` が付き、`visible` でも入力できない。
 - 対処: 入力欄が出るまで最大30秒ポーリング（5回に1回「Ask Studio」ボタンを押す）。出た後も `closest('[inert]')` が外れるまで最大10秒待ってから `fill` する。
 - 確認: 2026-12-09 の2回の質問（公開計画・次の4本）が通った。
+## 2026-12-09: 予約済み Shorts の音量・字幕を再レンダリングせずに機械検査する
+
+- 目的: `data/production_status.md` に残っていた「音量の機械検査も未」を埋める。**聴感確認の代わりにはならない**。
+- 道具: `scripts/codex_watch.py` の `audio_report()`（ラウドネス・無音・字幕の読む速さをまとめて出す既存実装）。`frames()` と外部モデル呼び出しは使わない。
+- ffmpeg/ffprobe は PATH に無い。`tools/ffmpeg/bin` を先頭に足す。
+- 実行例（`audio_report` だけを呼ぶ一時スクリプト）:
+
+  ```python
+  import os, importlib.util, pathlib
+  ROOT = pathlib.Path(r"E:\rekishikaisetu-honnoji")
+  os.environ["PATH"] = str(ROOT/"tools"/"ffmpeg"/"bin") + os.pathsep + os.environ["PATH"]
+  spec = importlib.util.spec_from_file_location("cw", ROOT/"scripts"/"codex_watch.py")
+  cw = importlib.util.module_from_spec(spec); spec.loader.exec_module(cw)
+  cw.audio_report(ROOT/"out"/f"short_{slug}.mp4", ROOT/"out"/f"short_{slug}_subtitles.srt", outdir)
+  ```
+
+- 2026-12-09 の実測（予約済み5本）: I は -14.2〜-13.8 LUFS、True Peak は -1.5〜-1.4 dBFS、-45dB で1.2秒以上の無音なし、9.5字/秒超・42字超・2秒超の字幕途切れなし。表は `data/production_status.md`。
+- **落とし穴**: AI レビューの指摘は「そのとき添付したファイル」に紐づく。再レンダリング後に古い指摘をそのまま「未対応」として残すと、存在しない欠陥を追い続ける（#2 の「末尾約1.5秒が無音」「00:26 で字幕が先に消える」は旧版 `kAOzRj3-tio` への Gemini 指摘で、現行版では再測定して再現しないことを確認した）。指摘を残す前に、現行ファイルで同じ時刻を測り直す。
