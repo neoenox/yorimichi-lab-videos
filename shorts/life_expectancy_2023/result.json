@@ -1,0 +1,104 @@
+{
+  "title": "平均寿命は何歳？ 男81.09年・女87.14年（令和5年簡易生命表）",
+  "hook": "日本人の平均寿命は、何歳？ 男81.09年、女87.14年です。",
+  "duration_sec": 36,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "日本人の平均寿命は、何歳？",
+      "caption": [
+        "平均寿命は何歳？"
+      ],
+      "visual": "桜並木を家族が歩く映像（AI生成動画・イメージ）。木漏れ日が揺れる",
+      "claim_ids": [
+        "c_le_main"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 12,
+      "narration": "男性81.09年、女性87.14年。厚生労働省の令和5年簡易生命表です。",
+      "caption": [
+        "81.09年・87.14年"
+      ],
+      "visual": "朝の住宅街で新聞を読む高齢者と、登校する子どもの映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_le_main"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 18,
+      "narration": "前の年から、男性は0.04年、女性は0.05年伸びました。",
+      "caption": [
+        "前年より伸びた"
+      ],
+      "visual": "季節の移ろいを早回しで見せる街路樹の映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_le_diff"
+      ]
+    },
+    {
+      "start": 18,
+      "end": 23,
+      "narration": "これは0歳の子が、平均して何年生きるかを示す数字です。",
+      "caption": [
+        "0歳の平均余命"
+      ],
+      "visual": "産院の廊下に差す朝の光の映像（AI生成動画・イメージ）。人物は遠景のみ",
+      "claim_ids": [
+        "c_le_def"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 30,
+      "narration": "平均寿命は、亡くなった人の年齢を平均したものではありません。",
+      "caption": [
+        "亡くなった人の平均ではない"
+      ],
+      "visual": "公園のベンチで語らう高齢者二人の後ろ姿（AI生成動画・イメージ）。年齢別平均余命の図は前景のフリップで重ねる",
+      "claim_ids": [
+        "c_le_def"
+      ]
+    },
+    {
+      "start": 30,
+      "end": 36,
+      "narration": "平均寿命は、0歳の平均余命。だから、毎年更新されます。",
+      "caption": [
+        "0歳の平均余命"
+      ],
+      "visual": "夕暮れの団地街を遠景でとらえ、窓の明かりがともる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_le_def"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_le_main",
+      "statement": "令和5年簡易生命表の0歳の平均余命（平均寿命）は、男性81.09年、女性87.14年",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/life23/dl/life23-02.pdf",
+      "evidence_note": "厚生労働省「令和5年簡易生命表」の概況PDFで「0歳 81.09 / 87.14」の行を確認した"
+    },
+    {
+      "id": "c_le_diff",
+      "statement": "前年（令和4年）の81.05年・87.09年から、男性+0.04年、女性+0.05年伸びた",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/life23/dl/life23-02.pdf",
+      "evidence_note": "同じPDFの表で「令和4年 81.05 / 87.09」「前年との差 0.04 / 0.05」を確認した"
+    },
+    {
+      "id": "c_le_def",
+      "statement": "平均寿命は0歳の平均余命であり、死亡した人の年齢の平均ではない",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/life23/dl/life23-02.pdf",
+      "evidence_note": "同PDFの「主な年齢の平均余命」表で0歳の行が平均余命として示され、5歳76.30/82.35、10歳71.33/77.37 と年齢別に並ぶことを確認した"
+    }
+  ],
+  "needs_research": []
+}

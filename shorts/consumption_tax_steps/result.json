@@ -1,0 +1,149 @@
+{
+  "title": "消費税は何回上がった？ 3%→5%→8%→10%の4段階",
+  "hook": "消費税は何回上がった？ 答えは3回。3%、5%、8%、10%の4段階です。",
+  "duration_sec": 40,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "消費税、何回上がった？ 3回。",
+      "caption": [
+        "何回上がった？"
+      ],
+      "visual": "硬貨とレシートの接写。ピントが合ったまま、ゆっくり手前に寄る映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_count"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 9,
+      "narration": "消費税は、1989年4月に、3%で始まりました。",
+      "caption": [
+        "1989年4月 3%"
+      ],
+      "visual": "古いレジの引き出しが開き、硬貨が並ぶ接写。暖色の照明（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_intro"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 15,
+      "narration": "1997年、消費税の税率は5%へ引き上げられました。",
+      "caption": [
+        "1997年 5%"
+      ],
+      "visual": "レシートが印刷されて出てくるマクロ映像。紙がゆっくりカールする（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_5"
+      ]
+    },
+    {
+      "start": 15,
+      "end": 21,
+      "narration": "2014年には、5%から8%へ引き上げられました。",
+      "caption": [
+        "2014年 8%"
+      ],
+      "visual": "夕暮れの商店街を、カメラがゆっくり前進する映像。看板の文字は読めない（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_8"
+      ]
+    },
+    {
+      "start": 21,
+      "end": 27,
+      "narration": "そして2019年10月、消費税は10%になりました。",
+      "caption": [
+        "2019年10月 10%"
+      ],
+      "visual": "人のいないスーパーのレジ。ベルトコンベアと買い物かごを横にゆっくり流す（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_10"
+      ]
+    },
+    {
+      "start": 27,
+      "end": 33,
+      "narration": "3%、5%、8%、10%。4段階で、引き上げは3回です。",
+      "caption": [
+        "4段階・引き上げ3回"
+      ],
+      "visual": "消費税率の4段階を横並びにした年表の模式図（自作）。1989年3%、1997年5%、2014年8%、2019年10月10%。前景のフリップとして重ねる",
+      "claim_ids": [
+        "c_count",
+        "c_intro",
+        "c_5",
+        "c_8",
+        "c_10",
+        "c_reduced"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 40,
+      "narration": "現在の消費税は、社会保障の財源と位置付けられています。",
+      "caption": [
+        "社会保障の財源"
+      ],
+      "visual": "夜の街の明かりを低い位置から見上げ、ゆっくり上へパンする映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_social"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_intro",
+      "statement": "消費税は1989年（平成元年）4月に税率3%で導入された",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "2026-12-09に財務省「日本の税の歴史を教えてください。」を取得し、「税率３％の消費税が平成元年４月から導入されました」の記述を確認した"
+    },
+    {
+      "id": "c_5",
+      "statement": "1997年（平成9年）に消費税率は3%から5%へ引き上げられた",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "同じページの「消費税の充実（3％ → 5％・平成9年）を柱とする税制改革が行われました」を確認した"
+    },
+    {
+      "id": "c_8",
+      "statement": "2014年（平成26年）に消費税率は5%から8%へ引き上げられた",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "同じページの「平成26年に税率を5％から8％に引き上げ」を確認した"
+    },
+    {
+      "id": "c_10",
+      "statement": "2019年（令和元年）10月に消費税率は8%から10%へ引き上げられた",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "2026-12-09に財務省「日本の税の歴史を教えてください。」を取得し、「令和元年10月に8％から10％に引き上げられました」を確認した"
+    },
+    {
+      "id": "c_count",
+      "statement": "消費税率は3%・5%・8%・10%の4段階で、3%導入後の引き上げは1997年・2014年・2019年の3回",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "同じページの3%（平成元年4月）→5%（平成9年）→8%（平成26年）→10%（令和元年10月）の記述を数えた。導入は1回、引き上げは3回"
+    },
+    {
+      "id": "c_social",
+      "statement": "現在の消費税は社会保障の財源と位置付けられている",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_information/qanda015.html",
+      "evidence_note": "同じページの「社会保障と税の一体改革の下、消費税については…社会保障の財源と位置付け」を確認した。過去のすべての引き上げが社会保障目的だったという記述ではないため、現在の位置付けとして述べる"
+    },
+    {
+      "id": "c_reduced",
+      "statement": "2019年10月の10%への引き上げと同時に、飲食料品（お酒・外食を除く）等は8%の軽減税率となった",
+      "source_type": "primary",
+      "source_url": "https://www.mof.go.jp/tax_policy/summary/consumption/consumption_tax/index.html",
+      "evidence_note": "2026-12-09に財務省「消費税率引上げについて」を取得し、「飲食料品（お酒・外食を除く）等の税率を8％とする軽減税率制度を実施しています」を確認した"
+    }
+  ],
+  "needs_research": []
+}
