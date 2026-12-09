@@ -2012,5 +2012,12 @@
   "via": "api",
   "superseded": [],
   "deleted": []
+ },
+ "short_consumption_tax_steps": {
+  "video_id": "h3PAiBfjwgo",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": []
  }
 }
