@@ -2012,5 +2012,19 @@
   "via": "api",
   "superseded": [],
   "deleted": []
+ },
+ "short_consumption_tax_steps": {
+  "video_id": "h3PAiBfjwgo",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": []
+ },
+ "short_life_expectancy_2023": {
+  "video_id": "5SjHOnzyB-U",
+  "privacy": "private",
+  "via": "api",
+  "superseded": [],
+  "deleted": []
  }
 }
