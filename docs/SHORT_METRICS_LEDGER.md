@@ -77,3 +77,12 @@ E1改（尺）・E3改（検索語）・E4新（冒頭数字）の判定を、�
 
 - 数値は「取得時点」のスナップショット。あとから過去の48時間値を埋めることはできないので、48時間の前後で1回は実行する。
 - 継続率の母集団は Studio の画面で確認する（動画単体か、チャンネル平均か）。
+
+## 平均視聴率だけは API で埋められる（2026-12-09 追記）
+
+- `scripts/yt_analytics.py`（再作成。スコープは `yt-analytics.readonly`）で `avg_view_48h` を機械取得できる。
+  - 認可: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe scripts/yt_analytics.py auth`（kaenozu@gmail.com）
+  - 確認: `... whoami` / 1本: `... retention <video_id>` / まとめて: `... backfill --apply`
+  - `backfill` は公開から50時間以上たっていて `avg_view_48h` が空の行だけを対象に、公開日〜翌日の `averageViewPercentage` を書く（dry-run が既定。`--apply` で保存）。
+- **`retention_48h`（視聴を継続 / Stayed to watch）は Analytics API に存在しない。** Studio の画面（動画単体、または詳細モードの指標）でしか取れないので、この列は人が入れる。API で取れる `averageViewPercentage` をここに入れてはいけない（別の指標）。
+- OAuth クライアントが「テスト」状態だと refresh token が **7日で失効**する（症状: `invalid_grant` / `RefreshError`）。再認証するか、Google Cloud の OAuth 同意画面を「本番環境」に公開して恒久化する。
