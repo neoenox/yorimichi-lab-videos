@@ -65,7 +65,7 @@ result.json と data/short_*.json は別ゲートで、data spec を外せば CI
 戦略の制作への反映先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の「2026-11-28 追記」、`SOLO_SHORT_PROCEDURE.md` の1章、`SHORTS_PRODUCTION_NOTES.md` の同名追記、`shorts-standard/README.md` / `CHANGELOG.md` v1.1.1。共通ルールは0秒の画面上結論カード禁止・末尾定型文カット・「確かめる」型優先。**`shorts-standard/` の30〜45秒固定は変更していない**（50〜60秒化はオーナー判断待ち）。
 同ジャンルで伸びているショーツの実数調査は [`research/20261128_rising_shorts_same_genre.md`](research/20261128_rising_shorts_same_genre.md)。YouTube Data API の再生数と yt-dlp の冒頭字幕から、伸びた動画の0秒は「結論カード」ではなく行為・会話・具体日付だったと記録している。採用ルールと実験に分けてあり、`shorts-standard/` の30〜45秒固定は変更しない。
 競合調査から使えるものは制作ルールへすべて反映済み（`VIDEO_CREATION_PRECHECK.md` の追記、`SOLO_SHORT_PROCEDURE.md` 1章、`SHORTS_PRODUCTION_NOTES.md` の追記）。必須化したのは固有名詞＋具体数字のタイトル、0秒から動く実写／図、今月の天文イベント、大河ドラマ連動の題材。史料引用文だけの0秒・誤解→「実は」・22〜32秒は別slugの実験候補で、結果までルール化しない。競合素材のコピー・権利未確認クリップの使用は禁止。
-ユーザーから渡された Shorts リサーチャー兼構成作家の依頼文は [`research/20261128_shorts_researcher_prompt.md`](research/20261128_shorts_researcher_prompt.md) に保存済み。波括弧は例示なので、実行時は寄り道ラボの実データへ置き換え、既出チェックと事実／仮説の分離を守る。23:55 の scheduled task 用の完全仕様は [`research/20261128_shorts_research_spec.md`](research/20261128_shorts_research_spec.md)。
+ユーザーから渡された Shorts リサーチャー兼構成作家の依頼文は「保存済み」と記録していたが、**`research/20261128_shorts_researcher_prompt.md` はリポジトリに存在しない**（2026-12-09 に全ブランチを確認）。波括弧は例示なので、実行時は寄り道ラボの実データへ置き換え、既出チェックと事実／仮説の分離を守る。23:55 の scheduled task 用の完全仕様とされる `research/20261128_shorts_research_spec.md` も**存在しない**。
 
 **毎日23:30の競合ショーツ調査は [`research/20261127_shorts_competitor_survey.md`](research/20261127_shorts_competitor_survey.md)。** 自チャンネル（寄り道ラボ、約60人）より登録者が多く同ジャンルのショーツ上位チャンネルを調べ、冒頭フック・タイトル型・投稿頻度の戦略を記録している。定期タスク ID `schedule-be0b2a9d-f455-4827-b47a-107dfc53ccd0`。`docs/KNOWHOW.md` が参照する5つの戦略文書が未存在（参照切れ）もここに明記した。
 
@@ -77,7 +77,7 @@ result.json と data/short_*.json は別ゲートで、data spec を外せば CI
 
 2026-11-29 に背景ルールを更新: **背景にはAI生成の動画または画像のみを使い、1本の動画内で同じ背景は使い回さない**。地図・一次資料・自作の図は前景の資料として扱い、背景には使わない（[`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md) の 2026-11-29 節）。2026-11-23 の「背景映像は FreeVideo のAI映像」はこのルールに吸収された。
 画像生成の道具は 2026-12-02 に再確認: FreeVideo のテンプレート「**Z-Image-Turbo Int8: テキストから画像へ**」で背景の静止画を作れる（モデル 11.33 GB の初回配置が必要）。モデル URL と配置先、GUI の操作手順は [`SHORTS_PRODUCTION_NOTES.md`](SHORTS_PRODUCTION_NOTES.md) の「FreeVideo の『テキストから画像へ』で背景画像を作る」節。
-h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎは [`research/20261129_h3_handoff.md`](research/20261129_h3_handoff.md)。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
+h3-ncnn-vulkan（nihui版）の導入は別担当へ移行。公式仕様調査と実機事前チェックの引き継ぎ文書（`research/20261129_h3_handoff.md`）は**リポジトリに存在しない**。T2VAで約128GB必要なため C: では不足し、E: を推奨する記録がある。このセッションではインストール・生成は未実施。
 
 味覚マップ制作の振り返りは [`research/20261123_tongue_taste_map_retro.md`](research/20261123_tongue_taste_map_retro.md)。ルールファイルの古さ、予約枠の重複、カタカナ字幕と発音辞書の両立、動画添付の別ポート回避などを記録している。公開後の比較記録の準備は [`research/20261123_tongue_taste_map_followup.md`](research/20261123_tongue_taste_map_followup.md)。
 
