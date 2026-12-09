@@ -27,9 +27,10 @@
 | 20 | 一回限りオーケストレーション群（finish_*/rebuild_*/replace_*・_chain_* 等約20本）の棚卸し | done (2026-12-03): 全件が 2026-10-21〜11-04 の日付つき一回限りで、対象作業は台帳・マーカー（short_cta_done.json 等）と整合。再実行しない。凍結済み | — |
 | 21 | detour-lab `build_dark_sky.py` の確認 | done (2026-12-03): 別リポジトリで shorts_pipeline 移行済み・entropy phase3 成果物コミット済み。対象外 | — |
 
+| 22 | 残骸ブランチの棚卸し: main 未到達 33本を削除し、内容を持つ2本は `archive/*` タグで保存 | done (2026-12-09) | — |
 ## 確認待ち（人が決めるもの）
 
 - ~~`spec_kit.py` の削除可否~~ → 解決（B6 で anesonnet系に配線済み。anedeepseek系は凍結）
 - ~~BUG-7~~ → 解消（2026-12-03）。残課題: 差し替え時に台帳書き込みが失われた原因の究明（replace_short 経路で cmd_upload の台帳更新が別書き込みに上書きされた可能性）と、旧版 `DvZPhYeA8hQ`（lightning・現在 public）の扱い
-- `hn_*` を凍結してよいか（本能寺の変の再制作予定があるか）
-- `fetch_portraits_*` / `*_maps.py` の共通層新設は「新しい抽象の導入」にあたるため、方針だけ決めて実装は別バッチ
+- ~~`hn_*` を凍結してよいか~~ → **凍結を維持（2026-12-09）**。外部 importer は `hn_text.py` のみで、新しい本能寺の変の Short は `solo` 標準（`data/short_*.json` + `make_short2.py`）で作る。`hn_*` は履歴として残す
+- ~~`fetch_portraits_*` / `*_maps.py` の共通層新設~~ → **解決（2026-12-09）**。共通部品は既に存在する（`scripts/portrait_fetch.py` の `fetch_portraits()`、`scripts/gmaps.py` の `Maps`）。新規はこの2つを使い、旧9本・旧6本は雛形にしない（`entropy_check` の WARN が検知する）
