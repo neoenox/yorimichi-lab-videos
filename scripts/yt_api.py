@@ -80,7 +80,13 @@ def cmd_whoami():
 
 
 def load_ids():
-    return json.loads(IDS.read_text(encoding='utf8')) if IDS.exists() else {}
+    if not IDS.exists():
+        return {}
+    try:
+        return json.loads(IDS.read_text(encoding='utf8'))
+    except json.JSONDecodeError as e:
+        # 壊れた台帳を黙って {} で上書きしないよう、はっきり止める
+        raise SystemExit(f'台帳の JSON が壊れています: {IDS}（{e}）') from e
 
 
 def save_ids_atomic(ids):
@@ -280,7 +286,7 @@ def cmd_list():
         print(v['id'], v['status']['privacyStatus'], v['snippet']['title'])
 
 
-MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'headline_num', 'note')
+MANUAL_COLS = ('retention_48h', 'avg_view_48h', 'api_avg_view_48h', 'headline_num', 'note')
 
 
 def _duration_sec(iso):
