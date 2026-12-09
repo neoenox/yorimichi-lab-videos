@@ -1,6 +1,6 @@
 # 制作の進行状況（自動更新）
 
-最終更新: 2026-12-09 15:10 JST（作業のたびにこのファイルを更新します）
+最終更新: 2026-12-09 15:58 JST（作業のたびにこのファイルを更新します）
 
 ## 4本の状況
 
@@ -9,23 +9,21 @@
 | 1 | 人口（45s） | ✅ | ✅ 5/5 | ✅ 43.7s | ✅ 12/15 20:00 | `2P3pWZQyQ1M` |
 | 2 | 65歳以上（42s） | ✅ | ✅ 5/5 | ✅ 40.6s | ✅ 12/16 20:00 | `sWMVH6rOcXE` |
 | 4 | 台風の名前（38s） | ✅ | ✅ 6/6 | ✅ 36.5s | ✅ 12/17 20:00 | `VLWYC0OrSds` |
-| 3 | 台風の数（35s） | ✅ | 🔄 2/5 | — | — | — |
+| 3 | 台風の数（35s） | ✅ | ✅ 5/5 | ✅ 33.2s | ✅ 12/18 20:00 | `DBuvdm3at7g` |
 
 凡例: ✅ 完了 / 🔄 進行中 / — 未着手
 
 ## いま動いているもの
 
-- #3 の背景生成（FreeVideo）: `assets/typhoon_count_25/video/` に 2/5。ログ `out/_fv_typhoon_count.log`。1本あたり約7〜13分
-- VOICEVOX は背景生成中のメモリ競合を避けるため**停止中**（描画時に起動）
-- Chrome（CDP 9222）は AIレビュー用に起動したまま
+- **なし**（4本とも予約完了。制作の待ちはありません）
+- VOICEVOX は停止、ComfyUI は起動したまま（次回の背景生成で再利用）
 
-## 次の手順（#3）
+## 次の手順（公開後）
 
-1. 背景5本が `ALL OK` になるまで待つ（目安 残り30〜40分）
-2. VOICEVOX 起動 → `make_short2.py typhoon_count_25`（見積り 33.2秒）
-3. フレーム目視（1/8/16/26/33秒）と ffprobe
-4. `pack_short.py` → `yt_api.py upload`（private）→ `schedule` で 12/18 20:00
-5. `videos.list` で読み直し → 台帳更新 → コミット → PR
+1. 各本の公開から48時間後に Studio の「コンテンツ」エクスポートを取る
+2. `python scripts/studio_export.py <zip> --apply` で `studio_retention` を取り込む
+3. `python scripts/yt_analytics.py backfill --apply` で `api_avg_view_48h` を更新
+4. N5 の基準（継続≥30% かつ 平均視聴率≥55% = 勝ち）で判定し、`data/studio_notes.md` に記録
 
 ## 未確認として残していること（完了扱いにしない）
 
