@@ -4,7 +4,7 @@ usage:
     python scripts/yt_analytics.py auth                    # ブラウザで認可（kaenozu@gmail.com）
     python scripts/yt_analytics.py whoami                  # 認可済みか確認
     python scripts/yt_analytics.py retention <video_id> --days 2
-    python scripts/yt_analytics.py backfill                # 台帳の avg_view_48h を未記入ぶんだけ埋める
+    python scripts/yt_analytics.py backfill [--apply]     # 台帳の api_avg_view_48h を未記入ぶんだけ埋める
 
 前提:
     secrets/client_secret.json（OAuth クライアント）と secrets/token_analytics.json。
@@ -15,7 +15,7 @@ usage:
       恒久化するには Google Cloud の OAuth 同意画面を「本番環境」に公開する。
     - **「視聴を継続（Stayed to watch）」は Analytics API に無い**（Studio の画面だけ）。
       ここで取れるのは平均視聴率 averageViewPercentage（Studio の「平均視聴率」に相当）。
-      そのため台帳の retention_48h は人が Studio で入れる。avg_view_48h はこのスクリプトが埋める。
+      そのため台帳の retention_48h と avg_view_48h は人が Studio で入れる。このスクリプトは api_avg_view_48h（公開日〜翌日の API 値。日付粒度の都合で厳密な48時間にはならない）を埋める。
     - データは1〜2日遅れる。公開から48時間を過ぎていない動画は値が返らない。
 """
 import sys
@@ -26,6 +26,7 @@ SEC = R / 'secrets'
 CLIENT = SEC / 'client_secret.json'
 TOKEN = SEC / 'token_analytics.json'
 SCOPES = ['https://www.googleapis.com/auth/yt-analytics.readonly']
+MIN_VIEWS = 100  # backfill が値を書く最低再生数（ノイズ除外）
 
 
 def creds():
@@ -114,10 +115,12 @@ def cmd_backfill(apply=False, limit=30):
     with path.open(encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
         fields = list(rows[0].keys())
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
     targets = []
     for r in rows:
-        if r.get('avg_view_48h') or not r.get('video_id'):
+        if r.get('api_avg_view_48h') or not r.get('video_id'):
+            continue
+        if r.get('privacy') != 'public':  # 予約待ち・非公開は 0% が返るので触らない
             continue
         try:
             dt = datetime.datetime.strptime(r['published_jst'], '%Y-%m-%d %H:%M')
@@ -127,7 +130,7 @@ def cmd_backfill(apply=False, limit=30):
             continue
         targets.append(r)
     targets = targets[:limit]
-    print('対象', len(targets), '本（avg_view_48h が空・公開から50時間以上）')
+    print('対象', len(targets), '本（api_avg_view_48h が空・公開から50時間以上）')
     filled = 0
     for r in targets:
         start = r['published_jst'][:10]
@@ -141,12 +144,18 @@ def cmd_backfill(apply=False, limit=30):
         if not rws or rws[0][1] is None:
             print('  値なし', r['video_id'])
             continue
+        if (rws[0][0] or 0) < MIN_VIEWS:  # 再生が極端に少ないと平均視聴率が暴れる
+            print(f'  少なすぎ（views={rws[0][0]}）', r['video_id'])
+            continue
         pct = rws[0][1]
         print(f'  {r["video_id"]} {pct:.2f}% (views={rws[0][0]})')
-        r['avg_view_48h'] = f'{pct:.2f}'
+        r['api_avg_view_48h'] = f'{pct:.2f}'
         r['measured_at'] = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
         filled += 1
     if apply and filled:
+        if 'api_avg_view_48h' not in fields:
+            fields.insert(fields.index('avg_view_48h') + 1 if 'avg_view_48h' in fields else len(fields) - 1,
+                          'api_avg_view_48h')
         with path.open('w', encoding='utf-8-sig', newline='') as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()

@@ -78,11 +78,27 @@ E1改（尺）・E3改（検索語）・E4新（冒頭数字）の判定を、�
 - 数値は「取得時点」のスナップショット。あとから過去の48時間値を埋めることはできないので、48時間の前後で1回は実行する。
 - 継続率の母集団は Studio の画面で確認する（動画単体か、チャンネル平均か）。
 
-## 平均視聴率だけは API で埋められる（2026-12-09 追記）
+## 平均視聴率だけは API で埋められる（2026-12-09 追記・実行済み）
 
-- `scripts/yt_analytics.py`（再作成。スコープは `yt-analytics.readonly`）で `avg_view_48h` を機械取得できる。
+- `scripts/yt_analytics.py`（#80 で復元。スコープは `yt-analytics.readonly`）。**API の値を入れる列は `api_avg_view_48h`**（Studio の手入力列 `avg_view_48h` とは分ける）。
   - 認可: `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe scripts/yt_analytics.py auth`（kaenozu@gmail.com）
   - 確認: `... whoami` / 1本: `... retention <video_id>` / まとめて: `... backfill --apply`
-  - `backfill` は公開から50時間以上たっていて `avg_view_48h` が空の行だけを対象に、公開日〜翌日の `averageViewPercentage` を書く（dry-run が既定。`--apply` で保存）。
-- **`retention_48h`（視聴を継続 / Stayed to watch）は Analytics API に存在しない。** Studio の画面（動画単体、または詳細モードの指標）でしか取れないので、この列は人が入れる。API で取れる `averageViewPercentage` をここに入れてはいけない（別の指標）。
-- OAuth クライアントが「テスト」状態だと refresh token が **7日で失効**する（症状: `invalid_grant` / `RefreshError`）。再認証するか、Google Cloud の OAuth 同意画面を「本番環境」に公開して恒久化する。
+  - `backfill` は「公開から50時間以上・`api_avg_view_48h` が空・`privacy=public`・再生100以上」の行だけを対象に、`averageViewPercentage` を書く（既定は dry-run）。
+- **窓は「公開日〜翌日」**。Analytics の日付粒度の都合で厳密な48時間にはならない（20:00公開なら約28時間、12:00公開なら約36時間）。ビューは前半に集中するので実用上は足りるが、**Studio の「公開後48時間」値と同列には置かない**。
+- **`retention_48h`（視聴を継続 / Stayed to watch）は Analytics API に存在しない。** Studio の画面でしか取れないので、この列は人が入れる。API の `averageViewPercentage` をここに入れてはいけない（別の指標）。
+- データは**2〜3日遅れる**。12/07・12/08 公開分は 12/09 時点で空だった（`due48` が「記入待ち」に出す最近の数本は、API でもまだ取れない）。
+- ループ再生で `averageViewPercentage` が 100% を超える動画がある（84本中16本）。E1改の比較からは除外する（`VIDEO_CREATION_PRECHECK.md` のループ例外）。
+- OAuth クライアントが「テスト」状態だと refresh token が **7日で失効**する（症状: `invalid_grant` / `RefreshError`）。恒久化は Google Cloud の OAuth 同意画面を「本番環境」に公開する。
+
+### 2026-12-09 の初回取得（84本、ループ16本を除く68本）
+
+| 群 | n | `api_avg_view_48h` 中央値 | 再生数 中央値 |
+|---|---|---|---|
+| 尺 45秒以下 | 17 | **57.1%** | 776 |
+| 尺 46秒以上 | 51 | 48.9% | 525 |
+| 12:00 枠 | 7 | 48.8% | 926 |
+| 20:00 枠 | 31 | 53.2% | 967 |
+
+- **尺は短い方が平均視聴率が高い**（57.1% vs 48.9%）。S4（45秒以下を基本）と整合する。
+- **12:00 と 20:00 の差は小さい**（48.8% vs 53.2%、再生数も 926 vs 967）。S1（12:00 枠は弱くない）と整合する。
+- まだ「視聴を継続（Stayed to watch）」ではないので、E1改・E4新の**判定には使わない**。判定は Studio の値を19本ぶん回収してから。
