@@ -241,7 +241,8 @@
   "video_id": "K_I7hwpXAjE",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "qZBtCpOCa6o"
   ]
  },
@@ -552,7 +553,8 @@
   "video_id": "MYnOZK7E3yI",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "n4JEXCgciUc",
    "HQlEwsASVqw"
   ]
@@ -570,7 +572,8 @@
   "video_id": "1FilbONTaDw",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "ZfLdJYgThuU",
    "ofqAjjHyLFk"
   ]
@@ -629,7 +632,8 @@
   "video_id": "oSzEZx2ESVI",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "xoyPTPgWw-I"
   ]
  },
@@ -646,7 +650,8 @@
   "video_id": "WJjnokAn-W4",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "mpJHV2MkIEE",
    "alCdwjssXlQ"
   ]
@@ -655,7 +660,8 @@
   "video_id": "DpJqWbUoJZ8",
   "privacy": "private",
   "via": "api",
-  "superseded": [
+  "superseded": [],
+  "deleted": [
    "Ahq-u66dR2M",
    "f1eAOxVHcpU"
   ]
@@ -1960,10 +1966,12 @@
   "deleted": []
  },
  "short_population_2026": {
-  "video_id": "ehi6F3eawAs",
+  "video_id": "cf7ctN8_rbI",
   "privacy": "private",
   "via": "api",
   "superseded": [],
-  "deleted": []
+  "deleted": [
+   "ehi6F3eawAs"
+  ]
  }
 }

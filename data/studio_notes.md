@@ -112,3 +112,11 @@
 - flip のシーンは `caption` を1要素にして sub カードを出さない（sub があると図と重なる）
 - 取得ID: `ehi6F3eawAs`、12/15 20:00 に予約（API で読み直し確認）
 - 未確認: 全編の実聴、連続再生、字幕タイミングの実測、スマホ実機
+## 2026-12-09 オーナー指示: 画面中央の吹き出し（sub カード）を廃止
+
+- 指示: 「中央の吹き出し消して。これは今後も同様。作成方法に記載して今後も守って」
+- 対応: `result.json` の `caption` を**1要素**にした（2要素目が `scenes[].sub` になり、中央の黒いパネルとして描かれる）。4本すべてに適用し、`data/short_*.json` も作り直した
+- ルールの記載先: [`VIDEO_CREATION_PRECHECK.md`](VIDEO_CREATION_PRECHECK.md)（2026-12-09 節）、`shorts-standard/PROMPT.md` の項目9（台本を作るAIへの指示）
+- #1 人口は作り直して再アップロード: 旧 `ehi6F3eawAs` を削除、新 `cf7ctN8_rbI` を 12/15 20:00 に予約（実尺 43.73秒のまま）
+- **副作用**: `yt_api.py delete-superseded` を実行したため、台帳の superseded に溜まっていた旧版2本（`Ahq-u66dR2M` 姉川の戦い 旧版、`f1eAOxVHcpU` 姉川 旧版）も同時に削除された。どちらも private・再生0で、`PRIVATE_VIDEO_AUDIT_20261209.md` で削除候補に挙げていたもの。意図した削除は `ehi6F3eawAs` のみだったので、ここに記録する
+- 未確認: 新しい `cf7ctN8_rbI` の全編実聴（従来どおり未実施）

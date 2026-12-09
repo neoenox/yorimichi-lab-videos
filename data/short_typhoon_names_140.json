@@ -1,0 +1,109 @@
+{
+  "title": "台風の名前はいくつある？ 140個を順番に使って5〜6年で一巡",
+  "hook": "台風の名前は、いくつある？ 140個です。",
+  "notes": "・台風のアジア名は140個が用意され、発生順に使われる\n・140個を使い切ると最初に戻り、一巡までおよそ5〜6年\n・140個のうち日本は星座名に由来する10個を提案している\n・アジア名はアルファベット9文字以内・発音しやすい・中立的な名称などの条件で採用される",
+  "refs": [
+    "台風のアジア名は140個が用意され、発生順に使われる — https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+    "140個を使い切ると最初に戻り、一巡までおよそ5〜6年 — https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+    "140個のうち日本は星座名に由来する10個を提案している — https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+    "アジア名はアルファベット9文字以内・発音しやすい・中立的な名称などの条件で採用される — https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html"
+  ],
+  "pron": "shorts/typhoon_names_140/pron.json",
+  "art": "assets/typhoon_names_140/art.png",
+  "scenes": [
+    {
+      "text": "台風の名前は、いくつある？",
+      "big": "台風の名前は何個？",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_t140"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip1.mp4"
+    },
+    {
+      "text": "140個です。あらかじめ用意された名前を、発生順に使っていきます。",
+      "big": "140個",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_t140"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip2.mp4"
+    },
+    {
+      "text": "使い切ると、また最初の名前に戻ります。一巡するまで、およそ5〜6年です。",
+      "big": "一巡するまで5〜6年",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_tlap"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip3.mp4"
+    },
+    {
+      "text": "140個のうち、日本が提案したのは10個。星座の名前から選んでいます。",
+      "big": "日本から10個",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_tjp"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip4.mp4"
+    },
+    {
+      "text": "名前は9文字以内で発音しやすく、特定の会社や地名を避けて選ばれます。",
+      "big": "9文字以内",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_trule"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip5.mp4"
+    },
+    {
+      "text": "台風の名前は140個。決まった順番で使われています。",
+      "big": "140個",
+      "sub": "",
+      "art": "assets/typhoon_names_140/art.png",
+      "claim_ids": [
+        "c_t140"
+      ],
+      "vid": "assets/typhoon_names_140/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_t140",
+      "statement": "台風のアジア名は140個が用意され、発生順に使われる",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "気象庁「台風の名前」のページで「あらかじめ用意された140個のアジア名を順番に用いて」の記述を確認した"
+    },
+    {
+      "id": "c_tlap",
+      "statement": "140個を使い切ると最初に戻り、一巡までおよそ5〜6年",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "同ページの「年間発生数の平年値は25.1個ですので、おおむね5から6年で台風のアジア名が一巡する」を確認した"
+    },
+    {
+      "id": "c_tjp",
+      "statement": "140個のうち日本は星座名に由来する10個を提案している",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "同ページの「140個のアジア名のうち日本からは、星座名に由来する名前10個を提案しています」を確認した"
+    },
+    {
+      "id": "c_trule",
+      "statement": "アジア名はアルファベット9文字以内・発音しやすい・中立的な名称などの条件で採用される",
+      "source_type": "primary",
+      "source_url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+      "evidence_note": "同ページの採用条件（特定の個人・法人・商標・地名・天気現象名でない、9文字以内、発音しやすい等）を確認した"
+    }
+  ],
+  "needs_research": [],
+  "created_at": "2026-12-09"
+}
