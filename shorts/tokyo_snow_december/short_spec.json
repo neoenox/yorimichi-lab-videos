@@ -1,0 +1,68 @@
+{
+ "title": "東京のクリスマスに雪は積もる？ 平年値では12月の降雪0cm",
+ "hook": "東京のクリスマス、雪は積もる？ 平年値では0センチです。",
+ "notes": "・東京の12月の降雪の深さ・最深積雪の平年値はいずれも0cm\n・1月と2月の降雪の深さは4cm、最深積雪は3cm",
+ "refs": [
+  "東京の12月の降雪の深さ・最深積雪の平年値はいずれも0cm — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "1月と2月の降雪の深さは4cm、最深積雪は3cm — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+ ],
+ "pron": "shorts/tokyo_snow_december/pron.json",
+ "art": "assets/tokyo_snow_december/art.png",
+ "scenes": [
+  {
+   "text": "東京のクリスマス、雪は積もる？",
+   "big": "雪は積もる？",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  },
+  {
+   "text": "平年値では、12月の降雪の深さは0センチです。",
+   "big": "12月 0cm",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  },
+  {
+   "text": "1月と2月は、ひと月に4センチ降って、3センチ積もります。",
+   "big": "1月・2月 4cm／3cm",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  },
+  {
+   "text": "つまり、雪が積もるのは年が明けてから。12月ではありません。",
+   "big": "雪は年明けから",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  },
+  {
+   "text": "ホワイトクリスマスは、平年値では起きません。",
+   "big": "ホワイトクリスマスは？",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  },
+  {
+   "text": "東京の雪は、1月と2月に集中しています。12月は、ほぼゼロです。",
+   "big": "1月・2月に集中",
+   "sub": "",
+   "art": "assets/tokyo_snow_december/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_dec",
+   "statement": "東京の12月の降雪の深さ・最深積雪の平年値はいずれも0cm",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "気象庁「平年値（年・月ごとの値）」東京の表で、12月の降雪の深さ・最深積雪がいずれも0であることを確認した"
+  },
+  {
+   "id": "c_jan",
+   "statement": "1月と2月の降雪の深さは4cm、最深積雪は3cm",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同じ表で1月・2月の降雪の深さ4、最深積雪3を確認した"
+  }
+ ],
+ "needs_research": []
+}
