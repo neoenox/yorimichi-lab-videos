@@ -4,6 +4,7 @@ usage:
     python scripts/studio_export.py "C:\\path\\コンテンツ 2026-11-10_2026-12-08 寄り道ラボ.zip"
     python scripts/studio_export.py <zip> --apply     # 既定は dry-run
     python scripts/studio_export.py <zip> --min-views 100
+    python scripts/studio_export.py <zip> --to retention_48h   # 公開48時間ちょうどのエクスポート用
 
 zip の中の `表データ.csv` を読む。列は
     コンテンツ, 動画のタイトル, 動画公開時刻, 長さ, 視聴を継続 (%), 視聴回数, ...
@@ -67,8 +68,8 @@ def load_ledger():
     return rows, list(rows[0].keys())
 
 
-def fill(led, studio, min_views):
-    """台帳の行に studio_retention を書き、件数を返す。"""
+def fill(led, studio, min_views, column='studio_retention'):
+    """台帳の行に指定の列（既定 studio_retention）を書き、件数を返す。"""
     hit = low = miss = 0
     for r in led:
         got = studio.get((r.get('video_id') or '').strip())
@@ -79,7 +80,7 @@ def fill(led, studio, min_views):
         if views < min_views:
             low += 1
             continue
-        r['studio_retention'] = f'{ret:.2f}'
+        r[column] = f'{ret:.2f}'
         hit += 1
     return hit, low, miss
 
@@ -109,19 +110,24 @@ def main():
     zip_path = positional[0]
     min_views = min_views_from_argv(argv)
 
+    column = 'studio_retention'
+    if '--to' in argv:
+        column = argv[argv.index('--to') + 1]
+        if column not in ('studio_retention', 'retention_48h'):
+            raise SystemExit('--to は studio_retention か retention_48h')
     studio = collect(read_table(zip_path))
     led, fields = load_ledger()
-    if 'studio_retention' not in fields:
+    if column not in fields:
         at = fields.index('avg_view_48h') + 1 if 'avg_view_48h' in fields else len(fields) - 1
-        fields.insert(at, 'studio_retention')
+        fields.insert(at, column)
 
-    hit, low, miss = fill(led, studio, min_views)
+    hit, low, miss = fill(led, studio, min_views, column)
     print(f'zip: {Path(zip_path).name}')
     print(f'Studio の行: {len(studio)} / 台帳に書き込む: {hit}'
           f'（再生{min_views}未満で除外 {low}、台帳に無い {miss}）')
     if '--apply' in argv:
         save_ledger(led, fields)
-        print('書き込み:', LEDGER, f'（{hit} 行に studio_retention）')
+        print('書き込み:', LEDGER, f'（{hit} 行に {column}）')
     else:
         print('dry-run。書き込むには --apply')
     print('注意: この値は「エクスポートした期間」の視聴を継続率で、公開後48時間の値ではない。'
