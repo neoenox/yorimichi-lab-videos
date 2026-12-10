@@ -1,0 +1,97 @@
+{
+  "title": "東京のクリスマスに雪は積もる？ 平年値では12月の降雪0cm",
+  "hook": "東京のクリスマス、雪は積もる？ 平年値では0センチです。",
+  "duration_sec": 31,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "東京のクリスマス、雪は積もる？",
+      "caption": [
+        "雪は積もる？"
+      ],
+      "visual": "雪の降る街のイルミネーションを遠景でとらえた映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dec"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 8,
+      "narration": "平年値では、12月の降雪の深さは0センチです。",
+      "caption": [
+        "12月 0cm"
+      ],
+      "visual": "雪の積もらない舗装路と冬の街路樹（AI生成動画・イメージ）。月別降雪の図は前景のフリップで重ねる",
+      "claim_ids": [
+        "c_dec"
+      ]
+    },
+    {
+      "start": 8,
+      "end": 14,
+      "narration": "1月と2月は、ひと月に4センチ降って、3センチ積もります。",
+      "caption": [
+        "1月・2月 4cm／3cm"
+      ],
+      "visual": "雪の積もった公園のベンチと街灯（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_jan"
+      ]
+    },
+    {
+      "start": 14,
+      "end": 20,
+      "narration": "つまり、雪が積もるのは年が明けてから。12月ではありません。",
+      "caption": [
+        "雪は年明けから"
+      ],
+      "visual": "夜明け前の住宅街、屋根に薄く雪（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dec"
+      ]
+    },
+    {
+      "start": 20,
+      "end": 24,
+      "narration": "ホワイトクリスマスは、平年値では起きません。",
+      "caption": [
+        "ホワイトクリスマスは？"
+      ],
+      "visual": "イルミネーションの灯る商店街を歩く人々の後ろ姿（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dec"
+      ]
+    },
+    {
+      "start": 24,
+      "end": 31,
+      "narration": "東京の雪は、1月と2月に集中しています。12月は、ほぼゼロです。",
+      "caption": [
+        "1月・2月に集中"
+      ],
+      "visual": "雪化粧した街を上空から見下ろす映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_dec"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_dec",
+      "statement": "東京の12月の降雪の深さ・最深積雪の平年値はいずれも0cm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "気象庁「平年値（年・月ごとの値）」東京の表で、12月の降雪の深さ・最深積雪がいずれも0であることを確認した"
+    },
+    {
+      "id": "c_jan",
+      "statement": "1月と2月の降雪の深さは4cm、最深積雪は3cm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表で1月・2月の降雪の深さ4、最深積雪3を確認した"
+    }
+  ],
+  "needs_research": []
+}
