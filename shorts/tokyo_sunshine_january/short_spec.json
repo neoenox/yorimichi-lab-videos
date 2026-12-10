@@ -1,0 +1,84 @@
+{
+ "title": "東京で一番晴れる月は？ 夏ではなく1月（192.6時間）",
+ "hook": "東京で一番晴れる月は？ 1月です。",
+ "notes": "・東京の月間日照時間の平年値が最も長いのは1月で192.6時間\n・6月は124.2時間で最も短い\n・9月は126.7時間\n・1月と6月の差は68.4時間",
+ "refs": [
+  "東京の月間日照時間の平年値が最も長いのは1月で192.6時間 — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "6月は124.2時間で最も短い — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "9月は126.7時間 — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "1月と6月の差は68.4時間 — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+ ],
+ "pron": "shorts/tokyo_sunshine_january/pron.json",
+ "art": "assets/tokyo_sunshine_january/art.png",
+ "scenes": [
+  {
+   "text": "東京で、一番晴れる月は？",
+   "big": "一番晴れる月は？",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  },
+  {
+   "text": "夏ではなく、1月です。平年値では192.6時間です。",
+   "big": "1月 192.6時間",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  },
+  {
+   "text": "最も短いのは6月で、124.2時間です。",
+   "big": "6月 124.2時間",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  },
+  {
+   "text": "9月も126.7時間で、短い月が続きます。",
+   "big": "9月 126.7時間",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  },
+  {
+   "text": "1月と6月では、68.4時間の差があります。",
+   "big": "差は68.4時間",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  },
+  {
+   "text": "東京の晴れは、冬に多いのです。夏は意外に少なくなります。",
+   "big": "晴れは冬に多い",
+   "sub": "",
+   "art": "assets/tokyo_sunshine_january/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_jan",
+   "statement": "東京の月間日照時間の平年値が最も長いのは1月で192.6時間",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "気象庁「平年値（年・月ごとの値）」東京の表で、1月の日照時間欄が192.6であることを確認した"
+  },
+  {
+   "id": "c_jun",
+   "statement": "6月は124.2時間で最も短い",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同じ表で6月124.2を確認した（全月で最小）"
+  },
+  {
+   "id": "c_sep",
+   "statement": "9月は126.7時間",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同じ表で9月126.7を確認した"
+  },
+  {
+   "id": "c_diff",
+   "statement": "1月と6月の差は68.4時間",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同じ表の192.6から124.2を引いた計算値（68.4）"
+  }
+ ],
+ "needs_research": []
+}
