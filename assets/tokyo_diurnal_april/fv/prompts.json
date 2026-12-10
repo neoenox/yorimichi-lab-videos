@@ -1,0 +1,27 @@
+[
+ {
+  "name": "clip1",
+  "sec": 4,
+  "text": "Morning mist over a Japanese residential street, low sun casting long shadows, cool air, static shot, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip2",
+  "sec": 6,
+  "text": "Spring midday in a Japanese park, some people in short sleeves and others in jackets, bright sunlight, cinematic, vertical 9:16, faces not identifiable, no writing, no legible characters"
+ },
+ {
+  "name": "clip3",
+  "sec": 5,
+  "text": "Autumn evening in a Japanese town, steady soft light over rooftops, calm atmosphere, slow drift, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip4",
+  "sec": 6,
+  "text": "Frosty winter morning in a Japanese park followed by bright midday sun, contrast of cold shadow and warm light, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip5",
+  "sec": 6,
+  "text": "A tree-lined avenue in spring, walking figures seen from behind, soft green light, cinematic, vertical 9:16, faces not identifiable, no writing, no legible characters"
+ }
+]

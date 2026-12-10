@@ -1,0 +1,84 @@
+{
+ "title": "朝と昼の気温差が一番大きい月は？ 夏でも冬でもなく4月（9.6℃）",
+ "hook": "朝と昼の気温差が一番大きい月は？ 4月です。",
+ "notes": "・東京の4月の日較差（日最高−日最低の平年値）は9.6℃で最も大きい\n・9月と10月は7.2℃で最も小さい\n・12月は8.2℃、1月は8.6℃\n・4月と10月の差は2.4℃",
+ "refs": [
+  "東京の4月の日較差（日最高−日最低の平年値）は9.6℃で最も大きい — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "9月と10月は7.2℃で最も小さい — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "12月は8.2℃、1月は8.6℃ — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+  "4月と10月の差は2.4℃ — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+ ],
+ "pron": "shorts/tokyo_diurnal_april/pron.json",
+ "art": "assets/tokyo_diurnal_april/art.png",
+ "scenes": [
+  {
+   "text": "気温差が一番大きい月は？",
+   "big": "気温差が一番大きい月は？",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  },
+  {
+   "text": "夏でも冬でもなく、4月です。平年値で9.6度。",
+   "big": "4月 9.6℃",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  },
+  {
+   "text": "9月と10月は7.2度で、最も小さくなります。",
+   "big": "9月・10月 7.2℃",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  },
+  {
+   "text": "冬はどうかというと、12月は8.2度、1月は8.6度です。",
+   "big": "冬は8.2〜8.6℃",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  },
+  {
+   "text": "4月と10月では、2.4度の差があります。",
+   "big": "差は2.4℃",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  },
+  {
+   "text": "春は、朝と昼の気温差が大きい季節なんです。",
+   "big": "春は気温差が大きい",
+   "sub": "",
+   "art": "assets/tokyo_diurnal_april/art.png"
+  }
+ ],
+ "cta": false,
+ "status": "ready",
+ "claims": [
+  {
+   "id": "c_apr",
+   "statement": "東京の4月の日較差（日最高−日最低の平年値）は9.6℃で最も大きい",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "気象庁「平年値（年・月ごとの値）」東京で4月の日最高19.4・日最低9.8を確認し、差9.6を計算した"
+  },
+  {
+   "id": "c_sep",
+   "statement": "9月と10月は7.2℃で最も小さい",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同表で9月27.5−20.3、10月22.0−14.8 がいずれも7.2であることを確認した"
+  },
+  {
+   "id": "c_winter",
+   "statement": "12月は8.2℃、1月は8.6℃",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "同表で12月12.0−3.8、1月9.8−1.2 を計算した"
+  },
+  {
+   "id": "c_diff",
+   "statement": "4月と10月の差は2.4℃",
+   "source_type": "primary",
+   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "evidence_note": "9.6−7.2 の計算値"
+  }
+ ],
+ "needs_research": []
+}
