@@ -42,7 +42,7 @@
         "c_sep"
       ],
       "src_small": "出典: 気象庁（東京・平年値）",
-      "vid": "assets/tokyo_diurnal_april/video/clip2.mp4"
+      "vid": "assets/tokyo_diurnal_april/video/clip3.mp4"
     },
     {
       "text": "12月は8.2度、1月は8.6度、2月は8.8度です。",
@@ -53,7 +53,7 @@
         "c_winter"
       ],
       "src_small": "出典: 気象庁（東京・平年値）",
-      "vid": "assets/tokyo_diurnal_april/video/clip3.mp4"
+      "vid": "assets/tokyo_diurnal_april/video/clip4.mp4"
     },
     {
       "text": "4月と10月では、2.4度の差があります。",
@@ -64,7 +64,7 @@
         "c_diff"
       ],
       "src_small": "出典: 気象庁（東京・平年値）",
-      "vid": "assets/tokyo_diurnal_april/video/clip4.mp4"
+      "vid": "assets/tokyo_diurnal_april/video/clip5.mp4"
     },
     {
       "text": "春は、朝と昼の気温差が大きい季節なんです。上着があると安心です。",
@@ -75,7 +75,7 @@
         "c_apr"
       ],
       "src_small": "出典: 気象庁（東京・平年値）",
-      "vid": "assets/tokyo_diurnal_april/video/clip5.mp4"
+      "vid": "assets/tokyo_diurnal_april/video/clip2.mp4"
     }
   ],
   "cta": false,
