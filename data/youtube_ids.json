@@ -2030,10 +2030,12 @@
   "deleted": []
  },
  "short_tokyo_rain_october": {
-  "video_id": "0RkednK5cQE",
+  "video_id": "BmCzFhImJpg",
   "privacy": "private",
   "via": "api",
-  "superseded": [],
+  "superseded": [
+   "0RkednK5cQE"
+  ],
   "deleted": []
  },
  "short_tokyo_sunshine_january": {
