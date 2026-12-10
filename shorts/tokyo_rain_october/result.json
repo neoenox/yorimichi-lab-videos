@@ -1,0 +1,113 @@
+{
+  "title": "東京で一番雨が多い月は？ 気象庁の平年値で確かめる（10月 234.8mm）",
+  "hook": "東京で一番雨が多い月は？ 10月です。",
+  "duration_sec": 32,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "東京で一番雨が多い月は？",
+      "caption": [
+        "東京で一番雨が多い月は？"
+      ],
+      "visual": "雨の降る住宅街を窓越しに見る映像（AI生成動画・イメージ）。雨粒が流れる",
+      "claim_ids": [
+        "c_oct"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 11,
+      "narration": "気象庁の平年値では、梅雨の6月ではなく10月。234.8ミリ。",
+      "caption": [
+        "10月 234.8mm"
+      ],
+      "visual": "傘をさして歩く人々の足元と水たまり（AI生成動画・イメージ）。月別降水量の図は前景のフリップで重ねる",
+      "claim_ids": [
+        "c_oct"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "narration": "2位は9月の224.9ミリ。6月は167.8ミリです。",
+      "caption": [
+        "9月 224.9mm",
+        "6月 167.8mm"
+      ],
+      "visual": "夜の街灯に照らされた雨の路面（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_sep"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 23,
+      "narration": "逆に少ないのは2月で56.5ミリ。10月の4分の1以下です。",
+      "caption": [
+        "2月は56.5mm"
+      ],
+      "visual": "乾いた歩道と冬の街路樹（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_feb"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 27,
+      "narration": "1年間の降水量は、1598.2ミリ。",
+      "caption": [
+        "年間1598.2mm"
+      ],
+      "visual": "窓ガラスに当たる雨と、その向こうの街明かり（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_year"
+      ]
+    },
+    {
+      "start": 27,
+      "end": 32,
+      "narration": "東京の平年値では、9月と10月に雨が多くなっています。",
+      "caption": [
+        "平年値では9月・10月が多い"
+      ],
+      "visual": "雨上がりの夕暮れ、濡れた路面に反射する光（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_sep",
+        "c_oct"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_oct",
+      "statement": "東京の月降水量の平年値が最も多いのは10月で234.8mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "気象庁「平年値（年・月ごとの値）」東京の表で、10月の降水量欄が234.8であることを確認した"
+    },
+    {
+      "id": "c_sep",
+      "statement": "9月は224.9mm、6月は167.8mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表で9月224.9、6月167.8を確認した"
+    },
+    {
+      "id": "c_feb",
+      "statement": "2月は56.5mmで最も少ない（10月の4分の1以下）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表で2月56.5を確認。234.8÷4=58.7 なので4分の1以下という比較は計算で確かめた"
+    },
+    {
+      "id": "c_year",
+      "statement": "年間降水量の平年値は1598.2mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表の「年」の行の降水量1598.2を確認した"
+    }
+  ],
+  "needs_research": []
+}
