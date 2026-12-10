@@ -1,0 +1,27 @@
+[
+ {
+  "name": "clip1",
+  "sec": 4,
+  "text": "Rain streaming down a window in a Japanese house, blurred rooftops outside, cool daylight, close-up, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip2",
+  "sec": 7,
+  "text": "People walking with umbrellas on a wet Japanese street, feet and puddles in close-up, reflections of signs, shallow depth of field, cinematic, vertical 9:16, faces not identifiable, no writing, no legible characters"
+ },
+ {
+  "name": "clip3",
+  "sec": 6,
+  "text": "Rain falling under street lamps at night in a Japanese town, glowing droplets, wet asphalt, slow camera tilt, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip4",
+  "sec": 6,
+  "text": "Dry pavement and bare winter street trees in Japan, low sun, crisp air, static shot, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ },
+ {
+  "name": "clip5",
+  "sec": 5,
+  "text": "Raindrops on a window with city lights blurred behind, warm and cool contrast, slow drift, cinematic, vertical 9:16, no people, no writing, no legible characters"
+ }
+]

@@ -1,0 +1,117 @@
+{
+  "title": "東京で一番雨が多い月は？ 梅雨の6月ではなく10月（234.8mm）",
+  "hook": "東京で一番雨が多い月は？ 10月です。",
+  "notes": "・東京の月降水量の平年値が最も多いのは10月で234.8mm\n・9月は224.9mm、6月は167.8mm\n・2月は56.5mmで最も少ない（10月の4分の1以下）\n・年間降水量の平年値は1598.2mm",
+  "refs": [
+    "東京の月降水量の平年値が最も多いのは10月で234.8mm — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+    "9月は224.9mm、6月は167.8mm — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+    "2月は56.5mmで最も少ない（10月の4分の1以下） — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+    "年間降水量の平年値は1598.2mm — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+  ],
+  "pron": "shorts/tokyo_rain_october/pron.json",
+  "art": "assets/tokyo_rain_october/art.png",
+  "scenes": [
+    {
+      "text": "東京で一番雨が多い月は？",
+      "big": "東京で一番雨が多い月は？",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/art.png",
+      "claim_ids": [
+        "c_oct"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "vid": "assets/tokyo_rain_october/video/clip1.mp4"
+    },
+    {
+      "text": "気象庁の平年値では、梅雨の6月ではなく10月。234.8ミリ。",
+      "big": "10月 234.8mm",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/fig_prec.png",
+      "claim_ids": [
+        "c_oct"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "flip": true
+    },
+    {
+      "text": "2位は9月の224.9ミリ。6月は167.8ミリです。",
+      "big": "9月 224.9mm",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/art.png",
+      "claim_ids": [
+        "c_sep"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "vid": "assets/tokyo_rain_october/video/clip2.mp4"
+    },
+    {
+      "text": "逆に少ないのは2月で56.5ミリ。10月の4分の1以下です。",
+      "big": "2月は56.5mm",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/art.png",
+      "claim_ids": [
+        "c_feb"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "vid": "assets/tokyo_rain_october/video/clip3.mp4"
+    },
+    {
+      "text": "1年間の降水量は、1598.2ミリ。",
+      "big": "年間1598.2mm",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/art.png",
+      "claim_ids": [
+        "c_year"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "vid": "assets/tokyo_rain_october/video/clip4.mp4"
+    },
+    {
+      "text": "東京の平年値では、9月と10月に雨が多くなっています。",
+      "big": "平年値では9月・10月が多い",
+      "sub": "",
+      "art": "assets/tokyo_rain_october/art.png",
+      "claim_ids": [
+        "c_sep",
+        "c_oct"
+      ],
+      "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
+      "vid": "assets/tokyo_rain_october/video/clip5.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_oct",
+      "statement": "東京の月降水量の平年値が最も多いのは10月で234.8mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "気象庁「平年値（年・月ごとの値）」東京の表で、10月の降水量欄が234.8であることを確認した"
+    },
+    {
+      "id": "c_sep",
+      "statement": "9月は224.9mm、6月は167.8mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表で9月224.9、6月167.8を確認した"
+    },
+    {
+      "id": "c_feb",
+      "statement": "2月は56.5mmで最も少ない（10月の4分の1以下）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表で2月56.5を確認。234.8÷4=58.7 なので4分の1以下という比較は計算で確かめた"
+    },
+    {
+      "id": "c_year",
+      "statement": "年間降水量の平年値は1598.2mm",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+      "evidence_note": "同じ表の「年」の行の降水量1598.2を確認した"
+    }
+  ],
+  "needs_research": [],
+  "head": "東京で一番雨が多い月は？",
+  "created_at": "2026-12-10"
+}
