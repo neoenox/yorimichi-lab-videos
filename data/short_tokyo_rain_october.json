@@ -42,7 +42,7 @@
         "c_sep"
       ],
       "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
-      "vid": "assets/tokyo_rain_october/video/clip2.mp4"
+      "vid": "assets/tokyo_rain_october/video/clip3.mp4"
     },
     {
       "text": "逆に少ないのは2月で56.5ミリ。10月の4分の1以下です。",
@@ -53,7 +53,7 @@
         "c_feb"
       ],
       "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
-      "vid": "assets/tokyo_rain_october/video/clip3.mp4"
+      "vid": "assets/tokyo_rain_october/video/clip4.mp4"
     },
     {
       "text": "1年間の降水量は、1598.2ミリ。",
@@ -64,7 +64,7 @@
         "c_year"
       ],
       "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
-      "vid": "assets/tokyo_rain_october/video/clip4.mp4"
+      "vid": "assets/tokyo_rain_october/video/clip5.mp4"
     },
     {
       "text": "東京の平年値では、9月と10月に雨が多くなっています。",
@@ -76,7 +76,7 @@
         "c_oct"
       ],
       "src_small": "出典: 気象庁「平年値（年・月ごとの値）」",
-      "vid": "assets/tokyo_rain_october/video/clip5.mp4"
+      "vid": "assets/tokyo_rain_october/video/clip2.mp4"
     }
   ],
   "cta": false,
