@@ -1,0 +1,112 @@
+{
+  "title": "日本の出生数は過去最少？ 72万7288人・合計特殊出生率1.20",
+  "hook": "日本の出生数は、過去最少？ 72万7288人です。",
+  "duration_sec": 36,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "日本の出生数は、過去最少？",
+      "caption": [
+        "出生数は過去最少？"
+      ],
+      "visual": "朝の住宅街を遠景でとらえた映像（AI生成動画・イメージ）。静かな通り",
+      "claim_ids": [
+        "c_birth"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 11,
+      "narration": "2023年は72万7288人。明治32年の調査開始から、最も少ない数です。",
+      "caption": [
+        "72万7288人"
+      ],
+      "visual": "保育園の庭を外から見た映像（AI生成動画・イメージ）。人物は遠景のみ",
+      "claim_ids": [
+        "c_birth"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 19,
+      "narration": "前の年より、4万3471人減りました。合計特殊出生率は1.20です。",
+      "caption": [
+        "前年より4万3471人減",
+        "合計特殊出生率1.20"
+      ],
+      "visual": "住宅街の夕景、窓に明かりがともる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_rate"
+      ]
+    },
+    {
+      "start": 19,
+      "end": 25,
+      "narration": "亡くなった人は157万6016人で、こちらは過去最多。",
+      "caption": [
+        "死亡157万6016人"
+      ],
+      "visual": "静かな公園のベンチと落ち葉（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_death"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 31,
+      "narration": "差し引きで、1年間に84万8728人減った計算です。",
+      "caption": [
+        "自然減 84万8728人"
+      ],
+      "visual": "夕暮れの団地街を上空から見下ろす映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_net"
+      ]
+    },
+    {
+      "start": 31,
+      "end": 36,
+      "narration": "生まれる数と亡くなる数の差が、過去最大に開いています。",
+      "caption": [
+        "差は過去最大"
+      ],
+      "visual": "夜明けの街の全景、空が明るくなる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_net"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_birth",
+      "statement": "2023年の出生数は72万7288人で、前年より4万3471人減り、明治32年の調査開始以来最少",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "厚労省「令和5年人口動態統計（確定数）の概況」PDFで「出生数は72万7288人で、前年の77万759人より4万3471人減少し、明治32年の人口動態調査開始以来最少」を確認した"
+    },
+    {
+      "id": "c_rate",
+      "statement": "合計特殊出生率は1.20で、前年の1.26より低下し過去最低",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "同じPDFの「合計特殊出生率は1.20で前年の1.26より低下し、過去最低となった」を確認した"
+    },
+    {
+      "id": "c_death",
+      "statement": "死亡数は157万6016人で、前年より6966人増え調査開始以来最多",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "同じPDFの「死亡数は157万6016人で、前年の156万9050人より6966人増加し、調査開始以来最多」を確認した"
+    },
+    {
+      "id": "c_net",
+      "statement": "自然増減は△84万8728人で、前年の△79万8291人より減少幅が拡大し過去最大",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "同じPDFの「自然増減数は△84万8728人で、前年の△79万8291人より5万437人減少し、過去最大の減少」を確認した"
+    }
+  ],
+  "needs_research": []
+}
