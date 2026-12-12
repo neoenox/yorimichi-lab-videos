@@ -1,4 +1,5 @@
 """Offline channel-identity safety tests; no real YouTube API calls."""
+import datetime
 import sys
 import tempfile
 import unittest
@@ -7,6 +8,9 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import yt_api
+
+# schedule は「過去時刻を拒否する」ので、テストでは常に未来を使う
+FUTURE_JST = (datetime.datetime.now() + datetime.timedelta(days=30)).strftime('%Y-%m-%d %H:%M')
 
 
 class ChannelGuardTests(unittest.TestCase):
@@ -45,23 +49,23 @@ class ChannelGuardTests(unittest.TestCase):
     def test_schedule_wrong_channel_aborts_before_video_access(self):
         self.mock_mine.return_value = [{"id": "wrong-channel"}]
         with self.assertRaises(SystemExit):
-            yt_api.cmd_schedule("video123", "2026-11-03 19:00")
+            yt_api.cmd_schedule("video123", FUTURE_JST)
         self.assert_no_video_access()
 
     def test_schedule_no_channel_aborts_before_video_access(self):
         self.mock_mine.return_value = []
         with self.assertRaises(SystemExit):
-            yt_api.cmd_schedule("video123", "2026-11-03 19:00")
+            yt_api.cmd_schedule("video123", FUTURE_JST)
         self.assert_no_video_access()
 
     def test_schedule_channel_lookup_error_aborts_before_video_access(self):
         self.mock_mine.side_effect = RuntimeError("channel lookup unavailable")
         with self.assertRaises(RuntimeError):
-            yt_api.cmd_schedule("video123", "2026-11-03 19:00")
+            yt_api.cmd_schedule("video123", FUTURE_JST)
         self.assert_no_video_access()
 
     def test_schedule_matching_channel_can_update(self):
-        yt_api.cmd_schedule("video123", "2026-11-03 19:00")
+        yt_api.cmd_schedule("video123", FUTURE_JST)
         self.mock_mine.assert_called_once_with(self.yt)
         self.yt.videos().update.assert_called_once()
         self.assertEqual(self.yt.videos().update.call_args.kwargs["body"]["id"], "video123")

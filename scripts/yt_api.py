@@ -270,6 +270,10 @@ def cmd_schedule(video_id, when, synthetic=None):
     """公開予約（日本時間 'YYYY-MM-DD HH:MM'）。動画は private のまま、公開日時だけ設定する。ユーザーの許可を得てから使う。"""
     import datetime
     jst = datetime.datetime.strptime(when, '%Y-%m-%d %H:%M')
+    # 過去の時刻を指定すると YouTube は「今すぐ公開」に切り替えてしまう（2026-12-12 に実際に発生）。
+    now_jst = datetime.datetime.now()
+    if jst <= now_jst:
+        sys.exit(f'中止: 指定時刻 {jst.strftime("%Y-%m-%d %H:%M")} は現在（{now_jst.strftime("%Y-%m-%d %H:%M")}）より前です。未来の時刻を指定してください')
     utc = jst - datetime.timedelta(hours=9)
     yt = service()
     if not any(it.get('id') == CHANNEL_ID for it in mine(yt)):
