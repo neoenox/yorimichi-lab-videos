@@ -1,0 +1,106 @@
+{
+  "title": "結婚と離婚、2023年はどちらが多い？ 婚姻47万4741組・離婚18万3814組",
+  "hook": "結婚した組と、離婚した組。どちらが多い？",
+  "duration_sec": 33,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "結婚と離婚、どちらが多い？",
+      "caption": [
+        "どちらが多い？"
+      ],
+      "visual": "誰もいない挙式場の通路をゆっくり前進する映像（Google Flow生成・イメージ）",
+      "claim_ids": [
+        "c_mar"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 11,
+      "narration": "2023年の婚姻数は47万4741組。前の年より、3万189組減りました。",
+      "caption": [
+        "婚姻 47万4741組"
+      ],
+      "visual": "白い布に置かれた結婚指輪の寄り（Google Flow生成・イメージ）",
+      "claim_ids": [
+        "c_mar"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "narration": "離婚は18万3814組。前の年より、4715組増えています。",
+      "caption": [
+        "離婚 18万3814組"
+      ],
+      "visual": "夕方の窓口カウンターと白紙の書類（Google Flow生成・イメージ）",
+      "claim_ids": [
+        "c_div"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 24,
+      "narration": "婚姻率は3.9、離婚率は1.52。人口1000人あたりの件数です。",
+      "caption": [
+        "婚姻率3.9",
+        "離婚率1.52"
+      ],
+      "visual": "ブルーアワーの住宅地を上空からゆっくり（Google Flow生成・イメージ）。件数の図は前景のフリップで重ねる",
+      "claim_ids": [
+        "c_rate"
+      ]
+    },
+    {
+      "start": 24,
+      "end": 29,
+      "narration": "婚姻数は減り、離婚数は増えた、という1年でした。",
+      "caption": [
+        "減った婚姻・増えた離婚"
+      ],
+      "visual": "夜明けの街、空へゆっくりティルトアップ（Google Flow生成・イメージ）",
+      "claim_ids": [
+        "c_mar",
+        "c_div"
+      ]
+    },
+    {
+      "start": 29,
+      "end": 33,
+      "narration": "件数だけでなく、率で見ても同じ方向です。",
+      "caption": [
+        "率でも同じ方向"
+      ],
+      "visual": "夜明けの街並みから空へ、ゆっくりパン（Google Flow生成・イメージ）",
+      "claim_ids": [
+        "c_rate"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_mar",
+      "statement": "2023年の婚姻件数は47万4741組で、前年の50万4930組より3万189組減少",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "厚労省「令和5年人口動態統計（確定数）の概況」PDFで「婚姻件数は47万4741組で、前年の50万4930組より3万189組減少」を確認した"
+    },
+    {
+      "id": "c_div",
+      "statement": "2023年の離婚件数は18万3814組で、前年の17万9099組より4715組増加",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "同じPDFで「離婚件数は18万3814組で、前年の17万9099組より4715組増加」を確認した"
+    },
+    {
+      "id": "c_rate",
+      "statement": "婚姻率は3.9（前年4.1）、離婚率は1.52（前年1.47）（人口千対）",
+      "source_type": "primary",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei23/dl/02_kek.pdf",
+      "evidence_note": "同じPDFで婚姻率3.9（前年4.1）、離婚率1.52（前年1.47）を確認した"
+    }
+  ],
+  "needs_research": []
+}
