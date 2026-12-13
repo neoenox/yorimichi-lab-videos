@@ -105,7 +105,14 @@ def ask(page, question):
         if not inert:
             break
         page.wait_for_timeout(500)
-    box.first.fill(question)
+    # fill が "element is inert" で落ちる場合があるので、クリックしてからキーボードで入力する
+    try:
+        box.first.click(timeout=15000)
+        page.wait_for_timeout(500)
+        page.keyboard.insert_text(question)
+    except Exception:
+        box.first.fill(question)
+    page.wait_for_timeout(500)
     box.first.press('Enter')
     q = norm(question)
     for _ in range(2):
