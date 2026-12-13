@@ -1,0 +1,19 @@
+topic: 元日の東京は何度？ 平年値では平均6.0度、1月の中では暖かい側
+viewer_question: 元日の東京は何度くらいなのか
+audience: 一般視聴者・予備知識なし
+source_urls:
+  - https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=
+  - https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=12&day=&view=
+verified_facts:
+  - >-
+    気象庁「平年値（日ごとの値）」東京（1991〜2020年の30年平均）: 1月1日の平均気温は6.0℃、
+    最高気温10.5℃、最低気温1.8℃。
+  - >-
+    同: 12月31日は平均6.0℃、最高10.6℃、最低1.9℃。
+  - >-
+    同: 1月の平均気温が最も低いのは21日の5.1℃（18〜28日は最低気温が1.1℃で並ぶ）。
+caveats:
+  - 平年値は1991〜2020年の30年平均で、東京（気象庁本庁）の値。地域によって異なる。
+  - 平年値は「平均的な値」で、その年の元日の気温を予報するものではない。
+  - 「暖かい側」は1月の日別平年値の中での比較。
+visual_assets: 背景はGoogle FlowまたはFreeVideoのAI生成動画（元日の街・初日の出・冬の空）。気温の推移図は前景のフリップ。

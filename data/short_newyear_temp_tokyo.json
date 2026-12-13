@@ -1,0 +1,108 @@
+{
+  "title": "元日の東京は何度？ 平年値では平均6.0℃、1月の中では暖かい側",
+  "hook": "元日の東京は、何度？ 平年値で平均6.0度です。",
+  "notes": "・1月1日の東京の平年値は、平均6.0℃・最高10.5℃・最低1.8℃\n・1月の平均気温が最も低いのは21日の5.1℃\n・12月31日の平年値は平均6.0℃・最高10.6℃・最低1.9℃",
+  "refs": [
+    "1月1日の東京の平年値は、平均6.0℃・最高10.5℃・最低1.8℃ — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+    "1月の平均気温が最も低いのは21日の5.1℃ — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+    "12月31日の平年値は平均6.0℃・最高10.6℃・最低1.9℃ — https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=12&day=&view="
+  ],
+  "pron": "shorts/newyear_temp_tokyo/pron.json",
+  "art": "assets/newyear_temp_tokyo/art.png",
+  "scenes": [
+    {
+      "text": "元日の東京は、何度でしょう？",
+      "big": "元日は何度？",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/art.png",
+      "claim_ids": [
+        "c_jan1"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "vid": "assets/newyear_temp_tokyo/video/clip1.mp4"
+    },
+    {
+      "text": "平年値で、平均6.0度。最高は10.5度、最低は1.8度です。",
+      "big": "平均6.0℃",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/fig_temp.png",
+      "claim_ids": [
+        "c_jan1"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "flip": true
+    },
+    {
+      "text": "1月で一番寒い時期は、21日ごろ。平均5.1度です。",
+      "big": "21日ごろ 5.1℃",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/art.png",
+      "claim_ids": [
+        "c_cold"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "vid": "assets/newyear_temp_tokyo/video/clip2.mp4"
+    },
+    {
+      "text": "つまり元日は、1月の中では暖かい側です。",
+      "big": "1月では暖かい側",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/art.png",
+      "claim_ids": [
+        "c_cold"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "vid": "assets/newyear_temp_tokyo/video/clip3.mp4"
+    },
+    {
+      "text": "大晦日の12月31日も、平均6.0度で同じくらい。",
+      "big": "大晦日も6.0℃",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/art.png",
+      "claim_ids": [
+        "c_dec31"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "vid": "assets/newyear_temp_tokyo/video/clip4.mp4"
+    },
+    {
+      "text": "三が日は寒さの底の手前。年明けから、寒くなります。",
+      "big": "寒さの底は年明け",
+      "sub": "",
+      "art": "assets/newyear_temp_tokyo/art.png",
+      "claim_ids": [
+        "c_cold"
+      ],
+      "src_small": "出典: 気象庁「平年値（日ごとの値）」",
+      "vid": "assets/newyear_temp_tokyo/video/clip5.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_jan1",
+      "statement": "1月1日の東京の平年値は、平均6.0℃・最高10.5℃・最低1.8℃",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+      "evidence_note": "気象庁「平年値（日ごとの値）」東京1月の表で、1日の平均6.0・最高10.5・最低1.8を確認した"
+    },
+    {
+      "id": "c_cold",
+      "statement": "1月の平均気温が最も低いのは21日の5.1℃",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=1&day=&view=",
+      "evidence_note": "同じ表で21日が5.1、18〜28日の最低気温が1.1で並ぶことを確認した"
+    },
+    {
+      "id": "c_dec31",
+      "statement": "12月31日の平年値は平均6.0℃・最高10.6℃・最低1.9℃",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&block_no=47662&year=&month=12&day=&view=",
+      "evidence_note": "気象庁「平年値（日ごとの値）」東京12月の表で31日の平均6.0・最高10.6・最低1.9を確認した"
+    }
+  ],
+  "needs_research": [],
+  "head": "元日の東京は、何度でしょう？",
+  "created_at": "2026-12-13"
+}
