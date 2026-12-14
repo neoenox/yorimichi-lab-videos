@@ -1425,3 +1425,13 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
 - 費用対効果: 7シーンの動画をクリップ4本で組めるように台本側で設計しておくと、1本40クレジットで収まる（`tokyo_sunrise_latest` で実践）。
 - 追加の改善（同日）: `flow.py` は ①`run --project <id|URL>` でプロジェクトを使い回せる（省略時は毎回新規で一覧が増える）②`status` が `refill_at`（クレジット更新時刻）を返す ③事前確認の回答が「動画の生成を開始しました」だった場合は**生成として扱い、何もせず exit 3**（`--confirm keep` で確認カードを外すと、質問が生成依頼と解釈される事故が実際に起きた）。
 - 注意: `--confirm keep` は常用しない。既定の `--confirm always`（生成前に確認＝常時）がクレジットの安全弁。
+## 2026-12-14: `to-spec` の出力はそのままでは描画できない（vid/head/pron を補う）
+
+- `shorts_standard.py to-spec` が出す `shorts/<slug>/short_spec.json` は **`vid` が空**・**`head` が無い**・**`pron` は `shorts/<slug>/pron.json` を指すだけ**（ファイルは作られない）。
+- 描画前に必要な作業:
+  1. `head`（画面上部の固定見出し＝問いだけ）を入れる
+  2. 各シーンの `vid` にクリップを割り当てる（1本を複数シーンで使ってよい。`vid_frame` は**クリップ全体をシーン尺に引き伸ばす**ので、3秒の場面に8秒クリップを置くとスローになる）
+  3. `shorts/<slug>/pron.json` に難読語の読みを書く（例: 冬至→とうじ、南中→なんちゅう、4分→よんぷん）
+  4. `make_short2.py` は `data/short_<slug>.json` を読むので、`short_spec.json` をそこへコピーする
+- **冒頭シーンの `big` は空にする**。`head` と `big` と字幕帯に同じ文が出て3重になる（実測）。`big` が空なら中央の大テロップは描画されない。
+- 実測（`tokyo_sunrise_latest`）: 4クリップで7シーン / 描画 37.31秒 / 1080x1920 / 30fps / I=-14.1 LUFS。
