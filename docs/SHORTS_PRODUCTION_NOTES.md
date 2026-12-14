@@ -1435,3 +1435,13 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
   4. `make_short2.py` は `data/short_<slug>.json` を読むので、`short_spec.json` をそこへコピーする
 - **冒頭シーンの `big` は空にする**。`head` と `big` と字幕帯に同じ文が出て3重になる（実測）。`big` が空なら中央の大テロップは描画されない。
 - 実測（`tokyo_sunrise_latest`）: 4クリップで7シーン / 描画 37.31秒 / 1080x1920 / 30fps / I=-14.1 LUFS。
+## 2026-12-14: 題材の重複を「公開予約の直後」に発見した（Ask Studio は過去の投稿を見ていない）
+
+- 症状: 12/29 用に作った「日の出がいちばん遅い日」が、**12/04・12/06・12/09 に公開済みの3本と同じ題材**だった。Ask Studio に「重複しないか」と聞いて「重複しない」と返ってきたため、そのまま作り・アップロード・予約まで進めてしまった。
+- 原因: **Ask Studio はチャンネルの過去の投稿一覧を見ていない**。`data/short_ledger.csv` のタイトルと照合する工程が無かった。
+- 対処（今後）:
+  1. 題材を決める前に `python scripts/yt_api.py list` か `data/short_ledger.csv` の**タイトル一覧を必ず読む**
+  2. Ask Studio に相談するときは、**公開済み・予約済みのタイトル一覧をプロンプトに貼る**（`docs/research/20261214_ask_studio_1229_prompt.md` の形式）
+  3. 同じ統計でも「切り口が別」なら可（例: 東京の平年値 ⇄ 全国の歴代ランキング）
+- YouTube API の制約: **一度設定した `publishAt` は `videos.update` では消せない**（`privacyStatus: private` で更新しても残る）。予約を取り消したいときは**動画を削除**する（非公開・再生0なら安全。素材と mp4 はローカルに残るので再アップロードできる）。
+- 該当: `9Y9OcrTKc3M`（12/29 予約）を削除。12/29 は `record_low_temp_japan`（気象庁 歴代全国ランキング）に差し替え。
