@@ -1,0 +1,104 @@
+{
+  "title": "日本の最低気温はマイナス41.0℃？ 旭川の1902年の記録がまだ1位",
+  "hook": "日本の最低気温は、マイナス41.0度です。",
+  "duration_sec": 32,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3,
+      "narration": "最低気温は？ -41.0度。",
+      "caption": [
+        "-41.0℃"
+      ],
+      "visual": "雪に埋もれた北国の町並みを、低い高さでゆっくり前進する映像（AI生成動画・イメージ）。空は白く、雪面だけが明るい",
+      "claim_ids": [
+        "c_low_1"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 9,
+      "narration": "日本の観測史上いちばん低い記録です。場所は北海道の旭川。",
+      "caption": [
+        "旭川（北海道）"
+      ],
+      "visual": "凍りついた木々と雪原を横切る映像（AI生成動画・イメージ）。厳しい寒さの表現",
+      "claim_ids": [
+        "c_low_1"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 15,
+      "narration": "記録したのは1902年1月25日。いまも1位のままです。",
+      "caption": [
+        "1902年1月25日"
+      ],
+      "visual": "雪の積もった畑と防風林を遠景から捉える映像（AI生成動画・イメージ）。地平線が低い",
+      "claim_ids": [
+        "c_low_1"
+      ]
+    },
+    {
+      "start": 15,
+      "end": 21,
+      "narration": "2位は帯広でマイナス38.2度。同じ1902年の翌日です。",
+      "caption": [
+        "2位 帯広 -38.2℃"
+      ],
+      "visual": "雪原を横切る一本道を、ゆっくりパンする映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_low_2"
+      ]
+    },
+    {
+      "start": 21,
+      "end": 26,
+      "narration": "4位が意外で、富士山のマイナス38.0度です。",
+      "caption": [
+        "4位 富士山 -38.0℃"
+      ],
+      "visual": "雪をかぶった山の稜線を、雲の上から捉える映像（AI生成動画・イメージ）。青い空と白い雪",
+      "claim_ids": [
+        "c_low_2"
+      ]
+    },
+    {
+      "start": 26,
+      "end": 32,
+      "narration": "富士山は最高気温の低い方でも1位で、マイナス32.0度。",
+      "caption": [
+        "最高気温の低い方も1位"
+      ],
+      "visual": "山頂付近の雪面と、流れていく雲を早送りで見せる映像（AI生成動画・イメージ）",
+      "claim_ids": [
+        "c_fuji_high"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_low_1",
+      "statement": "気象庁の歴代全国ランキング（最低気温の低い方から）の1位は北海道・旭川の-41.0℃（1902年1月25日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "気象庁「歴代全国ランキング」のページを取得し、「最低気温の低い方から」の表の1位が「北海道 上川地方 旭川 * -41.0 1902年1月25日」であることを確認した"
+    },
+    {
+      "id": "c_low_2",
+      "statement": "同ランキングの2位は帯広-38.2℃（1902年1月26日）、3位は江丹別-38.1℃（1978年2月17日）、4位は富士山-38.0℃（1981年2月27日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じ表の2〜4位の行を確認した（4位「静岡県 富士山 * -38.0 1981年2月27日」）"
+    },
+    {
+      "id": "c_fuji_high",
+      "statement": "同ランキングの「最高気温の低い方から」の1位は富士山の-32.0℃（1936年1月31日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じページの「最高気温の低い方から」の表の1位が「静岡県 富士山 * -32.0 1936年1月31日」であることを確認した"
+    }
+  ],
+  "needs_research": []
+}
