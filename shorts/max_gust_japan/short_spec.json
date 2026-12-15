@@ -11,25 +11,25 @@
   "art": null,
   "scenes": [
     {
-      "text": "最大瞬間風速は？ 時速328キロ。",
+      "text": "1位は富士山で？ 時速328キロ。",
       "big": "時速328キロ",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip1.mp4",
       "claim_ids": [
         "c_gust_1"
       ],
-      "vid": "assets/max_gust_japan/video/clip1.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
-      "text": "気象庁の歴代全国ランキングで1位の記録です。場所は静岡県の富士山。",
+      "text": "各地点の観測史上1位の値を並べた順位で1位です。場所は富士山。",
       "big": "91.0m/s 富士山",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip2.mp4",
       "claim_ids": [
         "c_gust_1"
       ],
-      "vid": "assets/max_gust_japan/video/clip2.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
@@ -37,10 +37,10 @@
       "big": "1966年9月25日",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip3.mp4",
       "claim_ids": [
         "c_gust_1"
       ],
-      "vid": "assets/max_gust_japan/video/clip3.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
@@ -48,10 +48,10 @@
       "big": "2位 宮古島 85.3m/s",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip4.mp4",
       "claim_ids": [
         "c_gust_2"
       ],
-      "vid": "assets/max_gust_japan/video/clip4.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
@@ -59,21 +59,21 @@
       "big": "3位 室戸岬 84.5m/s",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip5.mp4",
       "claim_ids": [
         "c_gust_2"
       ],
-      "vid": "assets/max_gust_japan/video/clip5.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
-      "text": "別の表の最大風速でも1位は富士山で、72.5メートル毎秒です。",
+      "text": "最大風速のランキングでも1位は富士山で、72.5メートル毎秒です。",
       "big": "最大風速も1位 富士山",
       "sub": "",
       "art": null,
+      "vid": "assets/max_gust_japan/video/clip6.mp4",
       "claim_ids": [
         "c_fuji_wind"
       ],
-      "vid": "assets/max_gust_japan/video/clip6.mp4",
       "src_small": "出典: 気象庁「歴代全国ランキング」"
     }
   ],
@@ -103,5 +103,6 @@
     }
   ],
   "needs_research": [],
-  "head": "日本の最大瞬間風速は？"
+  "head": "日本の最大瞬間風速は？",
+  "credit": "・背景映像：Google FlowによるAI生成動画（イメージです。実在の資料の複製ではありません）"
 }
