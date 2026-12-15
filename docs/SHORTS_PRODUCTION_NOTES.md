@@ -1445,3 +1445,12 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
   3. 同じ統計でも「切り口が別」なら可（例: 東京の平年値 ⇄ 全国の歴代ランキング）
 - YouTube API の制約: **一度設定した `publishAt` は `videos.update` では消せない**（`privacyStatus: private` で更新しても残る）。予約を取り消したいときは**動画を削除**する（非公開・再生0なら安全。素材と mp4 はローカルに残るので再アップロードできる）。
 - 該当: `9Y9OcrTKc3M`（12/29 予約）を削除。12/29 は `record_low_temp_japan`（気象庁 歴代全国ランキング）に差し替え。
+
+## 2026-12-15: 最大瞬間風速の台本作成（Ask Studio提案を一次資料で照合）
+
+- 題材は Ask Studio の返答（out/ask_studio_topic1215.md、未照合のAI回答）で提示された「観測史上1位の瞬間最大風速91.0m/s」。値は正しかったが場所の提示はなく、気象庁「歴代全国ランキング」を2026-12-15に取得して照合した結果、1位は静岡県・富士山の91.0m/s（南南西、1966年9月25日）。室戸岬は84.5m/sで3位（1961年9月16日）、2位は宮古島85.3m/s（1966年9月5日）。「最大風速」表の1位も富士山72.5m/s（1942年4月5日）
+- 歴代全国ランキングは view パラメータが空の1ページに全要素の表が載っている（record_low_temp_japan と同じURL）。ランキング定義は「各地点の観測史上1位の値を使ってランキングを作成」
+- 91.0m/s は時速327.6km/h（約328km/h）。Ask Studio 回答の「約327km」は切り捨て寄りの換算だったため、台本では約328キロと表記
+- 納品物: shorts/max_gust_japan/brief.yaml（brief-check PASS）+ result.json（34秒・6シーン・check PASS、ナレーション速度のWARNは文短縮で解消）。claims は全て primary（気象庁）で同日に原文照合済みのため status=ready
+- 未実施（次工程）: AI台本レビュー（scripts/script_review.py）、to-spec変換（画面見出し head はこの段階で付ける）、背景動画生成、描画、音声・字幕の確認、アップロード・予約
+- 環境メモ: ask_studio.py / script_review.py の実行には Python312（playwright導入済み）を使う。\.venv（Python 3.12.11）には playwright が無く、既定の python（Python311）は STATUS_DLL_NOT_FOUND で起動しない。shorts_standard.py は .venv で動作する
