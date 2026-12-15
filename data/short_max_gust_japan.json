@@ -8,61 +8,73 @@
     "同ランキングの「最大風速」の1位は静岡県・富士山の72.5m/s（1942年4月5日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view="
   ],
   "pron": "shorts/max_gust_japan/pron.json",
-  "art": "assets/max_gust_japan/art.png",
+  "art": null,
   "scenes": [
     {
       "text": "最大瞬間風速は？ 時速328キロ。",
       "big": "時速328キロ",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_gust_1"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip1.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
       "text": "気象庁の歴代全国ランキングで1位の記録です。場所は静岡県の富士山。",
       "big": "91.0m/s 富士山",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_gust_1"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip2.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
       "text": "1966年9月25日の記録で、現在も歴代1位です。",
       "big": "1966年9月25日",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_gust_1"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip3.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
       "text": "2位は宮古島で85.3メートル毎秒。1966年9月5日です。",
       "big": "2位 宮古島 85.3m/s",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_gust_2"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip4.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
       "text": "3位は室戸岬で84.5メートル毎秒。1961年9月16日です。",
       "big": "3位 室戸岬 84.5m/s",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_gust_2"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip5.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     },
     {
       "text": "別の表の最大風速でも1位は富士山で、72.5メートル毎秒です。",
       "big": "最大風速も1位 富士山",
       "sub": "",
-      "art": "assets/max_gust_japan/art.png",
+      "art": null,
       "claim_ids": [
         "c_fuji_wind"
-      ]
+      ],
+      "vid": "assets/max_gust_japan/video/clip6.mp4",
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
     }
   ],
   "cta": false,
