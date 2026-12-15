@@ -1454,3 +1454,10 @@ moon_synchronous は 2026-12-07 時点で result.json は形式検査 PASS だ�
 - 納品物: shorts/max_gust_japan/brief.yaml（brief-check PASS）+ result.json（34秒・6シーン・check PASS、ナレーション速度のWARNは文短縮で解消）。claims は全て primary（気象庁）で同日に原文照合済みのため status=ready
 - 未実施（次工程）: AI台本レビュー（scripts/script_review.py）、to-spec変換（画面見出し head はこの段階で付ける）、背景動画生成、描画、音声・字幕の確認、アップロード・予約
 - 環境メモ: ask_studio.py / script_review.py の実行には Python312（playwright導入済み）を使う。\.venv（Python 3.12.11）には playwright が無く、既定の python（Python311）は STATUS_DLL_NOT_FOUND で起動しない。shorts_standard.py は .venv で動作する
+## 2026-12-15: max_gust_japan 台本AIレビューと修正
+
+- scripts/script_review.py（Python312、ChatGPT+Google AI）を実行。総評は両者とも「修正必要」。重大度「高」は出典の画面表示がない点の1件のみで、数値・順位・日付・時速換算は両レビューとも一致を確認
+- 採用した修正: シーン2をランキング定義に沿う表現へ変更（「気象庁の歴代全国ランキングで1位の記録です」）/ シーン3に「現在も歴代1位」を追加（タイトルの「まだ1位」に対応）/ シーン5に単位「メートル毎秒」を追加 / シーン6を「別の表の最大風速でも…」として別ランキングであることを明示 / シーン1のcaptionを「時速328キロ」に統一し91.0m/sはシーン2のcaptionへ移動 / hookに「富士山で観測された」を追加
+- 採用した修正（実施時期を分けるもの）: 出典の画面表示は、クリップ組み込み時のspec patchで各シーンに src_small「出典: 気象庁『歴代全国ランキング』」を入れる（未実施）
+- 採用しなかった指摘: タイトルの変更（富士山と91.0m/sはタイトルに既に含まれており、既存のタイトル形式に統一した）/ 最大風速の定義（10分平均）の追加（気象庁の定義を原文照合していないため入れていない）/ シーン4のcaption単位表記変更（m/s表記で統一済みで意味は一致）
+- 修正後の result.json は check PASS（速度WARN解消）。to-specを再生成し、画面見出し head「日本の最大瞬間風速は？」を付与、data/short_max_gust_japan.json にも配置済み。実フレーム・音声・SRTの確認は未実施（レビューは台本テキストのみ）
