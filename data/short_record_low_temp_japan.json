@@ -1,0 +1,108 @@
+{
+  "title": "日本の最低気温はマイナス41.0℃？ 旭川の1902年の記録がまだ1位",
+  "hook": "日本の観測史上いちばん低い気温は、マイナス41.0度です。",
+  "notes": "・気象庁の歴代全国ランキング（最低気温の低い方から）の1位は北海道・旭川の-41.0℃（1902年1月25日）\n・同ランキングの2位は帯広-38.2℃（1902年1月26日）、3位は江丹別-38.1℃（1978年2月17日）、4位は富士山-38.0℃（1981年2月27日）\n・同ランキングの「最高気温の低い方から」の1位は富士山の-32.0℃（1936年1月31日）",
+  "refs": [
+    "気象庁の歴代全国ランキング（最低気温の低い方から）の1位は北海道・旭川の-41.0℃（1902年1月25日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+    "同ランキングの2位は帯広-38.2℃（1902年1月26日）、3位は江丹別-38.1℃（1978年2月17日）、4位は富士山-38.0℃（1981年2月27日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+    "同ランキングの「最高気温の低い方から」の1位は富士山の-32.0℃（1936年1月31日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view="
+  ],
+  "pron": "shorts/record_low_temp_japan/pron.json",
+  "art": null,
+  "scenes": [
+    {
+      "text": "史上最低気温は？ -41.0度。",
+      "big": "-41.0℃",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip1.mp4",
+      "claim_ids": [
+        "c_low_1"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    },
+    {
+      "text": "各地点の観測史上1位の値を並べた順位です。場所は旭川。",
+      "big": "旭川（北海道）",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip2.mp4",
+      "claim_ids": [
+        "c_low_1"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    },
+    {
+      "text": "記録したのは1902年1月25日。いまも1位です。",
+      "big": "1902年1月25日",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip5.mp4",
+      "claim_ids": [
+        "c_low_1"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    },
+    {
+      "text": "2位は帯広でマイナス38.2度。1902年1月26日です。",
+      "big": "2位 帯広 -38.2℃",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip3.mp4",
+      "claim_ids": [
+        "c_low_2"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    },
+    {
+      "text": "4位が意外で、富士山のマイナス38.0度です。",
+      "big": "4位 富士山 -38.0℃",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip4.mp4",
+      "claim_ids": [
+        "c_low_2"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    },
+    {
+      "text": "富士山は最高気温の低い方でも1位で、マイナス32.0度。",
+      "big": "最高気温の低い方も1位",
+      "sub": "",
+      "art": null,
+      "vid": "assets/record_low_temp_japan/video/clip6.mp4",
+      "claim_ids": [
+        "c_fuji_high"
+      ],
+      "src_small": "出典: 気象庁「歴代全国ランキング」"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_low_1",
+      "statement": "気象庁の歴代全国ランキング（最低気温の低い方から）の1位は北海道・旭川の-41.0℃（1902年1月25日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "気象庁「歴代全国ランキング」のページを取得し、「最低気温の低い方から」の表の1位が「北海道 上川地方 旭川 * -41.0 1902年1月25日」であることを確認した"
+    },
+    {
+      "id": "c_low_2",
+      "statement": "同ランキングの2位は帯広-38.2℃（1902年1月26日）、3位は江丹別-38.1℃（1978年2月17日）、4位は富士山-38.0℃（1981年2月27日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じ表の2〜4位の行を確認した（4位「静岡県 富士山 * -38.0 1981年2月27日」）"
+    },
+    {
+      "id": "c_fuji_high",
+      "statement": "同ランキングの「最高気温の低い方から」の1位は富士山の-32.0℃（1936年1月31日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じページの「最高気温の低い方から」の表の1位が「静岡県 富士山の-32.0℃（1936年1月31日）」であることを確認した"
+    }
+  ],
+  "needs_research": [],
+  "head": "日本の最低気温は？",
+  "credit": "・背景映像：Google FlowによるAI生成動画（イメージです。実在の資料の複製ではありません）"
+}
