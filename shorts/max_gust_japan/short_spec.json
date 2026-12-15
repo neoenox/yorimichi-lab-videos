@@ -1,0 +1,95 @@
+{
+  "title": "日本の最大瞬間風速は時速328キロ？ 富士山の91.0m/sがまだ1位",
+  "hook": "富士山で観測された日本の最大瞬間風速は、時速約328キロです。",
+  "notes": "・気象庁の歴代全国ランキング（最大瞬間風速）の1位は静岡県・富士山の91.0m/s（1966年9月25日）\n・同ランキングの「最大瞬間風速」の2位は沖縄県・宮古島の85.3m/s（1966年9月5日）、3位は高知県・室戸岬の84.5m/s（1961年9月16日）\n・同ランキングの「最大風速」の1位は静岡県・富士山の72.5m/s（1942年4月5日）",
+  "refs": [
+    "気象庁の歴代全国ランキング（最大瞬間風速）の1位は静岡県・富士山の91.0m/s（1966年9月25日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+    "同ランキングの「最大瞬間風速」の2位は沖縄県・宮古島の85.3m/s（1966年9月5日）、3位は高知県・室戸岬の84.5m/s（1961年9月16日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+    "同ランキングの「最大風速」の1位は静岡県・富士山の72.5m/s（1942年4月5日） — https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view="
+  ],
+  "pron": "shorts/max_gust_japan/pron.json",
+  "art": "assets/max_gust_japan/art.png",
+  "scenes": [
+    {
+      "text": "最大瞬間風速は？ 時速328キロ。",
+      "big": "時速328キロ",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_gust_1"
+      ]
+    },
+    {
+      "text": "気象庁の歴代全国ランキングで1位の記録です。場所は静岡県の富士山。",
+      "big": "91.0m/s 富士山",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_gust_1"
+      ]
+    },
+    {
+      "text": "1966年9月25日の記録で、現在も歴代1位です。",
+      "big": "1966年9月25日",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_gust_1"
+      ]
+    },
+    {
+      "text": "2位は宮古島で85.3メートル毎秒。1966年9月5日です。",
+      "big": "2位 宮古島 85.3m/s",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_gust_2"
+      ]
+    },
+    {
+      "text": "3位は室戸岬で84.5メートル毎秒。1961年9月16日です。",
+      "big": "3位 室戸岬 84.5m/s",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_gust_2"
+      ]
+    },
+    {
+      "text": "別の表の最大風速でも1位は富士山で、72.5メートル毎秒です。",
+      "big": "最大風速も1位 富士山",
+      "sub": "",
+      "art": "assets/max_gust_japan/art.png",
+      "claim_ids": [
+        "c_fuji_wind"
+      ]
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_gust_1",
+      "statement": "気象庁の歴代全国ランキング（最大瞬間風速）の1位は静岡県・富士山の91.0m/s（1966年9月25日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "気象庁「歴代全国ランキング」のページを2026-12-15に取得し、「最大瞬間風速（各地点の観測史上1位の値を使ってランキングを作成）」の表の1位が「静岡県 富士山 * 91.0 南南西 1966年9月25日」であることを確認した。91.0m/sは時速約328キロに換算した値"
+    },
+    {
+      "id": "c_gust_2",
+      "statement": "同ランキングの「最大瞬間風速」の2位は沖縄県・宮古島の85.3m/s（1966年9月5日）、3位は高知県・室戸岬の84.5m/s（1961年9月16日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じ表の2位「沖縄県 宮古島 * 85.3 北東 1966年9月5日」と3位「高知県 室戸岬 * 84.5 西南西 1961年9月16日」を確認した（2026-12-15取得）"
+    },
+    {
+      "id": "c_fuji_wind",
+      "statement": "同ランキングの「最大風速」の1位は静岡県・富士山の72.5m/s（1942年4月5日）",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php?prec_no=&block_no=&year=&month=&day=&view=",
+      "evidence_note": "同じページの「最大風速（各地点の観測史上1位の値を使ってランキングを作成）」の表の1位が「静岡県 富士山 * 72.5 西南西 1942年4月5日」であることを確認した（2026-12-15取得）"
+    }
+  ],
+  "needs_research": [],
+  "head": "日本の最大瞬間風速は？"
+}
