@@ -122,3 +122,21 @@
   - **根拠より強い断定**（「日本の平年値」など、出典に無い地域・範囲への一般化）→ 出典の範囲に合わせる（例: 「平年値です」）
   - **大見出しとナレーションの不一致** → 見出しをナレーションの語に合わせる
 - 2026-12-09 の実績: 5本をレビューし、全本で「出典の画面表記」を追加。台風の数は「これが日本の平年値」→「これが平年値」に修正（気象庁の原文に「日本」の限定が無い）
+
+## 動画作成フロー（9工程、2026-12-16制定）
+
+動画制作は次の9工程で進める。各工程の詳細と標準実装は AGENTS.md の「動画作成フロー」と docs/AUTHORITATIVE_IMPLEMENTATIONS.md を正とする。
+
+| 工程 | 内容 | 主な道具・確認 |
+|---|---|---|
+| 1 テーマ制定 | brief作成・出典確認 | shorts_standard.py new / brief-check |
+| 2 台本作成 | result.json作成・原文照合 | shorts_standard.py check |
+| 3 台本レビュー | ChatGPT＋Geminiによる台本査読 | scripts/script_review.py（Python312） |
+| 4 生成プロンプト作成 | 場面ごとの英語プロンプト | docs/research/FLOW_PROMPTS.md |
+| 5 プロンプトレビュー | プロンプト集の確認依頼 | ChatGPT / Gemini（実施方法と結果を記録） |
+| 6 Google Flowで生成 | 9:16・場面尺の動画生成 | OpenCode browser（tools.browse.*）、クレジット確認 |
+| 7 動画結合・編集 | spec組み込み・描画・確認 | bg-check、根拠検査、make_short2.py、ffprobe・フレーム・kana |
+| 8 動画レビュー | 作成動画をGeminiにレビュー | scripts/gemini_review_cdp.py または OpenCode browser |
+| 9 公開判定 | 公開可否の判定と予約 | チェック全PASSと未確認範囲の明示、yt_api.py（AI生成開示つき） |
+
+工程5のプロンプトレビューには専用スクリプトが無く、実施方法は都度記録する。工程6のクレジット単価は360pで1秒1クレジット（2026-12-15〜16実測）。工程7では、specのpatchは shorts 側を正として data 側へコピーすること（逆にすると旧台本が描画対象になる）。
