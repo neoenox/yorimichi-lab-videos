@@ -55,3 +55,13 @@
 5. 12:00枠追加の可否（現行様式では見送り案。Flowクレジットと制作時間が律速）
 6. FLOW_PROMPTS.md の未コミット蓄積（歴代最低気温分・最大瞬間風速分・追加クリップ分）の解消段取り
 7. Analytics API再認証の実施可否（検索流入の再計測の前提。kaenozu@gmail.comの承認操作が必要）
+## 追補（13:02時点）
+
+索引作成後に追加された成果物:
+
+- `20261216_decision_sheet.md` — 夕会の決定事項7件（選択肢・根拠・推奨つき）。Ask Studio確認の反映判断も追記済み（PR #158、#160）
+- `20261216_description_structure.md` — 概要欄の構造比較（競合代表作6本と自チャンネル4本のAPI実測。PR #161）
+- `20261216_ask_studio_decisions_prompt.md` — 決定シートへのAsk Studio質問文（回答は out/ask_studio_decisions1216.md、ローカルのみ）
+- `20261216_research_index.md` — 本索引自体
+
+夕会資料はこれで以下が揃っている: 論点整理（evening_agenda）、サマリ（evening_summary）、決定シート（decision_sheet）、12/18手順書と対象表（export18_procedure / export18_table）。未決はオーナーの判断7件のみで、ブロッカーはAnalytics APIの再認証（オーナー承認が必要）のみ。
