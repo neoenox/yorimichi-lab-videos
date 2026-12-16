@@ -156,3 +156,107 @@ winter, shop windows beginning to glow warm, blue evening light, wet
 pavement reflecting the lights, static camera, no people, no text, no
 numbers, no logos, no legible characters
 ```
+
+---
+
+## 4. 日本の最低気温はマイナス41.0℃（`record_low_temp_japan`・2026-12-15 追加）
+
+保存先: `assets/record_low_temp_japan/video/clip1.mp4` 〜 `clip4.mp4`
+
+**6シーンを4クリップで回す**（各10クレジット＝計40）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3秒（冒頭）、9〜15秒（1902年の記録） |
+| clip2 | 3〜9秒（旭川）、26〜32秒（締め） |
+| clip3 | 15〜21秒（2位 帯広 -38.2℃） |
+| clip4 | 21〜26秒（4位 富士山）、26〜32秒は使わない |
+
+### clip1（0〜3秒 / 冒頭・北国の町）
+```text
+Vertical 9:16 cinematic shot, slow dolly forward along a snow-covered
+street in a northern Japanese town at dawn, deep snow on both sides,
+warm light in a few windows, breath-cold air, static quiet mood, no
+people, no text, no numbers, no logos, no legible characters
+```
+
+### clip2（3〜9秒 / 旭川・凍った木々）
+```text
+Vertical 9:16 cinematic shot, rime ice on bare trees in a snowy field,
+low winter sun behind them, sparkling frost, very slow push in, pale
+blue and white tones, no people, no text, no numbers, no logos, no
+legible characters
+```
+
+### clip3（15〜21秒 / 帯広・雪原の一本道）
+```text
+Vertical 9:16 cinematic shot, a straight road cutting through a flat
+snow-covered farmland with a windbreak forest on the horizon, clear
+cold sky, slow lateral pan, harsh winter light, no people, no text, no
+numbers, no logos, no legible characters
+```
+
+### clip4（21〜26秒 / 富士山・雪の稜線）
+```text
+Vertical 9:16 cinematic shot, a snow-capped mountain ridge above a sea
+of clouds at sunrise, crisp blue sky, very slow tilt up along the ridge,
+silent and vast, no people, no text, no numbers, no logos, no legible
+characters
+```
+---
+
+## 5. 日本の最大瞬間風速は時速328キロ？（`max_gust_japan`・2026-12-15 追加）
+
+保存先: `assets/max_gust_japan/video/clip1.mp4` 〜 `clip6.mp4`
+
+生成条件: Google Flow（アカウント gemienox003）、Omni 1.2 Flash 既定・縦型9:16、360p指定、長さはシーン尺どおり（3/6/6/6/6/7秒）。消費は3/6/6/6/6/7＝計34クレジット。ダウンロードはエディタの「メディアをダウンロード」→「360p 元のサイズ」が確実（タイルの⋮メニューは開閉が不安定）
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3秒（富士山頂の強風） |
+| clip2 | 3〜9秒（富士山全景） |
+| clip3 | 9〜15秒（荒れた空の山肌） |
+| clip4 | 15〜21秒（南国の海岸・宮古島） |
+| clip5 | 21〜27秒（岬の灯台・室戸岬） |
+| clip6 | 27〜34秒（山頂の雪・締め） |
+
+### clip1（0〜3秒 / 富士山頂の強風）
+```text
+Vertical 9:16 cinematic shot, strong wind streaming over the snowy summit ridge of Mt. Fuji, fast-moving clouds, snow blowing sideways in the wind, deep blue sky, no people, no text, no numbers, no logos, no legible characters
+```
+
+### clip2（3〜9秒 / 富士山全景）
+```text
+Vertical 9:16 cinematic shot, wide view of a snow-covered Mt. Fuji ridge from a distance, snow smoke streaming sideways off the summit in strong wind, slow push in, crisp blue sky, no people, no text, no numbers, no logos, no legible characters
+```
+
+### clip3（9〜15秒 / 荒れた空）
+```text
+Vertical 9:16 cinematic shot, dark stormy sky over a rugged snowy mountain slope, low fast clouds crossing the frame, gusts of snow sweeping across the ridge, moody grey-blue tones, no people, no text, no numbers, no logos, no legible characters
+```
+
+### clip4（15〜21秒 / 宮古島の海岸）
+```text
+Vertical 9:16 cinematic shot, white waves crashing onto a tropical island coast, turquoise sea and bright sky, wind-blown spray, slow lateral pan, no people, no text, no numbers, no logos, no legible characters
+```
+
+### clip5（21〜27秒 / 室戸岬の灯台）
+```text
+Vertical 9:16 cinematic shot, a lighthouse on a windswept cape above a rough sea, white-capped waves crashing on rocks, overcast sky, slow push in, no people, no text, no numbers, no logos, no legible characters
+```
+
+### clip6（27〜34秒 / 締めの山頂）
+```text
+Vertical 9:16 cinematic shot, thin snow streaming horizontally near a snowy mountain summit, sky gradually clearing to calm blue, very slow tilt up, serene ending mood, no people, no text, no numbers, no logos, no legible characters
+```
+### 追加クリップ（2026-12-15・Gemini指摘対応で生成、360p・6秒・各6クレジット）
+
+#### clip5（9〜15秒 / 1902年の記録・雪原の農家）
+```text
+Vertical 9:16 cinematic shot, wide snowy farmland with a windbreak forest on the horizon and a small distant farmhouse, pale winter morning light, slow push in, quiet rural mood in 1902, no people, no text, no numbers, no logos, no legible characters
+```
+
+#### clip6（26〜32秒 / 締め・朝の雪原）
+```text
+Vertical 9:16 cinematic shot, calm wide snowy field at dawn with a single distant mountain peak, soft pink and blue sky, very slow tilt up, peaceful closing mood, no people, no text, no numbers, no logos, no legible characters
+```
