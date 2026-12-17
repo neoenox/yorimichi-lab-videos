@@ -271,18 +271,18 @@ Vertical 9:16 cinematic shot, calm wide snowy field at dawn with a single distan
 
 ## 6. 日本で一番雪が積もった場所は？（`deepest_snow_ibukiyama`・台本のみ・2026-12-17 追加）
 
-保存先: `assets/deepest_snow_ibukiyama/video/clip1.mp4` 〜 `clip6.mp4`（**シーン5（25〜32秒）はランキング表のフリップなのでクリップ不要**）
+保存先: `assets/deepest_snow_ibukiyama/video/clip1.mp4` 〜 `clip6.mp4`（**シーン5（21.4〜27秒）はランキング表のフリップなのでクリップ不要**）
 
-**7シーンを6クリップで回す**（8秒×6＝60クレジット見込み。720p・9:16。実際の残クレジットは生成前に確認する）。
+**7シーンを6クリップで回す**（8秒×6＝60クレジット見込み。720p・9:16。実際の残クレジットは生成前に確認する）。実尺は 39.8 秒。
 
 | クリップ | 使うシーン |
 | --- | --- |
 | clip1 | 0〜3.5秒（冒頭・吹雪の雪山） |
-| clip2 | 3.5〜11秒（雪の山並み＋ランキングのフリップ前景） |
-| clip3 | 11〜17秒（青森・ブナの雪原） |
-| clip4 | 17〜25秒（雪壁へ前進） |
-| clip5 | 32〜37秒（朝の雪原・注記） |
-| clip6 | 37〜42秒（夕暮れの雪山・締め） |
+| clip2 | 3.5〜9.0秒（雪の山並み＋ランキングのフリップ前景） |
+| clip3 | 9.0〜16.3秒（青森・ブナの雪原） |
+| clip4 | 16.3〜21.4秒（雪壁へ前進） |
+| clip5 | 27.0〜33.7秒（朝の雪原・注記） |
+| clip6 | 33.7〜39.8秒（夕暮れの雪山・締め） |
 
 ### clip1（0〜3.5秒 / 冒頭・吹雪の雪山）
 ```text
@@ -299,17 +299,17 @@ Vertical 9:16 cinematic shot, pale winter dawn over a chain of snow-covered moun
 Vertical 9:16 cinematic shot, deep snow-covered beech forest on a mountain slope, heavy snow on the branches, soft diffused light through the trees, slow push in, quiet cold atmosphere, no people, no text, no numbers, no logos, no legible characters
 ```
 
-### clip4（17〜25秒 / 雪壁へ接近）
+### clip4（16.3〜21.4秒 / 雪壁へ接近）
 ```text
 Vertical 9:16 cinematic shot, a towering wall of pure white snow filling the frame, camera slowly moving forward toward the snow wall, overcast white light, strong sense of scale, untouched winter landscape, no people, no text, no numbers, no logos, no legible characters
 ```
 
-### clip5（32〜37秒 / 朝の雪原・統計の注記）
+### clip5（27.0〜33.7秒 / 朝の雪原・統計の注記）
 ```text
 Vertical 9:16 cinematic shot, wide snowy field at sunrise with long blue shadows, crisp morning air, very slow tilt up toward a pale sky, calm and precise mood, no people, no text, no numbers, no logos, no legible characters
 ```
 
-### clip6（37〜42秒 / 夕暮れの雪山・締め）
+### clip6（33.7〜39.8秒 / 夕暮れの雪山・締め）
 ```text
 Vertical 9:16 cinematic shot, snowy mountain silhouette at sunset, warm pink and orange sky fading to blue, very slow push in, serene closing mood, no people, no text, no numbers, no logos, no legible characters
 ```
