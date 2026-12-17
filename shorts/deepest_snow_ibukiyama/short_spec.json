@@ -18,14 +18,14 @@
       "big": "積雪日本一は伊吹山",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/art.png",
-      "src_small": "出典: 気象庁",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
       "claim_ids": [
         "c1"
       ],
       "vid": "assets/deepest_snow_ibukiyama/video/clip1.mp4"
     },
     {
-      "text": "滋賀県の伊吹山、気象庁ランキングで最深積雪の1位です。",
+      "text": "滋賀県の伊吹山、気象庁ランキングで1位です。",
       "big": "1927年2月14日",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/art.png",
@@ -49,8 +49,8 @@
       "vid": "assets/deepest_snow_ibukiyama/video/clip3.mp4"
     },
     {
-      "text": "1位は2位の2倍超。11メートル82センチです。",
-      "big": "2位の2倍超",
+      "text": "1位は2位の2倍超。1182センチです。",
+      "big": "1182cm、2位の2倍超",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/art.png",
       "src_small": "出典: 気象庁 歴代全国ランキング",
@@ -61,7 +61,7 @@
     },
     {
       "text": "ただし伊吹山の「現在観測を実施」欄は空欄です。",
-      "big": "現在観測の欄は空欄",
+      "big": "",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/flip_ranking.png",
       "src_small": "出典: 気象庁 歴代全国ランキング",
@@ -72,7 +72,7 @@
     },
     {
       "text": "アメダスは1976年から。観測の開始時期は地点ごとに違います。",
-      "big": "比較には注意",
+      "big": "",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/art.png",
       "src_small": "出典: 気象庁 歴代全国ランキング",
@@ -82,7 +82,7 @@
       "vid": "assets/deepest_snow_ibukiyama/video/clip5.mp4"
     },
     {
-      "text": "日本一の雪は、伊吹山の11メートル82センチでした。",
+      "text": "日本一の雪は、滋賀県・伊吹山の1182センチでした。",
       "big": "1182cm",
       "sub": "",
       "art": "assets/deepest_snow_ibukiyama/art.png",
