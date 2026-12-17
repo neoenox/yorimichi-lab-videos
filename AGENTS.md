@@ -37,6 +37,8 @@ CI（`.github/workflows/shorts-standard.yml`）が `shorts/**/result.json` を�
 
 動画作成フロー（9工程、2026-12-16制定）:
 
+**すべてのAIレビューは厳しめにやる**（2026-12-17 オーナー指示）。AIが「公開可」と出してもそのまま受け取らず、低重大度の指摘も原文・実フレームで照合し、根拠を超えた表現を actively 探す。指摘の採用・不採用は理由付きで記録する。詳細は `docs/SHORTS_PRODUCTION_NOTES.md` の「AIレビューは厳しめに」節。
+
 1. **テーマ制定**: 上記手順1〜3のとおり brief を作り、出典URLを実際に開いて確認し、brief-check を通す。
 2. **台本作成**: 上記手順4〜6のとおり `result.json` を作り、check を通して原文照合まで済ませる。
 3. **台本レビュー**: `ready` の JSON を to-spec で変換した後の `data/short_<slug>.json` に対して `python scripts/script_review.py <slug>`（Python312で実行。`.venv` には playwright が無い）を実行し、ChatGPT と Gemini の両レビューを受ける。**両AIの判定が揃うまで繰り返す**（片方が要修正なら直して再依頼。双方が公開可、または残りの指摘が本プロジェクトの固定基準と矛盾する場合（例: 結論カードの追加）だけ、理由を記録して終了）。重大度「高」は原則修正し、中・低の不採用理由は `data/studio_notes.md` に残す（詳細は事前確認票の同名節）。
