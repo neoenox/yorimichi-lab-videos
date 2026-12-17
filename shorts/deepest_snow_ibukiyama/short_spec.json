@@ -1,106 +1,146 @@
 {
- "title": "日本で一番雪が積もった場所は？ 滋賀県・伊吹山の1182cm",
- "hook": "日本一の積雪、どこ？ 答えは滋賀県の伊吹山。11メートル82センチです。",
- "notes": "・気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。\n・最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。\n・1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
- "refs": [
-  "気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-  "最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-  "1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-  "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-  "伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-  "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
- ],
- "pron": "shorts/deepest_snow_ibukiyama/pron.json",
- "art": "assets/deepest_snow_ibukiyama/art.png",
- "scenes": [
-  {
-   "text": "積雪日本一？ 伊吹山。",
-   "big": "積雪日本一は伊吹山",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "滋賀県の伊吹山、気象庁ランキングで最深積雪の1位です。",
-   "big": "1927年2月14日",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "2位は青森県の酸ケ湯、566センチ。その差、616センチです。",
-   "big": "2位は566cm",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "1位は2位の2倍超。11メートル82センチです。",
-   "big": "2位の2倍超",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "ただし伊吹山の「現在観測を実施」欄は空欄です。",
-   "big": "現在観測の欄は空欄",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "アメダスは1976年から。地点ごとに違います。",
-   "big": "比較には注意",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  },
-  {
-   "text": "日本一の雪は、伊吹山の11メートル82センチでした。",
-   "big": "1182cm",
-   "sub": "",
-   "art": "assets/deepest_snow_ibukiyama/art.png"
-  }
- ],
- "cta": false,
- "status": "ready",
- "claims": [
-  {
-   "id": "c1",
-   "statement": "気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "2026-12-17に気象庁「歴代全国ランキング」のページを開き、最深積雪の表で「1 滋賀県 伊吹山 * 1182 1927年2月14日」を直接確認した。表の見方には、各地点の観測史上1位の値を使い上位20位までを掲載するとある。"
-  },
-  {
-   "id": "c2",
-   "statement": "最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "同じ表で「2 青森県 酸ケ湯 566 2013年2月26日 ○」を確認した。"
-  },
-  {
-   "id": "c3",
-   "statement": "1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "表の値から算術: 1182-566=616、566×2=1132<1182。"
-  },
-  {
-   "id": "c4",
-   "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
-  },
-  {
-   "id": "c5",
-   "statement": "伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "表の「現在観測を実施」列で、伊吹山は空欄、酸ケ湯は○であることを確認した。"
-  },
-  {
-   "id": "c6",
-   "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
-   "source_type": "primary",
-   "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
-   "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
-  }
- ],
- "needs_research": []
+  "title": "日本で一番雪が積もった場所は？ 滋賀県・伊吹山の1182cm",
+  "hook": "日本一の積雪、どこ？ 答えは滋賀県の伊吹山。11メートル82センチです。",
+  "notes": "・気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。\n・最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。\n・1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+  "refs": [
+    "気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  ],
+  "pron": "shorts/deepest_snow_ibukiyama/pron.json",
+  "art": "assets/deepest_snow_ibukiyama/art.png",
+  "scenes": [
+    {
+      "text": "積雪日本一？ 伊吹山。",
+      "big": "積雪日本一は伊吹山",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip1.mp4"
+    },
+    {
+      "text": "滋賀県の伊吹山、気象庁ランキングで最深積雪の1位です。",
+      "big": "1927年2月14日",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip2.mp4"
+    },
+    {
+      "text": "2位は青森県の酸ケ湯、566センチ。その差、616センチです。",
+      "big": "2位は566cm",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip3.mp4"
+    },
+    {
+      "text": "1位は2位の2倍超。11メートル82センチです。",
+      "big": "2位の2倍超",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c3"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip4.mp4"
+    },
+    {
+      "text": "ただし伊吹山の「現在観測を実施」欄は空欄です。",
+      "big": "現在観測の欄は空欄",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/flip_ranking.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c5"
+      ],
+      "flip": true
+    },
+    {
+      "text": "アメダスは1976年から。観測の開始時期は地点ごとに違います。",
+      "big": "比較には注意",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c6"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip5.mp4"
+    },
+    {
+      "text": "日本一の雪は、伊吹山の11メートル82センチでした。",
+      "big": "1182cm",
+      "sub": "",
+      "art": "assets/deepest_snow_ibukiyama/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/deepest_snow_ibukiyama/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-17に気象庁「歴代全国ランキング」のページを開き、最深積雪の表で「1 滋賀県 伊吹山 * 1182 1927年2月14日」を直接確認した。表の見方には、各地点の観測史上1位の値を使い上位20位までを掲載するとある。"
+    },
+    {
+      "id": "c2",
+      "statement": "最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 青森県 酸ケ湯 566 2013年2月26日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 1182-566=616、566×2=1132<1182。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で、伊吹山は空欄、酸ケ湯は○であることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": [],
+  "head": "日本一の積雪はどこ？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
 }
