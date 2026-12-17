@@ -41,7 +41,7 @@ CI（`.github/workflows/shorts-standard.yml`）が `shorts/**/result.json` を�
 2. **台本作成**: 上記手順4〜6のとおり `result.json` を作り、check を通して原文照合まで済ませる。
 3. **台本レビュー**: `ready` の JSON を to-spec で変換した後の `data/short_<slug>.json` に対して `python scripts/script_review.py <slug>`（Python312で実行。`.venv` には playwright が無い）を実行し、ChatGPT と Gemini の両レビューを受ける。重大度「高」は原則修正し、中・低の不採用理由は `data/studio_notes.md` に残す（詳細は事前確認票の同名節）。
 4. **生成プロンプト作成**: `docs/research/FLOW_PROMPTS.md` に対応する節を追記する。人物・手・文字・ロゴ・現代物を出さず、1カット1つのカメラ運動にし、実在の人物・場所を再現しない（イメージであることを明記）。
-5. **プロンプトレビュー**: 作成したプロンプト集を ChatGPT と Gemini に確認依頼する。禁止要素の混入、実在の再現、文字の生成リスク、シーンとの対応を見る。専用スクリプトは未整備のため、実施方法と結果を制作ノートに残す。
+5. **プロンプトレビュー**: 作成したプロンプト集を ChatGPT と Gemini に確認依頼する。禁止要素の混入、実在の再現、文字の生成リスク、シーンとの対応を見る。**レビューは生成前の必須工程**とし、指摘は「重大度」ごとに原文（プロンプト）と照合して採否を決める。実施方法と採否の理由は制作ノート（`data/studio_notes.md`）に、最終プロンプトは `docs/research/FLOW_PROMPTS.md` の該当節に記録する（専用スクリプトは未整備。台本は `scripts/script_review.py`、プロンプトは AI のレビュー画面へ直接送る）。
 6. **Google Flowで生成**: Chrome拡張の OpenCode browser（`tools.browse.*`、ログイン済みの実Chrome）で flow.google.com を操作する。生成前にクレジット残高と単価（360pは1秒1クレジットと実測）を確認し、9:16・場面尺どおりに生成する。承認カードは最新のものだけを承認する。設定と消費クレジットを制作ノートに記録する。
 7. **動画結合・編集**: spec に `vid`・`src_small`・`claim_ids` を組み込み（shorts側specを正として data 側へコピーする）、bg-check と根拠検査を通してから、VOICEVOX（`tools/voicevox/windows-cpu/run.exe`）を起動し `python scripts/make_short2.py <slug>` で描画する。ffprobe・全編デコード・代表フレーム・kana出力で確認する。
 8. **作成動画をGeminiにレビュー**: 描画後に Gemini へ動画を添付してレビューする（`scripts/gemini_review_cdp.py`、または OpenCode browser へのアップロード）。指摘の採用・不採用と理由を制作ノートに残す。
