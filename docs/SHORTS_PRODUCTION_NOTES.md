@@ -830,7 +830,7 @@ younkaku を置いた）。
 5. **背景**: FreeVideoは `& "C:\Program Files\Git\bash.exe" scripts/fv_clips.sh <slug>`（約35分）。`solo_spec.fv_prompts()` で台本に合うプロンプトを書き、生成後に各クリップのフレームを目視する。**既存クリップ流用は禁止**（救急車Shortで台風クリップを流用した事故あり）。概要欄と credit に「AI生成のイメージ」と書く。
 6. **ビルド**: PowerShellで `$env:PATH = 'E:\rekishikaisetu-honnoji\tools\ffmpeg\bin;' + $env:PATH` を設定してから `python scripts/solo_ship.py build solo_<slug>`。
 7. **機械検査**: `_kana.txt` 全文、loudnorm（−14 LUFS前後／TP −1.5 dBTP）、`_frames.png` の重なり・見切れ。
-8. **レビュー**: 台本は **Google AI モード＋ChatGPT の併用**（`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画は **Google AI モードのみ**（同スクリプト `--mode video --video out/short_solo_<slug>.mp4`）。**Muse は使用禁止**(2026-11-28 オーナー指示)。Gemini は必須ではない。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
+8. **レビュー**: 台本は **Gemini＋ChatGPT の併用**（Gemini は google.com/ai。`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画も Gemini＋ChatGPT。**Muse は使用禁止**(2026-11-28 オーナー指示)。**2026-12-17 オーナー指示: 「Google AI モード」の呼称は Gemini に置き換える（URL は google.com/ai のまま）**。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
 9. **アップ・予約**: `python scripts/solo_schedule.py solo_<slug> "YYYY-MM-DD HH:MM"`。その後 `containsSyntheticMedia=True` をAPI設定、タイトルの `#Shorts` 重複を修正、台帳の `publishAt` をAPI読み戻しで更新。
 10. **X**: `python scripts/x_schedule.py --video <ID> --month M --day D --year YYYY --hour H --min M+5 --question "問い" --ai --tags "#… #寄り道ラボ"`。成功済みは再実行しない（重複防止）。Chromeが休止したら CDP 9223 のプロセスを再起動。
 11. **公開後**: `check_published.py <key>` と Analytics／Ask Studio で効果を確認。台本レビュー・動画レビュー・通し再生・全編実聴・スマホ実機は別ゲートとして記録する。
