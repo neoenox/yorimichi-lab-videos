@@ -21,12 +21,12 @@
 | 需要 | サジェストAPI（`data/suggestion_20261124.json`）＋`topic_pick.py` | 検索語の実測と採点 | [NICHE_AND_100_IDEAS_20261124.md](NICHE_AND_100_IDEAS_20261124.md) |
 | 原文取得 | `curl`、`fitz`（PDF）、Wikipedia REST、国土地理院 | 一次資料の本文を UTF-8 で保存 | [SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 2 |
 | 台本下書き | `solo_spec.build`、`vp.py`、完成例の `gen_solo_*.py` | 台本・spec を生成 | [SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 3 |
-| 台本レビュー | Google AIモード＋ChatGPT（`scripts/google_ai_review.py`、`scripts/review_short_cdp.py`） | 指摘を出す。裏取りは人がする | [KNOWHOW.md](KNOWHOW.md) |
+| 台本レビュー | Gemini（google.com/ai）＋ChatGPT（`scripts/google_ai_review.py`、`scripts/review_short_cdp.py`） | 指摘を出す。裏取りは人がする | [KNOWHOW.md](KNOWHOW.md) |
 | 音声 | VOICEVOX 四国めたん、`scripts/hn_audio.py` | 自動合成 | [PRODUCTION_CYCLE.md](PRODUCTION_CYCLE.md) |
 | 背景 | FreeVideo（MiniMax H3）の `fv_clips.sh`、国土地理院 | AI映像と地図 | AGENTS.md（2026-11-23 置換） |
 | 描画 | `make_short2.py`、`vp.py`、Blender、FFmpeg | 縦型Shortと長尺 | [PRODUCTION_CYCLE.md](PRODUCTION_CYCLE.md) |
 | 読み検証 | `asr_kotoba.py`、`_kana.txt` | 数字・日付・固有名詞の一致 | [SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 5 |
-| 動画レビュー | Google AIモード（`--mode video`） | 「公開可」が出るまで | [KNOWHOW.md](KNOWHOW.md) |
+| 動画レビュー | Gemini（`--mode video`） | 「公開可」が出るまで | [KNOWHOW.md](KNOWHOW.md) |
 | 投稿 | `solo_schedule.py`、`yt_api.py`、`finish_all.py` | 非公開アップ・予約・台帳 | [SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 7 |
 | X宣伝 | Playwright（`scripts/x_reschedule.py`） | 公開5分後の予約投稿 | [SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 8 |
 | 計測 | `yt_api.py stats`、`collect_stats.py`、`studio_swipe.py`、Ask Studio | APIとStudioの両方 | [PRODUCTION_CYCLE.md](PRODUCTION_CYCLE.md) |
@@ -51,7 +51,7 @@ AIに任せるのは2まで。3〜6は人が行う。
 1. 近い型の完成例を1つ選び、書き写して直す（[SOLO_SHORT_PROCEDURE.md](SOLO_SHORT_PROCEDURE.md) 冒頭）。ゼロから書かない。
 2. `08_fact_check.md` に主張ごとの根拠と原文を先に書く。台本より先。
 3. 台本v1を `gen_solo_<slug>.py` で作る。`solo_spec.build` に `tags=[...]` を必ず渡す。欠けると前の動画のタグが引き継がれる（2026-11-16に実例）。
-4. 台本レビューをGoogle AIモードとChatGPTに依頼する。背景生成の前に行う。
+4. 台本レビューをGemini（google.com/ai）とChatGPTに依頼する。背景生成の前に行う。
 5. 指摘を原文と実フレームで照合してから採用・不採用を決める。判断を `docs/research/` に残す。
 6. 台本v2を凍結する。台本を変えると音声の尺と全シーンの開始時刻がずれ、描画が作り直しになる（[VIDEO_PRODUCTION_RUNBOOK.md](VIDEO_PRODUCTION_RUNBOOK.md)）。
 
@@ -80,7 +80,7 @@ AIに任せるのは2まで。3〜6は人が行う。
 ### 2-6. 公開
 
 1. 機械検査を通す。`check_short_evidence.py`、`shorts_standard.py check`、ffmpegの音量・デコード。
-2. Google AIモードの動画レビューで「公開可」が出るまで直す。
+2. Gemini の動画レビューで「公開可」が出るまで直す。
 3. 非公開アップ→予約→AI使用「はい」→台帳→X予約。
 4. 公開前に `check_slots.py` で同時刻の重複を確認する。台帳の `publishAt` は古いことがあるのでAPI実測を正とする（[KNOWHOW.md](KNOWHOW.md)）。
 5. Shortを長尺へ導く場合は、長尺19:00→19:30までに関連動画設定→Short 20:00の順を守る（[CHANNEL_STRATEGY_20261124.md](CHANNEL_STRATEGY_20261124.md)）。
@@ -156,7 +156,7 @@ AIに任せるのは2まで。3〜6は人が行う。
 - [ ] 音量 −14 LUFS前後、ピーク −1.0〜−1.5 dBTP、0.8秒以上の無音なし（末尾除く）
 - [ ] 背景に文字・額・刻印・電線・人物が出ていない（AI映像の場合）
 - [ ] 「イメージです」「模式図」を画面と概要欄に明記した
-- [ ] Google AIモードの動画レビューで「公開可」が出た
+- [ ] Gemini の動画レビューで「公開可」が出た
 - [ ] `check_short_evidence.py` と形式検査が通った
 - [ ] `check_slots.py` で同時刻の重複がない
 - [ ] AI使用「はい」、台帳の `publishAt`、X予約を確認した

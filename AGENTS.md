@@ -39,12 +39,12 @@ CI（`.github/workflows/shorts-standard.yml`）が `shorts/**/result.json` を�
 
 1. **テーマ制定**: 上記手順1〜3のとおり brief を作り、出典URLを実際に開いて確認し、brief-check を通す。
 2. **台本作成**: 上記手順4〜6のとおり `result.json` を作り、check を通して原文照合まで済ませる。
-3. **台本レビュー**: `ready` の JSON を to-spec で変換した後の `data/short_<slug>.json` に対して `python scripts/script_review.py <slug>`（Python312で実行。`.venv` には playwright が無い）を実行し、ChatGPT と Gemini の両レビューを受ける。重大度「高」は原則修正し、中・低の不採用理由は `data/studio_notes.md` に残す（詳細は事前確認票の同名節）。
+3. **台本レビュー**: `ready` の JSON を to-spec で変換した後の `data/short_<slug>.json` に対して `python scripts/script_review.py <slug>`（Python312で実行。`.venv` には playwright が無い）を実行し、ChatGPT と Gemini の両レビューを受ける。**両AIの判定が揃うまで繰り返す**（片方が要修正なら直して再依頼。双方が公開可、または残りの指摘が本プロジェクトの固定基準と矛盾する場合（例: 結論カードの追加）だけ、理由を記録して終了）。重大度「高」は原則修正し、中・低の不採用理由は `data/studio_notes.md` に残す（詳細は事前確認票の同名節）。
 4. **生成プロンプト作成**: `docs/research/FLOW_PROMPTS.md` に対応する節を追記する。人物・手・文字・ロゴ・現代物を出さず、1カット1つのカメラ運動にし、実在の人物・場所を再現しない（イメージであることを明記）。
-5. **プロンプトレビュー**: 作成したプロンプト集を ChatGPT と Gemini に確認依頼する。禁止要素の混入、実在の再現、文字の生成リスク、シーンとの対応を見る。専用スクリプトは未整備のため、実施方法と結果を制作ノートに残す。
+5. **プロンプトレビュー**: 作成したプロンプト集を ChatGPT と Gemini に確認依頼する。禁止要素の混入、実在の再現、文字の生成リスク、シーンとの対応を見る。**レビューは生成前の必須工程**で、**両AIの同意が取れるまで繰り返す**（片方が要修正なら直して再依頼）。指摘は「重大度」ごとに原文（プロンプト）と照合して採否を決める。実施方法と採否の理由は制作ノート（`data/studio_notes.md`）に、最終プロンプトは `docs/research/FLOW_PROMPTS.md` の該当節に記録する（専用スクリプトは未整備。台本は `scripts/script_review.py`、プロンプトは AI のレビュー画面へ直接送る）。
 6. **Google Flowで生成**: Chrome拡張の OpenCode browser（`tools.browse.*`、ログイン済みの実Chrome）で flow.google.com を操作する。生成前にクレジット残高と単価（360pは1秒1クレジットと実測）を確認し、9:16・場面尺どおりに生成する。承認カードは最新のものだけを承認する。設定と消費クレジットを制作ノートに記録する。
 7. **動画結合・編集**: spec に `vid`・`src_small`・`claim_ids` を組み込み（shorts側specを正として data 側へコピーする）、bg-check と根拠検査を通してから、VOICEVOX（`tools/voicevox/windows-cpu/run.exe`）を起動し `python scripts/make_short2.py <slug>` で描画する。ffprobe・全編デコード・代表フレーム・kana出力で確認する。
-8. **作成動画をGeminiにレビュー**: 描画後に Gemini へ動画を添付してレビューする（`scripts/gemini_review_cdp.py`、または OpenCode browser へのアップロード）。指摘の採用・不採用と理由を制作ノートに残す。
+8. **作成動画をGeminiにレビュー**: 描画後に Gemini へ動画を添付してレビューする（`scripts/gemini_review_cdp.py`、または OpenCode browser へのアップロード）。指摘の採用・不採用と理由を制作ノートに残す。**図・テロップの見切れや重なり（上部ヘッダー帯 y<330、字幕帯 y>1300 への掛かり、見出しと表の重なり）も必ず観点に入れる**。
 9. **公開判定**: チェック全PASS・出典の原文照合済み・レビュー対応済み・音声の確認や未確認範囲を明示したうえで公開可否を判定する。未確認範囲が残る場合は判定を保留して報告する。アップロードと予約は `scripts/yt_api.py`（非公開→schedule）で行い、AI生成開示（`containsSyntheticMedia`）と概要欄の明記を行う。
 
 ## ノウハウは必ず git に残す

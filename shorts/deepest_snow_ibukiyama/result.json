@@ -1,0 +1,139 @@
+{
+  "title": "日本で一番雪が積もった場所は？ 滋賀県・伊吹山の1182cm",
+  "hook": "日本一の積雪、どこ？ 答えは滋賀県の伊吹山。11メートル82センチです。",
+  "duration_sec": 38.8,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "積雪日本一？ 伊吹山。",
+      "caption": [
+        "積雪日本一は伊吹山"
+      ],
+      "visual": "AI生成動画の吹雪く雪山を背景に、上部の見出し（問い）と下部字幕だけを重ねる。大きな「結論:○○」カードは出さない（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 7.9,
+      "narration": "滋賀県の伊吹山、気象庁ランキングで1位です。",
+      "caption": [
+        "1927年2月14日"
+      ],
+      "visual": "AI生成動画の雪の山並みを背景に、気象庁ランキングの1位の行（順位・地点・観測値・起日）を資料フリップとして前景に置く（資料）",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "start": 7.9,
+      "end": 15.2,
+      "narration": "2位は青森県の酸ケ湯、566センチ。その差、616センチです。",
+      "caption": [
+        "2位は566cm"
+      ],
+      "visual": "AI生成動画の青森の雪山を背景に、1位と2位の棒の長さを比べる模式図を前景に切り替える。2位の値と差を大きく表示（模式図）",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "start": 15.2,
+      "end": 19.8,
+      "narration": "1位は2位の2倍超。1182センチです。",
+      "caption": [
+        "1182cm、2位の2倍超"
+      ],
+      "visual": "AI生成動画の雪壁に近づくカメラ映像（イメージ）を背景に、1182cmと566cmの積み上げ図を前景に重ね、2倍以上の目盛り線を示す（模式図）",
+      "claim_ids": [
+        "c3"
+      ]
+    },
+    {
+      "start": 19.8,
+      "end": 25.4,
+      "narration": "ただし伊吹山の「現在観測を実施」欄は空欄です。",
+      "caption": [
+        "現在観測の欄は空欄"
+      ],
+      "visual": "AI生成動画の静かな雪の山頂を背景に、ランキング表を全面表示してから伊吹山の行を拡大し、「現在観測を実施」列のセルが空欄であることを強調する。実施中と誤読させない（資料）",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "start": 25.4,
+      "end": 32.1,
+      "narration": "アメダスは1976年から。観測の開始時期は地点ごとに違います。",
+      "caption": [
+        "比較には注意"
+      ],
+      "visual": "AI生成動画の雪景色を背景に、統計開始年（アメダス1976年、気象台等は地点により異なる）を短い注記として前景に出す（資料）",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "start": 32.1,
+      "end": 38.8,
+      "narration": "日本一の雪は、滋賀県・伊吹山の1182センチでした。",
+      "caption": [
+        "1182cm"
+      ],
+      "visual": "AI生成動画の夕暮れの雪山を背景に、1182cmのテロップを置いて結論を回収して終わる（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最深積雪で1位は滋賀県の伊吹山で、1182cm（1927年2月14日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-17に気象庁「歴代全国ランキング」のページを開き、最深積雪の表で「1 滋賀県 伊吹山 * 1182 1927年2月14日」を直接確認した。表の見方には、各地点の観測史上1位の値を使い上位20位までを掲載するとある。"
+    },
+    {
+      "id": "c2",
+      "statement": "最深積雪の2位は青森県の酸ケ湯で、566cm（2013年2月26日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 青森県 酸ケ湯 566 2013年2月26日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（1182cm）と2位（566cm）の差は616cmで、1位は2位の2倍を超える。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 1182-566=616、566×2=1132<1182。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "伊吹山の行には「現在観測を実施」の印（○）が無く、酸ケ湯には○がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で、伊吹山は空欄、酸ケ湯は○であることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": []
+}

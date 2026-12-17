@@ -2,6 +2,14 @@
 
 Flow に貼るプロンプトを**1ファイルに集約**したもの。動画ごとに節を分けてある。新しい動画を作ったらこのファイルに追記する。
 
+## レビュー（必須・生成前）
+
+- 新しい節のプロンプトは、**生成の前に ChatGPT と Gemini の両方でレビューを受ける**（AGENTS.md の工程5）。
+- **両AIの判定が揃うまで繰り返す**。片方が要修正なら直して再依頼し、双方が生成可（または公開可）になるまで続ける。固定基準と矛盾する指摘（例: 禁止されている結論カードの追加）は、理由を残して不採用として終了してよい。
+- 指摘は「重大度: 高/中/低」ごとに採否を決め、**同じ箇所への複数AIの指摘は優先**して検討する。推測に過ぎない指摘（実測の裏付けがない）は不採用にして理由を残す。
+- 記録先: `data/studio_notes.md` に「指摘 / 出所 / 採否 / 理由」の表、修正後の最終プロンプトはこのファイルの該当節へ反映する。
+- 観点: 禁止要素（人物・手・読める文字・数字・ロゴ・現代物）、実在の人物・場所の再現、文字生成を誘発する語、シーン対応、1カット1カメラ運動。
+
 ## 共通の指定（毎回コピーする）
 
 - **解像度: 無料枠の書き出しは「720p 元のサイズ」**（2026-12-14 実測。360p の選択肢は無くなった。一覧の先頭は「270p GIF アニメーション」なので掴まない）。こちらで lanczos で 1080x1920 に拡大する
@@ -259,4 +267,50 @@ Vertical 9:16 cinematic shot, wide snowy farmland with a windbreak forest on the
 #### clip6（26〜32秒 / 締め・朝の雪原）
 ```text
 Vertical 9:16 cinematic shot, calm wide snowy field at dawn with a single distant mountain peak, soft pink and blue sky, very slow tilt up, peaceful closing mood, no people, no text, no numbers, no logos, no legible characters
+```
+---
+
+## 6. 日本で一番雪が積もった場所は？（`deepest_snow_ibukiyama`・台本のみ・2026-12-17 追加）
+
+保存先: `assets/deepest_snow_ibukiyama/video/clip1.mp4` 〜 `clip6.mp4`（**シーン5（21.4〜27秒）はランキング表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝60クレジット見込み。720p・9:16。実際の残クレジットは生成前に確認する）。実尺は 39.8 秒。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・吹雪の雪山） |
+| clip2 | 3.5〜9.0秒（雪の山並み＋ランキングのフリップ前景） |
+| clip3 | 9.0〜16.3秒（青森・ブナの雪原） |
+| clip4 | 16.3〜21.4秒（雪壁へ前進） |
+| clip5 | 27.0〜33.7秒（朝の雪原・注記） |
+| clip6 | 33.7〜39.8秒（夕暮れの雪山・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・吹雪の雪山）
+```text
+Vertical 9:16 cinematic shot, heavy snowstorm sweeping across a dark mountain ridge at dusk, dense blowing snow, low visibility, deep blue-grey tones, camera slowly pushing forward through the blizzard, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（3.5〜11秒 / 雪の山並み・ランキング資料）
+```text
+Vertical 9:16 cinematic shot, pale winter dawn over a chain of snow-covered mountains, soft haze between the ridges, very slow lateral pan, calm and factual mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（11〜17秒 / 青森・ブナの雪原）
+```text
+Vertical 9:16 cinematic shot, deep snow-covered beech forest on a mountain slope, heavy snow on the branches, soft diffused light through the trees, slow push in, quiet cold atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（16.3〜21.4秒 / 雪壁へ接近）
+```text
+Vertical 9:16 cinematic shot, a towering wall of pure white snow filling the frame, camera slowly moving forward toward the snow wall, overcast white light, strong sense of scale, untouched winter landscape, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（27.0〜33.7秒 / 朝の雪原・統計の注記）
+```text
+Vertical 9:16 cinematic shot, wide snowy field at sunrise with long blue shadows, crisp morning air, very slow tilt up toward a pale sky, calm and precise mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（33.7〜39.8秒 / 夕暮れの雪山・締め）
+```text
+Vertical 9:16 cinematic shot, snowy mountain silhouette at sunset, warm pink and orange sky fading to blue, very slow push in, serene closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```

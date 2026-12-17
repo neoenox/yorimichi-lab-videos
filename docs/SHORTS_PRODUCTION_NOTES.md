@@ -38,13 +38,14 @@
 
 ## AIレビューは厳しめに（2026-11-26 オーナー指示）
 
-台本・動画のAIレビューは、AIが「公開可」と出してもそのまま受け取らず、厳しめの基準で確認する。具体的には次を守る。
+台本・プロンプト・動画のAIレビューは、AIが「公開可」と出してもそのまま受け取らず、厳しめの基準で確認する。具体的には次を守る。
 
 - **指摘を流さない**: 「重大度が低い」「自信が中程度」と書かれた指摘も、原文と実フレームで照合して採用・不採用を明示する。「公開可」だから修正しない、は理由にならない。
 - **根拠を超えた表現を探す**: 原文に無い限定（「だけ」「必ず」）、原文に無い要因（ちり・水滴、視覚感度など）、極端な断定がないかを actively 探す。AIが指摘しなくても自分で見つけたら直す。
 - **表記揺れ・視認性も対象にする**: 字幕の「むらさき／紫」のような表記揺れ、出典バッジの潰れ、UI被りのリスクは「事実ではない」と捨てず、改善候補として記録する。
 - **複数AIの結果を比較する**: 一方が「公開可」でもう一方が「修正必要」なら、厳しい方の指摘を先に照合する。同じ箇所への指摘が複数AIから出た場合は採用の優先度を上げる。
 - **動画は実フレームで確かめる**: レビュー指摘の時刻へ ffmpeg でフレームを切り出し、目視してから判断する。AIの書き起こしだけを信じない。
+- **図の見切れ・重なりを必ず見る**: フリップ図やテロップが画面端・上部ヘッダー帯（y<330）・字幕帯（y>1300）に掛かっていないか、見出しと表が重なっていないかを、AIレビューの観点に明示して確認する（2026-12-17 オーナー指摘）。
 - **投稿可は別ゲート**: レビューが「公開可」でも、連続視聴・実聴・字幕同期・スマホ可読性・史実照合は別で確認する。生成・デコード成功やAIの判定をもって投稿可と宣言しない。
 
 ### AIレビューで必ず見る2点（2026-11-26 オーナー指示）
@@ -830,7 +831,7 @@ younkaku を置いた）。
 5. **背景**: FreeVideoは `& "C:\Program Files\Git\bash.exe" scripts/fv_clips.sh <slug>`（約35分）。`solo_spec.fv_prompts()` で台本に合うプロンプトを書き、生成後に各クリップのフレームを目視する。**既存クリップ流用は禁止**（救急車Shortで台風クリップを流用した事故あり）。概要欄と credit に「AI生成のイメージ」と書く。
 6. **ビルド**: PowerShellで `$env:PATH = 'E:\rekishikaisetu-honnoji\tools\ffmpeg\bin;' + $env:PATH` を設定してから `python scripts/solo_ship.py build solo_<slug>`。
 7. **機械検査**: `_kana.txt` 全文、loudnorm（−14 LUFS前後／TP −1.5 dBTP）、`_frames.png` の重なり・見切れ。
-8. **レビュー**: 台本は **Google AI モード＋ChatGPT の併用**（`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画は **Google AI モードのみ**（同スクリプト `--mode video --video out/short_solo_<slug>.mp4`）。**Muse は使用禁止**(2026-11-28 オーナー指示)。Gemini は必須ではない。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
+8. **レビュー**: 台本は **Gemini＋ChatGPT の併用**（Gemini は google.com/ai。`python scripts/google_ai_review.py <slug> --mode script` と `python scripts/review_short_cdp.py <slug> chatgpt`）。動画も Gemini＋ChatGPT。**Muse は使用禁止**(2026-11-28 オーナー指示)。**2026-12-17 オーナー指示: 「Google AI モード」の呼称は Gemini に置き換える（URL は google.com/ai のまま）**。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。AIの指摘は根拠原文と照合してから採用・不採用を決め、`docs/research/` に残す。
 9. **アップ・予約**: `python scripts/solo_schedule.py solo_<slug> "YYYY-MM-DD HH:MM"`。その後 `containsSyntheticMedia=True` をAPI設定、タイトルの `#Shorts` 重複を修正、台帳の `publishAt` をAPI読み戻しで更新。
 10. **X**: `python scripts/x_schedule.py --video <ID> --month M --day D --year YYYY --hour H --min M+5 --question "問い" --ai --tags "#… #寄り道ラボ"`。成功済みは再実行しない（重複防止）。Chromeが休止したら CDP 9223 のプロセスを再起動。
 11. **公開後**: `check_published.py <key>` と Analytics／Ask Studio で効果を確認。台本レビュー・動画レビュー・通し再生・全編実聴・スマホ実機は別ゲートとして記録する。
