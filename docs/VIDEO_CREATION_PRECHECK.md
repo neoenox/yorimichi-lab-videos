@@ -139,4 +139,4 @@
 | 8 動画レビュー | 作成動画をGeminiにレビュー | scripts/gemini_review_cdp.py または OpenCode browser |
 | 9 公開判定 | 公開可否の判定と予約 | チェック全PASSと未確認範囲の明示、yt_api.py（AI生成開示つき） |
 
-工程5のプロンプトレビューは生成前の必須工程で、専用スクリプトは未整備。ChatGPT と Gemini の両方に同じ依頼を出し、指摘の重大度ごとの採否を `data/studio_notes.md` に、最終プロンプトを `docs/research/FLOW_PROMPTS.md` の該当節に記録する。工程6のクレジット単価は360pで1秒1クレジット（2026-12-15〜16実測）。工程7では、specのpatchは shorts 側を正として data 側へコピーすること（逆にすると旧台本が描画対象になる）。
+工程5のプロンプトレビューは生成前の必須工程で、**両AIの判定が揃うまで繰り返す**（片方が要修正なら直して再依頼）。専用スクリプトは未整備。ChatGPT と Gemini の両方に同じ依頼を出し、指摘の重大度ごとの採否を `data/studio_notes.md` に、最終プロンプトを `docs/research/FLOW_PROMPTS.md` の該当節に記録する。工程6のクレジット単価は360pで1秒1クレジット（2026-12-15〜16実測）。工程7では、specのpatchは shorts 側を正として data 側へコピーすること（逆にすると旧台本が描画対象になる）。
