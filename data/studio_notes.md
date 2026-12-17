@@ -376,3 +376,10 @@
 | clip3 の beech forest は枝が変形しうる（中） | ChatGPT | 保留 | 生成後にフレームで確認する項目として残す |
 | calm and factual / precise は抽象的でインフォグラフィック風になりうる（低） | Gemini | 不採用 | 実際の生成結果で確認できていない推測。背景に資料フリップを重ねる前提で、生成後に目視判定する |
 | 実在の場所を再現しないため generic fictional と明示するとよい（低） | ChatGPT | 一部採用 | clip4 は untouched winter landscape を追加。他は既に固有名詞なしで、生成後に確認 |
+
+## 2026-12-17 ツール導入と実測での台本修正（VOICEVOX/ffmpeg）
+- このPCに VOICEVOX 0.25.2（tools/voicevox/windows-cpu, 127.0.0.1:50021）と ffmpeg/ffprobe 9.1（tools/ffmpeg/bin）を導入し、リポジトリ標準の `.venv`（uv, Python 3.12.13, requirements-lock）と npm 依存も作成した。Blender は不要のため取得していない
+- 実測: 台本を VOICEVOX（四国めたん・ノーマル・speed 0.95）で合成したところ、当初の想定42秒に対し**ナレーション実長が47.0秒**で標準上限45秒を超えていた。テンポを詰め（S2の日付は字幕/フリップに任せ、S5を短縮）、再実測**38.4秒**で確定
+- 冒頭は「積雪日本一？ 伊吹山。」が実測2.98秒で、3秒以内に収まる最短の問い＋結論。3.5秒以内の許容（check の HOOK_SEC+0.5）に合わせ Scene1 は 0〜3.5秒にした。字/秒は目安未満の WARN が残るが、冒頭を短く保つ意図的なもの
+- **読みの誤りを実測で発見**: 「酸ケ湯」を サンケユ と誤読する。to-spec 時に pron へ `酸ケ湯: スカユ` を入れること（今回の合成テストでは一時辞書で確認済み）
+- 依存の注意: requirements-lock.txt に jsonschema が含まれず、`.venv` では `shorts_standard.py check` が動かない。検査は hermes venv の Python（jsonschema あり）で実行した
