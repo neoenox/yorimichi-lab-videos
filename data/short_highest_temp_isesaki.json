@@ -1,0 +1,146 @@
+{
+  "title": "日本の最高気温は何度？ 群馬県・伊勢崎の41.8℃",
+  "hook": "日本最高気温、何度？ 答えは41.8℃。群馬県の伊勢崎です。",
+  "notes": "・気象庁の歴代全国ランキングの最高気温で1位は群馬県の伊勢崎、41.8℃（2025年8月5日）。\n・最高気温の2位は静岡県の静岡 41.4℃（2025年8月6日）と埼玉県の鳩山 41.4℃（2025年8月5日）。\n・1位（41.8℃）と2位（41.4℃）の差は 0.4℃。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・伊勢崎の行には「現在観測を実施」の印（○）がある。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+  "refs": [
+    "気象庁の歴代全国ランキングの最高気温で1位は群馬県の伊勢崎、41.8℃（2025年8月5日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "最高気温の2位は静岡県の静岡 41.4℃（2025年8月6日）と埼玉県の鳩山 41.4℃（2025年8月5日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "1位（41.8℃）と2位（41.4℃）の差は 0.4℃。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "伊勢崎の行には「現在観測を実施」の印（○）がある。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  ],
+  "pron": "shorts/highest_temp_isesaki/pron.json",
+  "art": "assets/highest_temp_isesaki/art.png",
+  "scenes": [
+    {
+      "text": "日本最高気温、何度？ 41.8度。",
+      "big": "日本最高は41.8℃",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip1.mp4"
+    },
+    {
+      "text": "気象庁の歴代全国ランキング、1位は群馬県の伊勢崎で、2025年8月5日です。",
+      "big": "群馬県・伊勢崎",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip2.mp4"
+    },
+    {
+      "text": "2位は静岡と鳩山の41.4度。差は0.4度しかありません。",
+      "big": "2位は41.4℃",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip3.mp4"
+    },
+    {
+      "text": "伊勢崎では今も観測を続けています。表に印があります。",
+      "big": "今も観測を実施",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c5"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip4.mp4"
+    },
+    {
+      "text": "アメダスは1976年から。地点ごとに統計開始が違います。",
+      "big": "比較には注意",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/flip_ranking.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c6"
+      ],
+      "flip": true
+    },
+    {
+      "text": "記録は、今後の観測で更新されることがあります。",
+      "big": "記録は更新されうる",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c4"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip5.mp4"
+    },
+    {
+      "text": "日本最高は、伊勢崎の41.8度。",
+      "big": "41.8℃、日本一",
+      "sub": "",
+      "art": "assets/highest_temp_isesaki/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/highest_temp_isesaki/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最高気温で1位は群馬県の伊勢崎、41.8℃（2025年8月5日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-18に気象庁「歴代全国ランキング」のページを開き、最高気温の表で「1 群馬県 伊勢崎 41.8 2025年8月5日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "最高気温の2位は静岡県の静岡 41.4℃（2025年8月6日）と埼玉県の鳩山 41.4℃（2025年8月5日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 静岡県 静岡 * 41.4 2025年8月6日 ○」「〃 埼玉県 鳩山 41.4 2025年8月5日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（41.8℃）と2位（41.4℃）の差は 0.4℃。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 41.8-41.4=0.4。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。観測史上1位の値なので今後の観測で更新されうる（表の定義から言える帰結）。"
+    },
+    {
+      "id": "c5",
+      "statement": "伊勢崎の行には「現在観測を実施」の印（○）がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で伊勢崎に○が付いていることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": [],
+  "head": "日本最高気温は何度？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
