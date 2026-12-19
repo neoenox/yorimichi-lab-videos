@@ -314,3 +314,50 @@ Vertical 9:16 cinematic shot, wide snowy field at sunrise with long blue shadows
 ```text
 Vertical 9:16 cinematic shot, snowy mountain silhouette at sunset, warm pink and orange sky fading to blue, very slow push in, serene closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 7. 最低気温が一番高かったのは？（`hottest_night_itogawa`・台本のみ・2026-12-19 追加）
+
+保存先: `assets/hottest_night_itogawa/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3.5〜12.2秒）はランキング表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット。720pは24クレジット/8秒）。実尺は 41.8 秒。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・蒸し暑い夏の夜） |
+| clip2 | 12.2〜17.5秒（暗い夏空・棒グラフの背景） |
+| clip3 | 17.5〜25.2秒（夜の東京の街明かり） |
+| clip4 | 25.2〜31.5秒（夜明け前の空） |
+| clip5 | 31.5〜36.0秒（静かな夜明けの山並み） |
+| clip6 | 36.0〜41.8秒（朝焼け・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・蒸し暑い夏の夜）
+```text
+Vertical 9:16 cinematic shot, soft warm glow filtering through humid summer night haze, gentle abstract bokeh, faint heat shimmer in the air, very slow push in, still and oppressive mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no signs, no streetlights, no vehicles, no roads, no power lines
+```
+
+### clip2（12.2〜17.5秒 / 暗い夏空）
+```text
+Vertical 9:16 cinematic shot, a deep indigo summer night sky over a dark mountain ridge, faint distant clouds lit from below by a far-off city glow, very slow lateral pan, heavy humid atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（17.5〜25.2秒 / 夜の東京の街明かり）
+```text
+Vertical 9:16 cinematic shot, abstract field of soft warm bokeh light points floating in deep darkness, gentle slow drift forward, dreamlike humid haze, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（25.2〜31.5秒 / 夜明け前の空）
+```text
+Vertical 9:16 cinematic shot, the sky before dawn shifting from deep blue to pale grey, thin clouds drifting slowly, very slow tilt up, quiet and still mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no rooftops, no roads, no vehicles, no power lines
+```
+
+### clip5（31.5〜36.0秒 / 静かな夜明けの山並み）
+```text
+Vertical 9:16 cinematic shot, calm mountain range at first light, layers of ridges fading into pale mist, very slow push in, serene and precise mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（36.0〜41.8秒 / 朝焼け・締め）
+```text
+Vertical 9:16 cinematic shot, warm sunrise sky over a snowy-free mountain silhouette, orange and pink light spreading slowly, very slow push in, hopeful closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
