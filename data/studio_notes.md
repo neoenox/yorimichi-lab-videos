@@ -458,3 +458,9 @@
 - 読み確認（VOICEVOX実測）: 糸魚川=イトイガワ、高田=タカダ、相川=アイカワ、都心=トシン。誤読なし（pron 不要）
 - 実測の合計は 42.2 秒（申告38秒→実測に更新）。WARN は冒頭・末尾の字/秒のみ（VOICEVOXの話速固定による）
 - 最終判定: Gemini 公開可（不採用理由に同意）。ChatGPT の最終判定は取得中/要約待ち
+
+## 2026-12-19 「最低気温が一番高い」のプロンプトAIレビュー（工程5）
+- 対象: FLOW_PROMPTS section 7（clip1〜6）。ChatGPT と Gemini に5観点で依頼
+- ラウンド1: 両AIが clip1（日本の夜道・街灯）と clip3（都市夜景）を高リスク、ChatGPT は clip4（屋根のシルエット）も高と指摘
+- 対応: clip1 は抽象的な光と霞、clip3 は抽象的なボケ光点、clip4 は空のみに書き換え（no buildings/roads/vehicles/power lines/streetlights を明示）
+- ラウンド2: **ChatGPT・Gemini とも「生成可」**。残る低リスク（clip2 の city glow、山の形状、文字状ノイズ）は生成後のフレーム目視で確認する
