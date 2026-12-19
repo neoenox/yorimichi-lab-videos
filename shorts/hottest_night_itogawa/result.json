@@ -1,0 +1,139 @@
+{
+  "title": "夜の最低気温が一番高かったのは？ 新潟県・糸魚川の31.4℃",
+  "hook": "夜の最低気温、最高は？ 答えは31.4℃。新潟県の糸魚川です。",
+  "duration_sec": 38,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "夜の最低気温、最高は？ 31.4度。",
+      "caption": [
+        "最低気温の日本一"
+      ],
+      "visual": "AI生成動画の蒸し暑い夏の夜の街並みを背景に、上部の見出し（問い）と下部字幕だけを重ねる。大きな「結論:○○」カードは出さない（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 10.5,
+      "narration": "気象庁の歴代全国ランキング、1位は新潟県の糸魚川、2023年8月10日です。",
+      "caption": [
+        "新潟県・糸魚川"
+      ],
+      "visual": "AI生成動画の夜の山並みを背景に、気象庁ランキングの1位の行（順位・地点・観測値・起日）を資料フリップとして前景に置く（資料）",
+      "claim_ids": [
+        "c1",
+        "c5"
+      ]
+    },
+    {
+      "start": 10.5,
+      "end": 16.5,
+      "narration": "2位は高田と相川の30.8度。差は0.6度です。",
+      "caption": [
+        "2位は30.8℃"
+      ],
+      "visual": "AI生成動画の暗い夏空を背景に、1位と2位の棒の長さを比べる模式図を前景に切り替える（模式図）",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "start": 16.5,
+      "end": 23,
+      "narration": "東京都心も30.4度、2013年8月11日の記録です。",
+      "caption": [
+        "東京も30.4℃"
+      ],
+      "visual": "AI生成動画の夜の東京の街明かりを背景に、東京の行（30.4℃・2013年8月11日）を表から拡大した資料フリップを重ねる（資料）",
+      "claim_ids": [
+        "c4"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 29,
+      "narration": "アメダスは1976年から。地点ごとに統計開始が違います。",
+      "caption": [
+        "比較には注意"
+      ],
+      "visual": "AI生成動画の夜明け前の空を背景に、統計開始年（アメダス1976年、気象台等は地点により異なる）を短い注記として前景に出す（資料）",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "start": 29,
+      "end": 34,
+      "narration": "記録は、今後の観測で更新されることがあります。",
+      "caption": [
+        "記録は更新されうる"
+      ],
+      "visual": "AI生成動画の静かな夜明けの山並みを背景に、観測史上1位の値という注記を短く表示する（資料）",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "start": 34,
+      "end": 38,
+      "narration": "一番暑い夜は、糸魚川の31.4度でした。",
+      "caption": [
+        "31.4℃、日本一"
+      ],
+      "visual": "AI生成動画の朝焼けの空を背景に、31.4℃のテロップで結論を回収して終わる（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最低気温の高い方で1位は新潟県の糸魚川、31.4℃（2023年8月10日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-19に気象庁「歴代全国ランキング」のページを開き、最低気温の高い方の表で「1 新潟県 糸魚川 31.4 2023年8月10日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "2位は新潟県の高田 30.8℃（2023年8月10日）と相川 30.8℃（2019年8月15日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 新潟県 高田 * 30.8 2023年8月10日 ○」「〃 新潟県 相川 * 30.8 2019年8月15日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（31.4℃）と2位（30.8℃）の差は 0.6℃。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 31.4-30.8=0.6。"
+    },
+    {
+      "id": "c4",
+      "statement": "東京都の東京は 30.4℃（2013年8月11日）で上位に入る。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「東京都 東京 * 30.4 2013年8月11日 ○」を確認した（同値の地点と同じ順位のグループに並ぶ）。"
+    },
+    {
+      "id": "c5",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": []
+}
