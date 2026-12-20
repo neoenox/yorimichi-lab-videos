@@ -1,0 +1,146 @@
+{
+  "title": "1日に降った雨の最大は？ 神奈川県・箱根の922.5ミリ",
+  "hook": "1日の雨、最多は？ 答えは922.5ミリ。神奈川県の箱根です。",
+  "notes": "・気象庁の歴代全国ランキングの日降水量で1位は神奈川県の箱根、922.5mm（2019年10月12日）。\n・日降水量の2位は高知県の魚梁瀬、851.5mm（2011年7月19日）。\n・1位（922.5mm）と2位（851.5mm）の差は 71mm。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・箱根の行には「現在観測を実施」の印（○）があり、3位の日出岳には無い。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+  "refs": [
+    "気象庁の歴代全国ランキングの日降水量で1位は神奈川県の箱根、922.5mm（2019年10月12日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "日降水量の2位は高知県の魚梁瀬、851.5mm（2011年7月19日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "1位（922.5mm）と2位（851.5mm）の差は 71mm。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "箱根の行には「現在観測を実施」の印（○）があり、3位の日出岳には無い。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  ],
+  "pron": "shorts/heaviest_rain_hakone/pron.json",
+  "art": "assets/heaviest_rain_hakone/art.png",
+  "scenes": [
+    {
+      "text": "1日の雨、最多は？ 922.5ミリ。",
+      "big": "最多は922.5mm",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip1.mp4"
+    },
+    {
+      "text": "気象庁の歴代全国ランキング、1位は神奈川県の箱根、2019年10月12日です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/flip_ranking.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ],
+      "flip": true
+    },
+    {
+      "text": "2位は高知県の魚梁瀬、851.5ミリ。差は71ミリです。",
+      "big": "2位は851.5mm",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip2.mp4"
+    },
+    {
+      "text": "箱根では今も観測を続けています。表の「現在観測を実施」に印があります。",
+      "big": "今も観測を実施",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c5"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip3.mp4"
+    },
+    {
+      "text": "アメダスは1976年から。観測の開始時期は地点ごとに違います。",
+      "big": "比較には注意",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c6"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip4.mp4"
+    },
+    {
+      "text": "記録は、今後の観測で更新されることがあります。",
+      "big": "記録は更新されうる",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c4"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip5.mp4"
+    },
+    {
+      "text": "歴代1位は、箱根の922.5ミリ。",
+      "big": "箱根 922.5mm",
+      "sub": "",
+      "art": "assets/heaviest_rain_hakone/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/heaviest_rain_hakone/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの日降水量で1位は神奈川県の箱根、922.5mm（2019年10月12日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-20に気象庁「歴代全国ランキング」のページを開き、日降水量の表で「1 神奈川県 箱根 922.5 2019年10月12日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "日降水量の2位は高知県の魚梁瀬、851.5mm（2011年7月19日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 高知県 魚梁瀬 851.5 2011年7月19日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（922.5mm）と2位（851.5mm）の差は 71mm。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 922.5-851.5=71。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "箱根の行には「現在観測を実施」の印（○）があり、3位の日出岳には無い。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で、箱根は○、3位の日出岳（奈良県）は空欄であることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": [],
+  "head": "1日の雨の最大は？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
