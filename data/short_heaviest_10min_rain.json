@@ -1,0 +1,155 @@
+{
+  "title": "10分間に降った雨の最大は？ 北海道・木古内の55.0ミリ",
+  "hook": "10分間の雨、最多は？ 答えは55ミリ。北海道の木古内です。",
+  "notes": "・気象庁の歴代全国ランキングの最大10分間降水量で1位は北海道の木古内、55.0mm（2021年11月2日）。\n・最大10分間降水量の2位は埼玉県の熊谷 50.0mm（2020年6月6日）と新潟県の室谷 50.0mm（2011年7月26日）。\n・1位（55.0mm）と2位（50.0mm）の差は 5.0mm。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・木古内の行には「現在観測を実施」の印（○）がある。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。\n・55mm（10分間）を単純に6倍すると330mm（1時間相当）になる。これは算術の参考値で、実際の1時間降水量ではない。",
+  "refs": [
+    "気象庁の歴代全国ランキングの最大10分間降水量で1位は北海道の木古内、55.0mm（2021年11月2日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "最大10分間降水量の2位は埼玉県の熊谷 50.0mm（2020年6月6日）と新潟県の室谷 50.0mm（2011年7月26日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "1位（55.0mm）と2位（50.0mm）の差は 5.0mm。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "木古内の行には「現在観測を実施」の印（○）がある。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "55mm（10分間）を単純に6倍すると330mm（1時間相当）になる。これは算術の参考値で、実際の1時間降水量ではない。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  ],
+  "pron": "shorts/heaviest_10min_rain/pron.json",
+  "art": "assets/heaviest_10min_rain/art.png",
+  "scenes": [
+    {
+      "text": "10分間の雨、最多は？ 55ミリ。",
+      "big": "木古内55.0mm",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip1.mp4"
+    },
+    {
+      "text": "気象庁の歴代全国ランキング、1位は北海道の木古内、2021年11月2日です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/flip_ranking.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ],
+      "flip": true
+    },
+    {
+      "text": "2位は埼玉県の熊谷で50ミリ。1位との差は5ミリです。",
+      "big": "2位は50.0mm",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip2.mp4"
+    },
+    {
+      "text": "同じ強さが1時間続くと仮定して330ミリ。実際の値ではありません。",
+      "big": "単純換算で330mm",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c7"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip3.mp4"
+    },
+    {
+      "text": "木古内では今も観測を続けています。表に印があります。",
+      "big": "今も観測を実施",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c5"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip4.mp4"
+    },
+    {
+      "text": "アメダスは1976年から。開始時期は地点ごとです。",
+      "big": "比較には注意",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c6"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip5.mp4"
+    },
+    {
+      "text": "歴代1位は、木古内の55ミリ。",
+      "big": "木古内 55mm",
+      "sub": "",
+      "art": "assets/heaviest_10min_rain/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/heaviest_10min_rain/video/clip6.mp4",
+      "caption": null
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最大10分間降水量で1位は北海道の木古内、55.0mm（2021年11月2日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-20に気象庁「歴代全国ランキング」のページを開き、最大10分間降水量の表で「1 北海道　渡島地方 木古内 55.0 2021年11月2日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "最大10分間降水量の2位は埼玉県の熊谷 50.0mm（2020年6月6日）と新潟県の室谷 50.0mm（2011年7月26日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 埼玉県 熊谷 * 50.0 2020年6月6日 ○」「〃 新潟県 室谷 50.0 2011年7月26日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（55.0mm）と2位（50.0mm）の差は 5.0mm。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 55.0-50.0=5.0。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "木古内の行には「現在観測を実施」の印（○）がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で木古内に○が付いていることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    },
+    {
+      "id": "c7",
+      "statement": "55mm（10分間）を単純に6倍すると330mm（1時間相当）になる。これは算術の参考値で、実際の1時間降水量ではない。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値からの単純な算術: 55×6=330。降雨強度が一定である仮定に過ぎず、実際の1時間降水量とは異なる（画面にも参考値と明記する）。"
+    }
+  ],
+  "needs_research": [],
+  "head": "10分間の雨の最大は？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
