@@ -361,3 +361,50 @@ Vertical 9:16 cinematic shot, calm mountain range at first light, layers of ridg
 ```text
 Vertical 9:16 cinematic shot, warm sunrise sky over a snowy-free mountain silhouette, orange and pink light spreading slowly, very slow push in, hopeful closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 8. 1日に降った雨の最大は？（`heaviest_rain_hakone`・台本のみ・2026-12-20 追加）
+
+保存先: `assets/heaviest_rain_hakone/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3.5〜11秒）はランキング表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。実尺は描画時に確定する。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・激しい雨の山並み） |
+| clip2 | 11〜17秒（雨に煙る森林） |
+| clip3 | 17〜23.5秒（雨の谷あい） |
+| clip4 | 23.5〜29.5秒（雨上がりの空） |
+| clip5 | 29.5〜34秒（静かな雨の山） |
+| clip6 | 34〜38秒（雨上がりの夕暮れ・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・激しい雨）
+```text
+Vertical 9:16 cinematic shot, heavy rain falling over a dark mountain ridge, dense curtains of rain drifting across the frame, deep grey-blue tones, very slow push in, intense and heavy atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（11〜17秒 / 雨に煙る森林）
+```text
+Vertical 9:16 cinematic shot, a misty forest slope in steady rain, water dripping from dark evergreen branches, soft fog between the trees, very slow lateral pan, calm and cold mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（17〜23.5秒 / 雨の谷あい）
+```text
+Vertical 9:16 cinematic shot, a mountain valley under falling rain, layers of wet ridges fading into mist, low clouds moving slowly, very slow push in, muted greens and greys, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（23.5〜29.5秒 / 雨上がりの空）
+```text
+Vertical 9:16 cinematic shot, the sky clearing after rain over a quiet ridge, pale light breaking through thinning clouds, very slow tilt up, quiet relief in the mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（29.5〜34秒 / 静かな雨の山）
+```text
+Vertical 9:16 cinematic shot, steady rain easing over a calm mountain slope, soft mist drifting between the ridges, deep muted tones, very slow lateral pan, still and reflective mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（34〜38秒 / 雨上がりの夕暮れ・締め）
+```text
+Vertical 9:16 cinematic shot, warm evening light after rain, wet mountain silhouette against a soft orange and grey sky, very slow push in, peaceful closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```

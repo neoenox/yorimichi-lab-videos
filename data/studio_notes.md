@@ -470,3 +470,9 @@
 - 対応: 表の区間の見出しを非表示、字幕も℃に統一（読み上げは pron の「℃→度」で維持）。v2 で再レビュー → **公開可**（残る低指摘は冒頭の文言重複で実害なし）。
 - アップロード: ujxIo9eKbW0、公開予約 2027/01/03 20:00（Studio。「公開予約」表示を確認。日時の読み戻しは未確認）。
 - 未設定: 字幕、AI生成開示チェック。
+
+## 2026-12-20 「1日の雨の最大」のプロンプトAIレビュー（工程5）
+- 対象: FLOW_PROMPTS section 8（clip1〜6）。ChatGPT と Gemini に5観点で依頼
+- ラウンド1: Gemini 中=clip4の被写体二重化（空＋枝の水滴）、ChatGPT 中=clip1の雰囲気が弱い・clip4の枝・clip5の雨の強さの不連続
+- 対応: clip4は空と稜線のみ、clip5は steady rain easing、clip1は intense and heavy atmosphere に
+- ラウンド2: **ChatGPT・Gemini とも「生成可」**（残る低リスクは生成後のフレーム目視で確認）
