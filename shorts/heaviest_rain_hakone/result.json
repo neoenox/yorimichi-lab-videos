@@ -1,0 +1,139 @@
+{
+  "title": "1日に降った雨の最大は？ 神奈川県・箱根の922.5ミリ",
+  "hook": "1日の雨、最多は？ 答えは922.5ミリ。神奈川県の箱根です。",
+  "duration_sec": 38,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "1日の雨、最多は？ 922.5ミリ。",
+      "caption": [
+        "最多は922.5mm"
+      ],
+      "visual": "AI生成動画の激しい雨の山並みを背景に、上部の見出し（問い）と下部字幕だけを重ねる。大きな「結論:○○」カードは出さない（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 11,
+      "narration": "気象庁の歴代全国ランキング、1位は神奈川県の箱根、2019年10月12日です。",
+      "caption": [
+        "神奈川県・箱根"
+      ],
+      "visual": "AI生成動画の雨雲を背景に、気象庁ランキングの1位の行（順位・地点・観測値・起日）を資料フリップとして前景に置く（資料）",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 17,
+      "narration": "2位は高知県の魚梁瀬、851.5ミリ。差は71ミリです。",
+      "caption": [
+        "2位は851.5mm"
+      ],
+      "visual": "AI生成動画の雨に煙る森林を背景に、1位と2位の棒の長さを比べる模式図を前景に切り替える（模式図）",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 23.5,
+      "narration": "箱根では今も観測を続けています。表の「現在観測を実施」に印があります。",
+      "caption": [
+        "今も観測を実施"
+      ],
+      "visual": "AI生成動画の山あいの集落を背景に、ランキング表の「現在観測を実施」列で箱根に○があることを拡大した資料フリップを重ねる（資料）",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "start": 23.5,
+      "end": 29.5,
+      "narration": "アメダスは1976年から。観測の開始時期は地点ごとに違います。",
+      "caption": [
+        "比較には注意"
+      ],
+      "visual": "AI生成動画の雨上がりの空を背景に、統計開始年（アメダス1976年、気象台等は地点により異なる）を短い注記として前景に出す（資料）",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "start": 29.5,
+      "end": 34,
+      "narration": "記録は、今後の観測で更新されることがあります。",
+      "caption": [
+        "記録は更新されうる"
+      ],
+      "visual": "AI生成動画の静かな雨の山を背景に、観測史上1位の値という注記を短く表示する（資料）",
+      "claim_ids": [
+        "c4"
+      ]
+    },
+    {
+      "start": 34,
+      "end": 38,
+      "narration": "歴代1位は、箱根の922.5ミリ。",
+      "caption": [
+        "箱根 922.5mm"
+      ],
+      "visual": "AI生成動画の雨上がりの夕暮れを背景に、922.5mmのテロップで結論を回収して終わる（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの日降水量で1位は神奈川県の箱根、922.5mm（2019年10月12日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-20に気象庁「歴代全国ランキング」のページを開き、日降水量の表で「1 神奈川県 箱根 922.5 2019年10月12日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "日降水量の2位は高知県の魚梁瀬、851.5mm（2011年7月19日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 高知県 魚梁瀬 851.5 2011年7月19日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（922.5mm）と2位（851.5mm）の差は 71mm。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 922.5-851.5=71。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "箱根の行には「現在観測を実施」の印（○）があり、3位の日出岳には無い。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で、箱根は○、3位の日出岳（奈良県）は空欄であることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": []
+}
