@@ -1,0 +1,146 @@
+{
+  "title": "10分間に降った雨の最大は？ 北海道・木古内の55.0ミリ",
+  "hook": "10分間の雨、最多は？ 答えは55ミリ。北海道の木古内です。",
+  "duration_sec": 37,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "10分間の雨、最多は？ 55ミリ。",
+      "caption": [
+        "10分間の雨の歴代1位"
+      ],
+      "visual": "AI生成動画の激しい雨の山並みを背景に、上部の見出し（問い）と下部字幕だけを重ねる。大きな「結論:○○」カードは出さない（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 10.5,
+      "narration": "気象庁の歴代全国ランキング、1位は北海道の木古内、2021年11月2日です。",
+      "caption": [
+        "北海道・木古内"
+      ],
+      "visual": "AI生成動画の雨雲を背景に、気象庁ランキングの1位の行（順位・地点・観測値・起日）を資料フリップとして前景に置く（資料）",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "start": 10.5,
+      "end": 16.5,
+      "narration": "2位は熊谷と室谷の50ミリ。1位との差は5ミリです。",
+      "caption": [
+        "2位は50.0mm"
+      ],
+      "visual": "AI生成動画の雨に煙る山を背景に、1位と2位の棒の長さを比べる模式図を前景に切り替える（模式図）",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "start": 16.5,
+      "end": 23,
+      "narration": "単純に6倍すると、1時間で330ミリ。あくまで算術の参考値です。",
+      "caption": [
+        "単純換算で330mm"
+      ],
+      "visual": "AI生成動画の強い雨を背景に、10分55mmから1時間330mmへの単純な換算を模式図で示し、「参考値・実際の値ではない」と注記する（模式図）",
+      "claim_ids": [
+        "c7"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 29,
+      "narration": "木古内では今も観測を続けています。表に印があります。",
+      "caption": [
+        "今も観測を実施"
+      ],
+      "visual": "AI生成動画の雨の山あいを背景に、ランキング表の「現在観測を実施」列で木古内に○があることを拡大した資料フリップを重ねる（資料）",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "start": 29,
+      "end": 34,
+      "narration": "アメダスは1976年から。地点ごとに違います。",
+      "caption": [
+        "比較には注意"
+      ],
+      "visual": "AI生成動画の雨上がりの空を背景に、統計開始年（アメダス1976年、気象台等は地点により異なる）を短い注記として前景に出す（資料）",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "start": 34,
+      "end": 37,
+      "narration": "歴代1位は、木古内の55ミリ。",
+      "caption": [
+        "木古内 55mm"
+      ],
+      "visual": "AI生成動画の雨上がりの夕暮れを背景に、55mmのテロップで結論を回収して終わる（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最大10分間降水量で1位は北海道の木古内、55.0mm（2021年11月2日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-20に気象庁「歴代全国ランキング」のページを開き、最大10分間降水量の表で「1 北海道　渡島地方 木古内 55.0 2021年11月2日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "最大10分間降水量の2位は埼玉県の熊谷 50.0mm（2020年6月6日）と新潟県の室谷 50.0mm（2011年7月26日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 埼玉県 熊谷 * 50.0 2020年6月6日 ○」「〃 新潟県 室谷 50.0 2011年7月26日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "1位（55.0mm）と2位（50.0mm）の差は 5.0mm。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値から算術: 55.0-50.0=5.0。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "木古内の行には「現在観測を実施」の印（○）がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で木古内に○が付いていることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    },
+    {
+      "id": "c7",
+      "statement": "55mm（10分間）を単純に6倍すると330mm（1時間相当）になる。これは算術の参考値で、実際の1時間降水量ではない。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値からの単純な算術: 55×6=330。降雨強度が一定である仮定に過ぎず、実際の1時間降水量とは異なる（画面にも参考値と明記する）。"
+    }
+  ],
+  "needs_research": []
+}
