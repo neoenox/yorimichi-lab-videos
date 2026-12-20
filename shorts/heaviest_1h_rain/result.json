@@ -1,0 +1,138 @@
+{
+  "title": "1時間に降った雨の最大は？ 千葉県・香取と長崎県・長浦岳の153ミリ",
+  "hook": "1時間の雨、最多は？ 答えは153ミリ。千葉県の香取です。",
+  "duration_sec": 36,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "narration": "1時間の雨、最多は？ 153ミリ。",
+      "caption": [
+        "1時間の雨の歴代1位"
+      ],
+      "visual": "AI生成動画の激しい雨の山並みを背景に、上部の見出し（問い）と下部字幕だけを重ねる。大きな「結論:○○」カードは出さない（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 10.5,
+      "narration": "気象庁の歴代全国ランキング、1位は千葉県の香取、1999年10月27日です。",
+      "caption": [
+        "千葉県・香取"
+      ],
+      "visual": "AI生成動画の雨雲を背景に、気象庁ランキングの1位の行（順位・地点・観測値・起日）を資料フリップとして前景に置く（資料）",
+      "claim_ids": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "start": 10.5,
+      "end": 17,
+      "narration": "同じ153ミリで、長崎県の長浦岳も1位です。1982年7月23日。",
+      "caption": [
+        "同率1位がもう1地点"
+      ],
+      "visual": "AI生成動画の雨の山肌を背景に、同率1位の2地点（香取・長浦岳）を並べる模式図を前景に切り替える（模式図）",
+      "claim_ids": [
+        "c2"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 22.5,
+      "narration": "3位は沖縄県の多良間で152ミリ。差は1ミリです。",
+      "caption": [
+        "3位は152mm"
+      ],
+      "visual": "AI生成動画の南国の雨を背景に、1位153mmと3位152mmの棒の長さを比べる模式図（差が小さいことを強調）（模式図）",
+      "claim_ids": [
+        "c3"
+      ]
+    },
+    {
+      "start": 22.5,
+      "end": 28.5,
+      "narration": "香取と長浦岳は今も観測を続けています。表に印があります。",
+      "caption": [
+        "今も観測を実施"
+      ],
+      "visual": "AI生成動画の雨の山あいを背景に、ランキング表の「現在観測を実施」列で2地点に○があることを拡大した資料フリップを重ねる（資料）",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "start": 28.5,
+      "end": 33,
+      "narration": "アメダスは1976年から。地点ごとに違います。",
+      "caption": [
+        "比較には注意"
+      ],
+      "visual": "AI生成動画の雨上がりの空を背景に、統計開始年（アメダス1976年、気象台等は地点により異なる）を短い注記として前景に出す（資料）",
+      "claim_ids": [
+        "c6"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 36,
+      "narration": "歴代1位は、153ミリ。",
+      "caption": [
+        "153mm、歴代1位"
+      ],
+      "visual": "AI生成動画の雨上がりの夕暮れを背景に、153mmのテロップで結論を回収して終わる（イメージ）",
+      "claim_ids": [
+        "c1"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最大1時間降水量で1位は千葉県の香取、153mm（1999年10月27日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-20に気象庁「歴代全国ランキング」のページを開き、最大1時間降水量の表で「1 千葉県 香取 153 1999年10月27日 ○」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "同じ153mmで長崎県の長浦岳（1982年7月23日）も同率1位。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「〃 長崎県 長浦岳 153 1982年7月23日 ○」を確認した（同値のため同順位）。"
+    },
+    {
+      "id": "c3",
+      "statement": "3位は沖縄県の多良間で152mm（1988年4月28日）。1位との差は1mm。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「3 沖縄県 多良間 152 1988年4月28日」を確認した。差は算術: 153-152=1。"
+    },
+    {
+      "id": "c4",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c5",
+      "statement": "香取と長浦岳の行には「現在観測を実施」の印（○）がある。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の「現在観測を実施」列で両地点に○が付いていることを確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": []
+}
