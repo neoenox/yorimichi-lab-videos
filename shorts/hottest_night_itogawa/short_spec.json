@@ -14,7 +14,7 @@
   "art": "assets/hottest_night_itogawa/art.png",
   "scenes": [
     {
-      "text": "最低気温は？ 31.4度。",
+      "text": "最低気温は？ 31.4℃。",
       "big": "最低気温の歴代1位",
       "sub": "",
       "art": "assets/hottest_night_itogawa/art.png",
@@ -26,7 +26,7 @@
     },
     {
       "text": "気象庁の歴代全国ランキング、1位は新潟県の糸魚川、2023年8月10日です。",
-      "big": "新潟県・糸魚川",
+      "big": "",
       "sub": "",
       "art": "assets/hottest_night_itogawa/flip_ranking.png",
       "src_small": "出典: 気象庁 歴代全国ランキング",
@@ -37,7 +37,7 @@
       "flip": true
     },
     {
-      "text": "2位は高田と相川の30.8度。差は0.6度です。",
+      "text": "2位は高田と相川の30.8℃。差は0.6℃です。",
       "big": "2位は30.8℃",
       "sub": "",
       "art": "assets/hottest_night_itogawa/art.png",
@@ -49,7 +49,7 @@
       "vid": "assets/hottest_night_itogawa/video/clip2.mp4"
     },
     {
-      "text": "同じ表に、東京も30.4度、2013年8月11日の記録があります。",
+      "text": "同じ表に、東京も30.4℃、2013年8月11日の記録があります。",
       "big": "東京も30.4℃",
       "sub": "",
       "art": "assets/hottest_night_itogawa/art.png",
@@ -82,7 +82,7 @@
       "vid": "assets/hottest_night_itogawa/video/clip5.mp4"
     },
     {
-      "text": "最低気温の歴代1位は、糸魚川の31.4度。",
+      "text": "最低気温の歴代1位は、糸魚川の31.4℃。",
       "big": "31.4℃、歴代1位",
       "sub": "",
       "art": "assets/hottest_night_itogawa/art.png",
