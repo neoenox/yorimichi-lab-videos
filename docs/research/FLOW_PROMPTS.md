@@ -455,3 +455,50 @@ Vertical 9:16 cinematic shot, the sky softening after rain, pale grey clouds slo
 ```text
 Vertical 9:16 cinematic shot, damp evening light after rain, dark mountain silhouette under a soft amber and grey sky, very slow push in, quiet closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 10. 1時間に降った雨の最大は？（`heaviest_1h_rain`・台本のみ・2026-12-20 追加）
+
+保存先: `assets/heaviest_1h_rain/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3.5〜10.5秒）はランキング表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・激しい雨の山） |
+| clip2 | 10.5〜17秒（雨の山肌） |
+| clip3 | 17〜22.5秒（南の海と雨） |
+| clip4 | 22.5〜28.5秒（雨に煙る山） |
+| clip5 | 28.5〜33秒（雨上がりの空） |
+| clip6 | 33〜36秒（雨に洗われた夕暮れ・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・激しい雨の山）
+```text
+Vertical 9:16 cinematic shot, heavy rain falling over a dark mountain slope, thick curtains of rain drifting through the air, deep grey-blue tones, very slow push in, intense and heavy atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（10.5〜17秒 / 雨の山肌）
+```text
+Vertical 9:16 cinematic shot, rain running over a dark mountain slope, wet stone and low mist drifting, very slow lateral pan, cold and wet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（17〜22.5秒 / 南の海と雨）
+```text
+Vertical 9:16 cinematic shot, warm rain falling over a featureless distant ocean, no visible coastline or land, soft grey-green tones, sea mist blending with rain, very slow push in, humid and heavy mood, no people, no hands, no text, no numbers, no logos, no legible characters, no boats, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（22.5〜28.5秒 / 雨に煙る山）
+```text
+Vertical 9:16 cinematic shot, steady rain over a misty mountain slope, soft fog drifting between dark ridges, very slow push in, quiet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（28.5〜33秒 / 雨上がりの空）
+```text
+Vertical 9:16 cinematic shot, the sky softening after rain, pale grey clouds slowly parting over a dark ridge, very slow tilt up, calm relief in the mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（33〜36秒 / 雨に洗われた夕暮れ・締め）
+```text
+Vertical 9:16 cinematic shot, damp evening light after rain, dark mountain silhouette under a soft amber and grey sky, very slow push in, quiet closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
