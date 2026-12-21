@@ -1,0 +1,146 @@
+{
+  "title": "うるう年は4年に1度？ 実は400年に97回",
+  "hook": "うるう年、何年に一度？ 答えは4年に1度ではなく、400年で97回です。",
+  "notes": "・季節は約365.2422日（1太陽年）周期で繰り返す。\n・グレゴリオ暦では4年に1回、厳密には400年に97回のうるう日を置く。\n・単純に4年に1回とすると400年で100回になり、97回より3回多い。\n・100で割れる年はうるう年から外し、400で割れる年はうるう年にする。\n・2000年はうるう年で、2100年はうるう年ではない。\n・2026年時点で次のうるう年は2028年。",
+  "refs": [
+    "季節は約365.2422日（1太陽年）周期で繰り返す。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+    "グレゴリオ暦では4年に1回、厳密には400年に97回のうるう日を置く。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+    "単純に4年に1回とすると400年で100回になり、97回より3回多い。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+    "100で割れる年はうるう年から外し、400で割れる年はうるう年にする。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+    "2000年はうるう年で、2100年はうるう年ではない。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+    "2026年時点で次のうるう年は2028年。 — https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html"
+  ],
+  "pron": "shorts/leap_year_rule/pron.json",
+  "art": "assets/leap_year_rule/art.png",
+  "scenes": [
+    {
+      "text": "うるう年、何年ごと？ 4年に1度だけ？",
+      "big": "実は400年に97回",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/leap_year_rule/video/clip1.mp4"
+    },
+    {
+      "text": "季節の巡りは、約365.2422日です。",
+      "big": "太陽年は365.2422日",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c1"
+      ],
+      "vid": "assets/leap_year_rule/video/clip2.mp4"
+    },
+    {
+      "text": "今の暦では、4年に1度なら400年で100回。でも実際は97回です。",
+      "big": "400年で97回",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c2",
+        "c3"
+      ],
+      "vid": "assets/leap_year_rule/video/clip3.mp4"
+    },
+    {
+      "text": "4で割れる年が基本。100で割れる年は外し、400で割れる年は残します。",
+      "big": "100の倍数は除外",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c4",
+        "c5"
+      ],
+      "vid": "assets/leap_year_rule/video/clip4.mp4"
+    },
+    {
+      "text": "次のうるう年は2028年。2100年は、うるう年ではありません。",
+      "big": "",
+      "sub": "",
+      "art": "assets/leap_year_rule/flip_years.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c6"
+      ],
+      "flip": true
+    },
+    {
+      "text": "うるう秒は、また別の仕組みです。時刻の調整です。",
+      "big": "うるう秒は別物",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c2"
+      ],
+      "vid": "assets/leap_year_rule/video/clip5.mp4"
+    },
+    {
+      "text": "うるう年は、400年に97回です。",
+      "big": "400年に97回",
+      "sub": "",
+      "art": "assets/leap_year_rule/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c2"
+      ],
+      "vid": "assets/leap_year_rule/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "季節は約365.2422日（1太陽年）周期で繰り返す。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "2026-12-21に国立天文台暦計算室の暦Wiki「閏」を開き、「季節は1太陽年～365.2422日周期で繰り返します」と読んだ。"
+    },
+    {
+      "id": "c2",
+      "statement": "グレゴリオ暦では4年に1回、厳密には400年に97回のうるう日を置く。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "同じページに「グレゴリオ暦では4年に1回、厳密には400年に97回のうるう日をおくことで、平均的な1年の長さを1太陽年に近づけています」とあるのを確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "単純に4年に1回とすると400年で100回になり、97回より3回多い。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "算術: 400÷4=100、100−97=3。暦Wikiの「400年に97回」との比較による。"
+    },
+    {
+      "id": "c4",
+      "statement": "100で割れる年はうるう年から外し、400で割れる年はうるう年にする。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "「400年に97回」の算術的な言い換え: 4年ごと（100回）から100の倍数を除き（25回分を4回で1回残すため3回分）、400の倍数を戻すと97回になる。暦Wikiの記述から導いた説明で、原典の明文ではない。"
+    },
+    {
+      "id": "c5",
+      "statement": "2000年はうるう年で、2100年はうるう年ではない。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "規則からの算術: 2000は400で割り切れ、2100は100で割れるが400では割り切れない。"
+    },
+    {
+      "id": "c6",
+      "statement": "2026年時点で次のうるう年は2028年。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/B1BC.html",
+      "evidence_note": "規則からの算術: 2028は4で割り切れ、100でも400でも割り切れない。"
+    }
+  ],
+  "needs_research": [],
+  "head": "うるう年は4年に1度？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
