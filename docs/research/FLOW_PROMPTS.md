@@ -502,3 +502,50 @@ Vertical 9:16 cinematic shot, the sky softening after rain, pale grey clouds slo
 ```text
 Vertical 9:16 cinematic shot, damp evening light after rain, dark mountain silhouette under a soft amber and grey sky, very slow push in, quiet closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 11. 風速72.5m/sは時速何キロ？（`wind_speed_units`・台本のみ・2026-12-21 追加）
+
+保存先: `assets/wind_speed_units/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3.5〜10秒）はランキング表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・強風の山頂） |
+| clip2 | 10〜16秒（流れる雲・換算の背景） |
+| clip3 | 16〜22秒（荒れた海・2位の室戸岬） |
+| clip4 | 22〜28秒（風の吹く稜線・注記） |
+| clip5 | 28〜32.5秒（風下の空） |
+| clip6 | 32.5〜36秒（夕暮れの山・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・強風の山頂）
+```text
+Vertical 9:16 cinematic shot, gale-force wind streaming over a dark mountain summit, clouds rushing sideways, snow and mist torn into streaks, very slow push in, intense and cold atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（10〜16秒 / 流れる雲・換算の背景）
+```text
+Vertical 9:16 cinematic shot, fast-moving clouds streaming across a pale winter sky above a dark ridge, strong wind shaping their edges, very slow lateral pan, crisp and clear mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（16〜22秒 / 荒れた海・2位の室戸岬）
+```text
+Vertical 9:16 cinematic shot, rough grey sea breaking against dark rocks, white spray torn by strong wind, overcast sky, very slow push in, raw and cold atmosphere, no people, no hands, no text, no numbers, no logos, no legible characters, no boats, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（22〜28秒 / 風の吹く稜線・注記）
+```text
+Vertical 9:16 cinematic shot, wind bending dark grass on a mountain ridge, low mist rushing past, deep muted tones, very slow lateral pan, exposed and quiet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（28〜32.5秒 / 風下の空）
+```text
+Vertical 9:16 cinematic shot, wind-driven clouds thinning over a dark mountain slope, pale light behind them, very slow tilt up, calm after the gust, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（32.5〜36秒 / 夕暮れの山・締め）
+```text
+Vertical 9:16 cinematic shot, dark mountain silhouette at dusk with wind still moving thin clouds, warm amber fading to blue, very slow push in, quiet closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
