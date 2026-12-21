@@ -1,0 +1,147 @@
+{
+  "title": "風速72.5m/sは時速何キロ？ 富士山の記録で確かめる",
+  "hook": "風速72.5メートルは時速何キロ？ 答えは約261キロ。秒速を時速にするだけです。",
+  "notes": "・気象庁の歴代全国ランキングの最大風速で1位は静岡県の富士山、72.5m/s（1942年4月5日、西南西）。\n・最大風速の2位は高知県の室戸岬、69.8m/s（1965年9月10日）。\n・72.5m/s は 72.5×3.6 = 261km/h に相当する（単純な換算）。\n・秒速（m/s）を時速（km/h）にするには 3.6 を掛ける（1m/s = 3.6km/h）。\n・ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。\n・アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+  "refs": [
+    "気象庁の歴代全国ランキングの最大風速で1位は静岡県の富士山、72.5m/s（1942年4月5日、西南西）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "最大風速の2位は高知県の室戸岬、69.8m/s（1965年9月10日）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "72.5m/s は 72.5×3.6 = 261km/h に相当する（単純な換算）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "秒速（m/s）を時速（km/h）にするには 3.6 を掛ける（1m/s = 3.6km/h）。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+    "アメダスは1976年以降、気象台等は地点により統計開始が異なる。 — https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  ],
+  "pron": "shorts/wind_speed_units/pron.json",
+  "art": "assets/wind_speed_units/art.png",
+  "scenes": [
+    {
+      "text": "時速だと？ 261キロ。",
+      "big": "秒速72.5→時速261",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c3"
+      ],
+      "vid": "assets/wind_speed_units/video/clip1.mp4"
+    },
+    {
+      "text": "気象庁の最大風速、1位は富士山の72.5メートル、1942年です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/wind_speed_units/flip_ranking.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c1",
+        "c5"
+      ],
+      "flip": true
+    },
+    {
+      "text": "時速は、秒速の3.6倍。72.5なら261です。",
+      "big": "×3.6で時速になる",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c4",
+        "c3"
+      ],
+      "vid": "assets/wind_speed_units/video/clip2.mp4"
+    },
+    {
+      "text": "2位は室戸岬の69.8メートル。時速だと251キロです。",
+      "big": "2位 室戸岬 251km/h",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c2"
+      ],
+      "vid": "assets/wind_speed_units/video/clip3.mp4"
+    },
+    {
+      "text": "これは換算値です。1時間続いた訳ではありません。",
+      "big": "秒速を時速に換算",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c4"
+      ],
+      "vid": "assets/wind_speed_units/video/clip4.mp4"
+    },
+    {
+      "text": "アメダスは1976年から。古い記録も含みます。",
+      "big": "比較には注意",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c6"
+      ],
+      "vid": "assets/wind_speed_units/video/clip5.mp4"
+    },
+    {
+      "text": "秒速72.5メートルは、時速261キロです。",
+      "big": "時速261km",
+      "sub": "",
+      "art": "assets/wind_speed_units/art.png",
+      "src_small": "出典: 気象庁 歴代全国ランキング",
+      "claim_ids": [
+        "c3"
+      ],
+      "vid": "assets/wind_speed_units/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "気象庁の歴代全国ランキングの最大風速で1位は静岡県の富士山、72.5m/s（1942年4月5日、西南西）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "2026-12-21に気象庁「歴代全国ランキング」のページを開き、最大風速の表で「1 静岡県 富士山 * 72.5 西南西 1942年4月5日」を直接確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "最大風速の2位は高知県の室戸岬、69.8m/s（1965年9月10日）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同じ表で「2 高知県 室戸岬 * 69.8 西南西 1965年9月10日 ○」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "72.5m/s は 72.5×3.6 = 261km/h に相当する（単純な換算）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の値からの算術: 72.5×3.6=261。風速が1時間続いたという意味ではない（画面にも注記する）。"
+    },
+    {
+      "id": "c4",
+      "statement": "秒速（m/s）を時速（km/h）にするには 3.6 を掛ける（1m/s = 3.6km/h）。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "単位の定義からの算術: 1m/s = 3600m/h = 3.6km/h。表の値（m/s）と時速の換算に使う。"
+    },
+    {
+      "id": "c5",
+      "statement": "ランキングは各地点の観測史上1位の値で作られ、上位20位までを掲載する。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "同ページ冒頭「各地点における観測史上1位の値を使ってランキングを作成しています」と表の見方の記載を確認した。"
+    },
+    {
+      "id": "c6",
+      "statement": "アメダスは1976年以降、気象台等は地点により統計開始が異なる。",
+      "source_type": "primary",
+      "source_url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+      "evidence_note": "表の見方に「統計開始（アメダスは1976年、気象台等は地点により異なる）以降の観測データを対象」とあることを確認した。"
+    }
+  ],
+  "needs_research": [],
+  "head": "風速72.5m/sって時速何キロ？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
