@@ -1,0 +1,16 @@
+topic: 節分はいつも2月3日？
+viewer_question: 節分は毎年2月3日？
+audience: 一般視聴者・予備知識なし
+source_urls:
+  - https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html
+  - https://eco.mtk.nao.ac.jp/koyomi/yoko/2025/rekiyou252.html
+verified_facts:
+  - 国立天文台の令和8年(2026)暦要項で立春は2月4日5時02分、節分は2月3日
+  - 令和7年(2025)暦要項で立春は2月3日23時10分、節分は2月2日
+  - 節分は立春の前日を表す（暦要項の注記）
+  - 二十四節気の時刻は太陽の視黄経が各欄の値となる時刻で、立春は315度
+  - 二十四節気の時刻は国立天文台が官報に掲載して発表する
+caveats:
+  - 時刻は日本中央標準時（JT）
+  - 立春の時刻が日付の変わり目に近いため、節分の日付が動く
+visual_assets: "AI生成の冬・豆まきを思わせる抽象背景＋国立天文台の表のフリップ（前景）"
