@@ -560,3 +560,10 @@
 - 不採用: 冒頭の結論カード（標準で禁止）
 - 実測で再調整: S2 を短縮（10秒→7秒、シーン上限9秒のERRORを解消）。合計 39.7秒
 - check ERROR 0（残るWARNは字/秒のみ）。Gemini のレビューと同意確認は未実施
+
+## 2026-12-21 「うるう年」のプロンプトAIレビュー（工程5）
+- 対象: FLOW_PROMPTS section 12（clip1〜6、シーン5は年表フリップ）
+- ラウンド1: ChatGPT 中（clip1の地形・clip2の ridge が実在風景に似る）、Gemini 生成可
+- 対応: clip1 を抽象的な形、clip2 は空のみに
+- ラウンド2: ChatGPT 中（clip5の山シルエット・clip6の ridge）→ 両方削除
+- ラウンド3: **ChatGPT・Gemini とも「生成可」**

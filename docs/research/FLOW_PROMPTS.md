@@ -549,3 +549,50 @@ Vertical 9:16 cinematic shot, wind-driven clouds thinning over a dark mountain s
 ```text
 Vertical 9:16 cinematic shot, dark mountain silhouette at dusk with wind still moving thin clouds, warm amber fading to blue, very slow push in, quiet closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 12. うるう年は4年に1度？（`leap_year_rule`・台本のみ・2026-12-21 追加）
+
+保存先: `assets/leap_year_rule/video/clip1.mp4` 〜 `clip6.mp4`（**シーン5（21〜27秒）は年表のフリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。実尺は 40.7 秒。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・巡る季節） |
+| clip2 | 3.5〜7秒（空の移ろい） |
+| clip3 | 7〜13.5秒（淡い光の背景） |
+| clip4 | 13.5〜21秒（規則の説明の背景） |
+| clip5 | 27〜31.5秒（星空・うるう秒） |
+| clip6 | 31.5〜40.7秒（朝の空・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・巡る季節）
+```text
+Vertical 9:16 cinematic shot, warm light drifting over soft abstract shapes, hinting at the turning seasons, gentle blur, very slow push in, calm and curious mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（3.5〜7秒 / 空の移ろい）
+```text
+Vertical 9:16 cinematic shot, a pale sky with thin drifting clouds, the light shifting slowly from cool to warm, very slow tilt up, crisp and quiet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（7〜13.5秒 / 淡い光の背景）
+```text
+Vertical 9:16 cinematic shot, soft abstract light patterns drifting in darkness, warm and cool tones blending, very slow lateral pan, thoughtful and calm mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（13.5〜21秒 / 規則の説明の背景）
+```text
+Vertical 9:16 cinematic shot, light through bare winter branches shifting as clouds pass, muted browns and greys, very slow push in, focused and quiet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（27〜31.5秒 / 星空・うるう秒）
+```text
+Vertical 9:16 cinematic shot, a clear starry night sky, faint stars slowly becoming visible, very slow tilt up, quiet and vast mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（31.5〜40.7秒 / 朝の空・締め）
+```text
+Vertical 9:16 cinematic shot, soft morning light spreading across a pale open sky, blue turning warm, very slow push in, calm closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
