@@ -596,3 +596,50 @@ Vertical 9:16 cinematic shot, a clear starry night sky, faint stars slowly becom
 ```text
 Vertical 9:16 cinematic shot, soft morning light spreading across a pale open sky, blue turning warm, very slow push in, calm closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 13. 節分はいつも2月3日？（`setsubun_date`・台本のみ・2026-12-21 追加）
+
+保存先: `assets/setsubun_date/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3.5〜10.5秒）は暦要項の表フリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・冬の冷たい光） |
+| clip2 | 10.5〜17.5秒（暗がりの暖かい光） |
+| clip3 | 17.5〜24秒（冬の星空） |
+| clip4 | 24〜30秒（夜空の光） |
+| clip5 | 30〜34.5秒（夜明け前） |
+| clip6 | 34.5〜38秒（朝の空・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・冬の冷たい光）
+```text
+Vertical 9:16 cinematic shot, cold blue winter light over a dark still surface, thin frost haze drifting, very slow push in, quiet and chilly mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（10.5〜17.5秒 / 暗がりの暖かい光）
+```text
+Vertical 9:16 cinematic shot, soft warm light glowing in deep darkness, gentle warm flicker, very slow lateral pan, intimate and calm mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（17.5〜24秒 / 冬の星空）
+```text
+Vertical 9:16 cinematic shot, clear winter night sky with sharp stars above a faint horizon glow, very slow tilt up, crisp and cold mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（24〜30秒 / 夜空の光）
+```text
+Vertical 9:16 cinematic shot, slow drifting wisps of night cloud lit faintly from below, deep blue tones, very slow lateral pan, contemplative mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（30〜34.5秒 / 夜明け前）
+```text
+Vertical 9:16 cinematic shot, the sky before dawn, deep indigo fading toward pale grey, a few last stars visible, very slow tilt up, quiet anticipation, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（34.5〜38秒 / 朝の空・締め）
+```text
+Vertical 9:16 cinematic shot, soft morning light spreading across a pale open sky, blue turning warm, very slow push in, calm closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
