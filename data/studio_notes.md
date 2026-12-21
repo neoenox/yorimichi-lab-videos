@@ -549,3 +549,7 @@
 - 設定した動画（8本）: OG-qqY4LS_g、GIoOy3piGik、lck2j0JMBB8、SIoIsduWatk、ujxIo9eKbW0、jiv1B-othVk、kpk2D-t2dbM、9ubiJ8LEVUA
 - 方法: Studio の編集画面で詳細設定を展開し「はい」を選択して保存。OG-qqY4LS_g は再読み込みして「はい:true」を確認済み
 - これで「AI生成開示は未設定」の項目は解消（字幕は引き続き未設定）
+
+## 2026-12-21 平均視聴割合の補完（Ask Studio）
+- 年末年始 WFefhqrxS84: 37.66%（API値 38.00%）、結婚と離婚 PlBhKJ7hhxw: 129.04%（API値 130.44%）。期間 12/12〜12/14 を明示して取得
+- オーナー判断（Ask Studio の値を採用）に従い avg_view_48h に記入。API値との差は note に残す
