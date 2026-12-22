@@ -643,3 +643,50 @@ Vertical 9:16 cinematic shot, the sky before dawn, deep indigo fading toward pal
 ```text
 Vertical 9:16 cinematic shot, soft morning light spreading across a pale open sky, blue turning warm, very slow push in, calm closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+---
+
+## 14. 「させていただきます」は正しい敬語？（`keigo_sasete`・台本のみ・2026-12-22 追加）
+
+保存先: `assets/keigo_sasete/video/clip1.mp4` 〜 `clip6.mp4`（**シーン2（3〜9秒）は二条件の図フリップなのでクリップ不要**）
+
+**7シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3秒（冒頭・墨が水に広がる） |
+| clip2 | 9〜15秒（柔らかな暖色の光） |
+| clip3 | 15〜21秒（包むような光） |
+| clip4 | 21〜27秒（落ち着いた寒色） |
+| clip5 | 27〜33秒（静かな緑の光） |
+| clip6 | 33〜42秒（朝の光・締め） |
+
+### clip1（0〜3秒 / 冒頭・墨が水に広がる）
+```text
+Vertical 9:16 cinematic shot, soft dark shapes slowly diffusing through clear tones, gentle swirling forms, very slow push in, quiet and thoughtful mood, no people, no hands, no text, no numbers, no logos, no legible characters, no objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（9〜15秒 / 柔らかな暖色の光）
+```text
+Vertical 9:16 cinematic shot, soft warm light gradients blending slowly in the frame, gentle glow, very slow lateral pan, calm and polite mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（15〜21秒 / 包むような光）
+```text
+Vertical 9:16 cinematic shot, warm golden light softly enveloping the frame, slow drifting haze, very slow push in, gracious and gentle mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（21〜27秒 / 落ち着いた寒色）
+```text
+Vertical 9:16 cinematic shot, cool muted blue-grey light slowly shifting, faint drifting mist, very slow lateral pan, reserved and quiet mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（27〜33秒 / 静かな緑の光）
+```text
+Vertical 9:16 cinematic shot, quiet green-tinted light diffusing through haze, gentle slow movement, very slow push in, calm and thoughtful mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（33〜42秒 / 朝の光・締め）
+```text
+Vertical 9:16 cinematic shot, pale early light spreading gradually across the frame, soft warm tones returning, very slow push in, resolved and calm closing mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
+```
