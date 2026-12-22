@@ -637,3 +637,12 @@
 - 対応: clip2を交差する光の線に、clip3をsparse, irregularな光斑に、clip4を層に沿う光のパルスに、clip5をpush inに変更。否定語は実績を説明して維持
 - ラウンド2: **ChatGPT・Gemini とも「生成可」**
 - 任意の残り: clip1のcircular surface/geometric reflections（低）、clip1とclip5のpush in重複（中・任意）、clip5/6の9秒区間に8秒クリップ
+
+## 2026-12-22 「江戸図の最古版」台本の同意確認（最終ラウンド）
+- 対象: shorts/edo_map_date/result.json
+- 同意確認前の調整: hookを「江戸図の最古版。作られた年は、どうやって決めるのでしょう。」に、S7大テロップを「年は一つに断定できません」に修正（ナレと一致）
+- ラウンド1: ChatGPT 公開可／Gemini 要修正（中: 「屋敷名は7〜8年」が年数と誤読しうる、低: 「手がかりは3つ」がナレ「複数」と不一致）
+- 対応: S4大テロップ→「屋敷名は寛永7〜8年」、S6大テロップ→「複数の手がかり」
+- ラウンド2: **ChatGPT・Gemini とも「公開可」**
+- check ERROR 0（残るWARNはS7の速度目安とS1のclaim_idsのみ）
+- 工程4・5: 全7シーンがNDL原図（IIIF・PDM）の資料フリップで、AI生成の背景クリップを使わないため、FLOW_PROMPTSの追加とプロンプトAIレビューは対象なし（生成クリップ0本）
