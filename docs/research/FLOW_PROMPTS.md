@@ -690,3 +690,51 @@ Vertical 9:16 cinematic shot, quiet green-tinted light diffusing through haze, g
 ```text
 Vertical 9:16 cinematic shot, pale early light spreading gradually across the frame, soft warm tones returning, very slow push in, resolved and calm closing mood, no recognizable objects, no people, no hands, no text, no numbers, no logos, no legible characters, no buildings, no roads, no vehicles, no power lines
 ```
+
+
+---
+
+## 15. WSTS 半導体1.8兆ドル、なぜ2倍超？（`wsts_semiconductor_18t`・台本のみ・2026-12-22 追加）
+
+保存先: `assets/wsts_semiconductor_18t/video/clip1.mp4` 〜 `clip6.mp4`（**全6シーンで6クリップ。シーン5は前景に自作の棒グラフを重ねる**）
+
+**6シーンを6クリップで回す**（8秒×6＝48クレジット見込み・360pは1秒1クレジット）。
+
+| クリップ | 使うシーン |
+| --- | --- |
+| clip1 | 0〜3.5秒（冒頭・青いシリコンの抽象模様） |
+| clip2 | 3.5〜10.5秒（青い回路のような光の背景） |
+| clip3 | 10.5〜17秒（青い円形の反射・売上高の予測） |
+| clip4 | 17〜24秒（青い光の層・主因はメモリー） |
+| clip5 | 24〜33秒（暗い青の光・前年比345%増と2027年） |
+| clip6 | 33〜42秒（夜の青い反射・締め） |
+
+### clip1（0〜3.5秒 / 冒頭・青いシリコンの抽象模様）
+```text
+Vertical 9:16 cinematic shot, close view of a smooth blue-grey circular surface with faint geometric reflections, cool blue light drifting slowly across it, very slow push in, quiet and thoughtful mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip2（3.5〜10.5秒 / 青い回路のような光の背景）
+```text
+Vertical 9:16 cinematic shot, abstract deep blue surface with faint glowing intersecting light lines, soft light sweeping slowly across the frame, very slow lateral pan, clean and calm mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip3（10.5〜17秒 / 青い円形の反射・売上高の予測）
+```text
+Vertical 9:16 cinematic shot, sparse, irregular soft blue light patches shimmering on a dark smooth surface, gentle light drifting over them, very slow pull back, calm and analytical mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip4（17〜24秒 / 青い光の層・主因はメモリー）
+```text
+Vertical 9:16 cinematic shot, layered horizontal bands of deep blue light fading into darkness, soft glowing light pulses drifting gently along the layers, very slow lateral pan, focused and quiet mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip5（24〜33秒 / 暗い青の光・前年比345%増と2027年）
+```text
+Vertical 9:16 cinematic shot, soft blue light drifting through deep darkness, faint pulsing glimmers appearing and fading slowly, very slow push in, cool and deep mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```
+
+### clip6（33〜42秒 / 夜の青い反射・締め）
+```text
+Vertical 9:16 cinematic shot, deep night-blue light reflections shimmering slowly across a dark smooth surface, soft glow fading toward the edges, very slow pull back, resolved and calm closing mood, no people, no hands, no text, no numbers, no logos, no legible characters, no recognizable objects, no buildings, no roads, no vehicles, no power lines
+```

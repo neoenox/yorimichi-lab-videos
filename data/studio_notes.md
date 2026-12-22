@@ -624,3 +624,16 @@
 - B（江戸図）: 採用 - 末尾の一般化「古い地図ほど」を「この地図の作られた年は、一つに断定できません」に限定。
 - 不採用（両AI）: 冒頭・末尾の結論カード（制作標準で禁止）、末尾の定型（規則で禁止）。
 - 両方とも check は ERROR 0（残る WARN は速度目安と質問シーンの claim_ids）。同意確認の最終ラウンドは未実施。
+
+## 2026-12-22 「WSTS 半導体1.8兆ドル」台本の同意確認（最終ラウンド）
+- 対象: shorts/wsts_semiconductor_18t/result.json
+- 同意確認前に制作標準へ合わせた調整: 大テロップを1要素に（caption 2要素目を削除）、title/hook を「2倍超」に統一、S5に「前年比」を追加、S6を「個数が2倍という意味ではなく」に修正（数量の伸びを否定しない表現）
+- ChatGPT: 公開可（残るは低のみ）／Gemini: 公開可（残るは低のみ。10.5〜24秒の表現の反復は任意）→ 両AI同意
+- check ERROR 0（WARNは形式検査の注意のみ）
+
+## 2026-12-22 「WSTS 半導体1.8兆ドル」のプロンプトAIレビュー（工程5）
+- 対象: FLOW_PROMPTS section 15（clip1〜6、全6シーン6クリップ。シーン5は前景に棒グラフ）
+- ラウンド1: ChatGPT 生成可（中: clip3のcircular reflections・clip4のgrid of dots・clip5のtilt up）／Gemini 要修正（中: clip2のgrid/precise・clip4のgrid of dots）
+- 対応: clip2を交差する光の線に、clip3をsparse, irregularな光斑に、clip4を層に沿う光のパルスに、clip5をpush inに変更。否定語は実績を説明して維持
+- ラウンド2: **ChatGPT・Gemini とも「生成可」**
+- 任意の残り: clip1のcircular surface/geometric reflections（低）、clip1とclip5のpush in重複（中・任意）、clip5/6の9秒区間に8秒クリップ
