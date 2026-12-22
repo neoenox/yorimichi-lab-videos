@@ -588,3 +588,7 @@
 - ラウンド1: ChatGPT 生成可（中: clip2の lantern が具体物を誘発）→ 「gentle warm flicker」に修正。Gemini 要修正（クリップ数の整合・背景コントラスト）
 - 対応: 対応表と dim 0.55 の運用を伝えて再判定 → **Gemini 生成可**（残る低: clip2の光の表現は任意）
 - 結果: **ChatGPT・Gemini とも「生成可」**
+
+## 2026-12-21 E5判定基準の明文化
+- docs/research/20261221_E5_judging_criteria.md に集約（成功=ペア内でE5が上回り、かつE5側30%以上 / ±3ptなら追加判断 / 5pt下回りが累計3組か2組連続で中止協議 / 判定日 1/4・1/11）
+- 主指標は Ask Studio の retention_48h（期間を明示、オーナー判断で正確な値として採用）
