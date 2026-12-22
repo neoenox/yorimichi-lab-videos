@@ -1,0 +1,136 @@
+{
+  "title": "節分はいつも2月3日？ 2025年は2月2日、2026年は2月3日",
+  "hook": "節分、いつ？ 2月3日とは限りません。2025年は2月2日でした。",
+  "notes": "・令和8年(2026)暦要項で立春は2月4日5時02分、節分は2月3日。\n・令和7年(2025)暦要項で立春は2月3日23時10分、節分は2月2日。\n・節分は立春の前日を表す。\n・立春は太陽の視黄経が315度になる時刻。\n・二十四節気の時刻は国立天文台が官報への暦要項の掲載で発表する。",
+  "refs": [
+    "令和8年(2026)暦要項で立春は2月4日5時02分、節分は2月3日。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+    "令和7年(2025)暦要項で立春は2月3日23時10分、節分は2月2日。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/2025/rekiyou252.html",
+    "節分は立春の前日を表す。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/",
+    "立春は太陽の視黄経が315度になる時刻。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+    "二十四節気の時刻は国立天文台が官報への暦要項の掲載で発表する。 — https://eco.mtk.nao.ac.jp/koyomi/yoko/"
+  ],
+  "pron": "shorts/setsubun_date/pron.json",
+  "art": "assets/setsubun_date/art.png",
+  "scenes": [
+    {
+      "text": "節分、いつ？ 2月3日とは限らない。",
+      "big": "節分は2月3日とは限らない",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c3"
+      ],
+      "vid": "assets/setsubun_date/video/clip1.mp4"
+    },
+    {
+      "text": "2026年の立春は2月4日5時2分。節分は2月3日です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/setsubun_date/flip_setsubun.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c1"
+      ],
+      "flip": true
+    },
+    {
+      "text": "2025年の立春は2月3日23時10分。節分は2月2日でした。",
+      "big": "2025年は2月2日",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c2"
+      ],
+      "vid": "assets/setsubun_date/video/clip2.mp4"
+    },
+    {
+      "text": "節分は、立春の前日。立春が2月3日なら、節分は2月2日です。",
+      "big": "節分は立春の前日",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c3"
+      ],
+      "vid": "assets/setsubun_date/video/clip3.mp4"
+    },
+    {
+      "text": "立春は、太陽の黄経が315度になる瞬間。二十四節気のひとつです。",
+      "big": "立春は黄経315度",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c4"
+      ],
+      "vid": "assets/setsubun_date/video/clip4.mp4"
+    },
+    {
+      "text": "国立天文台が毎年、暦要項を官報で発表します。",
+      "big": "暦要項を官報に掲載",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c5"
+      ],
+      "vid": "assets/setsubun_date/video/clip5.mp4"
+    },
+    {
+      "text": "節分は、2月3日とは限りません。",
+      "big": "2月3日とは限らない",
+      "sub": "",
+      "art": "assets/setsubun_date/art.png",
+      "src_small": "出典: 国立天文台 暦計算室",
+      "claim_ids": [
+        "c3"
+      ],
+      "vid": "assets/setsubun_date/video/clip6.mp4"
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "令和8年(2026)暦要項で立春は2月4日5時02分、節分は2月3日。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+      "evidence_note": "2026-12-21に国立天文台暦計算室「令和 8年(2026)暦要項 二十四節気および雑節」を開き、「立春 315度 2月04日 5時02分」と雑節の「節分 2月03日」を確認した。"
+    },
+    {
+      "id": "c2",
+      "statement": "令和7年(2025)暦要項で立春は2月3日23時10分、節分は2月2日。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2025/rekiyou252.html",
+      "evidence_note": "同サイトの「令和 7年(2025)暦要項 二十四節気および雑節」で「立春 315度 2月03日 23時10分」と「節分 2月02日」を確認した。"
+    },
+    {
+      "id": "c3",
+      "statement": "節分は立春の前日を表す。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
+      "evidence_note": "暦要項のページに「節分は立春の前日を、土用と彼岸はそれぞれ土用の入り、彼岸の入りを表します」とあるのを確認した。立春の日付が動くため節分の日付も動く。"
+    },
+    {
+      "id": "c4",
+      "statement": "立春は太陽の視黄経が315度になる時刻。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html",
+      "evidence_note": "暦要項の表で立春の欄に「315度」とあることを確認した（時刻は太陽の視黄経が各欄の値となる時刻）。"
+    },
+    {
+      "id": "c5",
+      "statement": "二十四節気の時刻は国立天文台が官報への暦要項の掲載で発表する。",
+      "source_type": "primary",
+      "source_url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
+      "evidence_note": "暦要項のページで「前年2月の官報に暦要項を掲載することで発表しています」とあるのを確認した。"
+    }
+  ],
+  "needs_research": [],
+  "head": "節分はいつ？",
+  "bgm": "none",
+  "credit": "・背景の映像：Google Flow（Omni 1.2 Flash）によるAI生成のイメージです。実在の風景の再現ではありません"
+}
