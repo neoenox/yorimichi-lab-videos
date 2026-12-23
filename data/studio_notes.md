@@ -662,3 +662,10 @@
 - 「AI の使用」は「はい」を選択して保存。字幕は未設定
 - 概要欄は `out/short_edo_map_date_description.md`（bgm none のため音楽クレジット行を削除済み）を使用
 - 台帳 `data/short_ledger.csv` に追記
+
+## 2026-12-23 「WSTS 半導体1.8兆ドル」背景クリップ生成（工程6）
+- FLOW_PROMPTS section 15のclip1〜6をGoogle Flow（Omni 1.2 Flash）で360p・8秒・9:16生成し、`assets/wsts_semiconductor_18t/video/clip1.mp4`〜`clip6.mp4` に配置（各360x640 / 8.04秒 / MD5すべて異なる）
+- 使用アカウント: clip1〜3はu2（榎園和仁）、clip4〜6はu3（どうぶつ談義）。u0（neoenox）は0、u1は32→0、u2は50→0（共有ブラウザの他作業も消費）。u1で試したclip4は新規プロジェクトの既定が6秒だったため再利用せず、u3のホーム入力から8秒で再生成した
+- 承認カードは最新の有効行のみクリック。ダウンロードは `~/OneDrive/Documents/Downloads` に保存（他作業のファイルと混ざるためファイル名で照合）
+- フレーム確認: 各clipの0.5/3.0/4.0/7.5秒を目視。文字・数字・ロゴ・人物・手・建物・道路・車両・電線はなし。clip1は円形の反射、clip2は青い光線、clip3/6は水面のような青い反射、clip4は光の帯、clip5は光の煙状の抽象映像
+- 未実施: specへのvid組み込み・描画・動画AIレビュー・アップロード
