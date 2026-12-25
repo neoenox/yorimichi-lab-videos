@@ -677,3 +677,9 @@
 - 動画AIレビュー（v2）: **公開可**（残るは低のみ: WSTSがやや圧縮して聞こえるが上部出典とテロップで理解可、無音の余韻、など）
 - アップロード: Studio（Browse）で **XlVJbkNLi0M**、公開予約 **2027/01/12 20:00**（確認ダイアログで確認）。タイトルは「WSTS 半導体1.8兆ドル、なぜ2倍超？ #Shorts」で#shortsindia化なし。AI の使用は「はい」を選択・保存し、再読み込みで checked=true を確認。字幕は未設定
 - 共有ブラウザのGoogleアカウント順が変わり、`authuser=2` が別チャンネル（あのころ。）になっていた。チャンネルID `UCN_do9fcssctmkrNsRWOO9A` を確認し、`authuser=3` が寄り道ラボだった。authuser番号を決め打ちせず、チャンネルIDと表示名でガードする
+
+## 2026-12-25 予約済みShorts 12本の日本語字幕を添付
+- 対象: 2026-12-31〜2027-01-12 20:00 の予約済み12本（`out/short_<slug>_subtitles.srt` が揃っていたもの: deepest_snow_ibukiyama, highest_temp_isesaki, hottest_night_itogawa, heaviest_rain_hakone, heaviest_10min_rain, heaviest_1h_rain, wind_speed_units, leap_year_rule, highest_temp_isesaki_e5, setsubun_date, edo_map_date, wsts_semiconductor_18t）
+- 方法: Studio（Browse、`authuser=3` が寄り道ラボ）の動画 → 言語 → 「手動でアップロード」→「タイムコードあり」のまま「続行」→ SRTファイルを選択 → ダイアログが閉じるまで待つ → 「字幕を編集」→「公開」。各本で「日本語の字幕を公開しました」と字幕本文を確認
+- 注意: アップロード直後は処理待ちで「字幕を編集」が開けない・空のことがある。ダイアログが閉じてから5〜10秒待ち、字幕本文が出てから「公開」を押す。空のまま公開を押すと「空の字幕を公開することはできません」ダイアログが出る（キャンセルで閉じる）
+- 未確認: SRTが手元にない予約済み動画（12/25〜12/30・1/1・1/12 12:00）の字幕有無は今回確認・添付していない
