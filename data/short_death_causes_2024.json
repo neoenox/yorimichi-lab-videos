@@ -1,0 +1,108 @@
+{
+  "title": "日本人の死因1位は？ 23.9%・38万4,111人",
+  "hook": "日本人の死因1位は何でしょう？ 実は悪性新生物、約4人に1人です。",
+  "notes": "・厚生労働省「令和6年（2024）人口動態統計（確定数）の概況」による死因順位。\n・1位：悪性新生物〈腫瘍〉 38万4,111人（死亡総数の23.9%、死亡率319.3/人口10万対）。\n・2位：心疾患（高血圧性を除く） 死亡総数の14.1%（死亡率188.2/人口10万対）。\n・3位：老衰 死亡総数の12.9%（死亡率172.0/人口10万対）。",
+  "refs": [
+    "令和6年（2024）人口動態統計（確定数）の死因順位1位は悪性新生物〈腫瘍〉で38万4,111人、死亡総数の23.9%、死亡率は人口10万対で319.3。 — https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf",
+    "令和6年（2024）人口動態統計（確定数）の死因順位2位は心疾患（高血圧性を除く）で死亡総数の14.1%、死亡率は人口10万対で188.2。 — https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf",
+    "令和6年（2024）人口動態統計（確定数）の死因順位3位は老衰で死亡総数の12.9%、死亡率は人口10万対で172.0。 — https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf"
+  ],
+  "art": "assets/death_causes_2024/flip_s1.png",
+  "scenes": [
+    {
+      "text": "日本人の死因1位は何でしょう？ 実は悪性新生物、およそ4人に1人です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s1.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank1"
+      ]
+    },
+    {
+      "text": "厚生労働省の令和6年人口動態統計・確定数では、1位は悪性新生物で38万4111人です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s2.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank1"
+      ]
+    },
+    {
+      "text": "死亡総数に占める割合は23.9パーセントで、人口10万対の死亡率は319.3になります。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s3.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank1"
+      ]
+    },
+    {
+      "text": "2位は高血圧性を除く心疾患で14.1パーセント。1位とはおよそ10ポイントの差があります。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s4.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank2"
+      ]
+    },
+    {
+      "text": "そして3位は老衰で12.9パーセント。人口10万対の死亡率は172.0です。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s5.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank3"
+      ]
+    },
+    {
+      "text": "上位3つを合わせるだけで死亡全体の半分を超えます。1位は23.9パーセントの悪性新生物でした。",
+      "big": "",
+      "sub": "",
+      "art": "assets/death_causes_2024/flip_s6.png",
+      "flip": true,
+      "src_small": "出典: 厚生労働省（令和6年人口動態統計・確定数）",
+      "claim_ids": [
+        "c_rank1",
+        "c_rank2",
+        "c_rank3"
+      ]
+    }
+  ],
+  "cta": false,
+  "status": "ready",
+  "claims": [
+    {
+      "id": "c_rank1",
+      "statement": "令和6年（2024）人口動態統計（確定数）の死因順位1位は悪性新生物〈腫瘍〉で38万4,111人、死亡総数の23.9%、死亡率は人口10万対で319.3。",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf",
+      "evidence_note": "厚生労働省「令和6年（2024）人口動態統計（確定数）の概況」（2026-12-16 実測確認）。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_rank2",
+      "statement": "令和6年（2024）人口動態統計（確定数）の死因順位2位は心疾患（高血圧性を除く）で死亡総数の14.1%、死亡率は人口10万対で188.2。",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf",
+      "evidence_note": "厚生労働省「令和6年（2024）人口動態統計（確定数）の概況」（2026-12-16 実測確認）。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_rank3",
+      "statement": "令和6年（2024）人口動態統計（確定数）の死因順位3位は老衰で死亡総数の12.9%、死亡率は人口10万対で172.0。",
+      "source_url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei24/dl/02_kek.pdf",
+      "evidence_note": "厚生労働省「令和6年（2024）人口動態統計（確定数）の概況」（2026-12-16 実測確認）。",
+      "source_type": "primary"
+    }
+  ],
+  "needs_research": [],
+  "hook_card": false
+}
