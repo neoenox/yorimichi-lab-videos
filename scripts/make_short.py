@@ -94,12 +94,17 @@ def wrap(d, text, f, maxw, min_ratio=0.55, near=3):
         a, b = text[k - 1], text[k]
         if kat(a) and kat(b):
             return False
-        if a.isdigit() and b.isdigit():
+        NUM = '0123456789.,%'
+        if a in NUM and b in NUM:
             return False
         return True
 
     def strong(k, begin):
-        return text[k - 1] in PUNCT or (text[k - 1] in UNITS and k - 2 >= begin and text[k - 2].isdigit())
+        if text[k - 1] in PUNCT:
+            return True
+        if text[k - 1] in UNITS and k - 2 >= begin and text[k - 2].isdigit():
+            return not (k < len(text) and text[k] in UNITS)
+        return False
 
     lines, i, n = [], 0, len(text)
     while i < n:

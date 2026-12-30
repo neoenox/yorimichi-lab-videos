@@ -2104,5 +2104,12 @@
   "via": "api",
   "superseded": [],
   "deleted": []
+ },
+ "short_cuba_doctors": {
+  "video_id": "81Fdnbyjtyw",
+  "privacy": "public",
+  "via": "browser",
+  "superseded": [],
+  "deleted": []
  }
 }

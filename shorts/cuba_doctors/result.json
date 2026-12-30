@@ -1,0 +1,122 @@
+{
+  "title": "キューバは医師が多い国？ 人口1万人あたり医師85.05人",
+  "hook": "キューバは医師が多い国？ 人口1万人あたり医師85.05人で、2022年のWHOデータでは138カ国中1位です。",
+  "duration_sec": 39.5,
+  "status": "ready",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 3.5,
+      "narration": "キューバは医師が多い国？ 1万人あたり85人。",
+      "caption": [
+        "キューバは医師が多い国？"
+      ],
+      "visual": "冒頭2秒テンプレ：赤枠ハイライト内に大数字『85.05』（キューバの人口1万人あたり医師数・WHO 2022年値）と『1万人あたりの医師数で比べます』、一次資料の出典表記を表示した資料フリップ（順位は表示しない）",
+      "claim_ids": [
+        "c_who_cuba",
+        "c_japan"
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 12.4,
+      "narration": "WHOの2022年、キューバは1万人あたり医師85.05人で138カ国中1位。",
+      "caption": [
+        "1万人あたり医師85.05人"
+      ],
+      "visual": "順位表の資料フリップで1位『キューバ 85.05人』を赤枠で強調し、見出しに『2022年の値がある138カ国中』、注記に『各国の自己申告値』とWHO出典を表示",
+      "claim_ids": [
+        "c_who_cuba"
+      ]
+    },
+    {
+      "start": 12.4,
+      "end": 18.9,
+      "narration": "2位ギリシャ65.76人、3位ポルトガル58.70人。",
+      "caption": [
+        "2位ギリシャ 65.76人"
+      ],
+      "visual": "横棒グラフの資料フリップで1位キューバ85.05と2位ギリシャ65.76・3位ポルトガル58.70を並べ、1位と2位の差19.29人（約20人）を表示",
+      "claim_ids": [
+        "c_who_cuba",
+        "c_who_rank"
+      ]
+    },
+    {
+      "start": 18.9,
+      "end": 26.6,
+      "narration": "日本は1万人あたり26.49人。61位。キューバは同じ指標で約3.2倍。",
+      "caption": [
+        "日本は26.49人で61位"
+      ],
+      "visual": "横棒グラフの資料フリップで人口1万人あたり医師数のキューバ85.05と日本26.49を対比し、同じ指標で約3.2倍・日本は61位と表示",
+      "claim_ids": [
+        "c_japan"
+      ]
+    },
+    {
+      "start": 26.6,
+      "end": 32.8,
+      "narration": "2022年の医師9万4,066人。2024年の人口は約1,098万人。",
+      "caption": [
+        "医師9万4,066人"
+      ],
+      "visual": "要点カードの資料フリップで医師数『9万4,066人』（WHO 2022年）と人口『約1,098万人』（世界銀行 2024年）を年次つきで並べて表示",
+      "claim_ids": [
+        "c_count",
+        "c_pop"
+      ]
+    },
+    {
+      "start": 32.8,
+      "end": 39.5,
+      "narration": "1万人あたり医師85.05人、138カ国中1位。",
+      "caption": [
+        "1位はキューバ 85.05人"
+      ],
+      "visual": "まとめカードの資料フリップで『1万人あたり医師85.05人』『2022年値あり138カ国中1位』『日本の約3.2倍』を整理表示",
+      "claim_ids": [
+        "c_who_cuba",
+        "c_japan"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c_who_cuba",
+      "statement": "WHO Global Health Observatory（HWF_0001『Medical doctors (per 10,000)』、NHWA data portal December 2025 update）の2022年値で、キューバの医師密度は人口1万人あたり85.05人。2022年の値がある138カ国の中では1位。",
+      "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-doctors-(per-10-000-population)",
+      "evidence_note": "2026-12-30にWHO GHO OData API（https://ghoapi.azureedge.net/api/HWF_0001）を取得。SpatialDim=CUB・TimeDim=2022のNumericValue=85.05、Comments=『NHWA data portal, December 2025 update; https://apps.who.int/nhwaportal/』。2022年の値がある138カ国を降順に並べるとCUBが1位。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_who_rank",
+      "statement": "同データ（2022年）の2位はギリシャ65.76、3位はポルトガル58.70、4位はジョージア55.38、5位はオーストリア54.32。1位キューバとの差は2位で19.29人（約20人）。",
+      "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-doctors-(per-10-000-population)",
+      "evidence_note": "2026-12-30にHWF_0001の2022年値（国別）を取得し降順で確認。GRC=65.76、PRT=58.70、GEO=55.38、AUT=54.32。85.05-65.76=19.29。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_japan",
+      "statement": "同データ（2022年）で日本は26.49で61位。キューバ（85.05）は日本の約3.2倍（85.05 ÷ 26.49 = 3.21）。",
+      "source_url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-doctors-(per-10-000-population)",
+      "evidence_note": "2026-12-30にHWF_0001の2022年値を取得。SpatialDim=JPNのNumericValue=26.49、2022年値がある138カ国の降順で61番目。85.05/26.49=3.21。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_count",
+      "statement": "WHO HWF_0002『Medical doctors (number)』の2022年値で、キューバの医師数は94,066人。",
+      "source_url": "https://ghoapi.azureedge.net/api/HWF_0002",
+      "evidence_note": "2026-12-30にWHO GHO OData API HWF_0002を取得。SpatialDim=CUB・TimeDim=2022のNumericValue=94066、Comments=『NHWA data portal, December 2025 update』。",
+      "source_type": "primary"
+    },
+    {
+      "id": "c_pop",
+      "statement": "世界銀行SP.POP.TOTLの2024年値で、キューバの人口は10,979,783人（約1,098万人）。",
+      "source_url": "https://api.worldbank.org/v2/country/CUB/indicator/SP.POP.TOTL?format=json",
+      "evidence_note": "2026-12-30に世界銀行APIを取得。2024年=10,979,783、2025年=10,937,203、2023年=11,019,931。",
+      "source_type": "primary"
+    }
+  ],
+  "needs_research": []
+}

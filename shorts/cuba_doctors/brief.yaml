@@ -1,0 +1,19 @@
+topic: "WHOの医療人材統計（2022年）におけるキューバの医師密度（人口1万人あたり医師数）と世界順位"
+viewer_question: "キューバは人口に対してどれくらい医師が多いのか？"
+audience: "一般視聴者（予備知識なし）"
+source_urls:
+  - "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-doctors-(per-10-000-population)"
+  - "https://ghoapi.azureedge.net/api/HWF_0001?$filter=SpatialDim%20eq%20%27CUB%27%20and%20TimeDim%20eq%202022"
+  - "https://ghoapi.azureedge.net/api/HWF_0002?$filter=SpatialDim%20eq%20%27CUB%27%20and%20TimeDim%20eq%202022"
+  - "https://api.worldbank.org/v2/country/CUB/indicator/SP.POP.TOTL?format=json"
+verified_facts:
+  - "WHO Global Health Observatory（HWF_0001「Medical doctors (per 10,000)」、NHWA data portal December 2025 update）の2022年値で、キューバは人口1万人あたり医師85.05人（人口1,000人あたり8.505人）"
+  - "同データの2022年値で、2位はギリシャ65.76、3位はポルトガル58.70、4位はジョージア55.38、5位はオーストリア54.32。2022年の値がある138カ国ではキューバが1位"
+  - "日本は同データの2022年値で26.49（138カ国中61位）。キューバは日本の約3.2倍（85.05 ÷ 26.49 = 3.21）"
+  - "WHO HWF_0002（Medical doctors (number)）の2022年値で、キューバの医師数は94,066人"
+  - "世界銀行の人口データ（SP.POP.TOTL）で、キューバの2024年人口は10,979,783人"
+caveats:
+  - "WHO Global Health Observatoryの2022年値（NHWA data portal、2025年12月更新）に基づく。すべての加盟国が同年の値を報告しているわけではなく、順位は2022年の値がある138カ国の中での順位"
+  - "医師数は人数（headcount）ベース。各国の自己申告統計に基づくため、定義・調査年・報告精度の差がありうる"
+  - "年によって値が変動する（キューバは2021年95.42、2022年85.05）"
+visual_assets: "全シーン資料フリップ（1080x1400、自作）。冒頭2秒に大数字85.05と赤枠ハイライト、以降は順位表・横棒グラフ・要点カードを切り替える"
